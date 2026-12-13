@@ -313,19 +313,26 @@ $('.addr').addEventListener('submit', (e) => {
 });
 $('.whole').addEventListener('click', () => camera(viewFor(ISL, 30), 1.2));
 
-// ---------- the shop wall: one shelf per season ----------
-const shelves = [...new Set(ITEMS.filter((i) => i.g).map((i) => i.g))];
-$('.sh-wall').innerHTML = shelves.map((g) => `<div class="sh-row"><h3 class="sh-label">${g}</h3><ul class="sh-track">${ITEMS.filter((i) => i.g === g).map((i) => `<li class="card" data-id="${i.id}">
-  <div class="card-pic"><img src="img/${i.img}" alt="${i.name}, a past example" loading="lazy" style="object-position:${i.pos}"></div>
-  <div class="card-body"><h4>${i.name}</h4><p>${i.note}</p></div>
-  <span class="card-tag">${i.ask ? 'By request' : g}</span>
-  <div class="card-foot">${i.ask ? `<span class="lg-price"></span><a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}">Add</button>`}</div>
-</li>`).join('')}</ul><div class="sh-plank" aria-hidden="true"></div></div>`).join('');
-$('.sh-wall').addEventListener('click', (e) => {
+// ---------- the flower menu: a grid with season filters ----------
+const grid = $('.mn-grid');
+grid.innerHTML = ITEMS.filter((i) => i.g).map((i) => `<li class="mn-card" data-id="${i.id}" data-g="${i.g}">
+  <div class="mn-pic"><img src="img/${i.img}" alt="${i.name}, a past example" loading="lazy" style="object-position:${i.pos}"></div>
+  <h3>${i.name}</h3><p class="mn-sub">${i.latin}</p>
+  <div class="mn-foot">${i.ask ? `<span class="lg-price">Weekly</span><a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}">Add</button>`}</div>
+</li>`).join('');
+grid.addEventListener('click', (e) => {
   const b = e.target.closest('.lg-add'); if (!b) return;
   bag[b.dataset.id] = Math.min(9, (bag[b.dataset.id] || 0) + 1);
   sync(true);
-  if (window.gsap && !reduce) { gsap.fromTo(b.closest('.card'), { y: 0 }, { y: -8, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: true, onInterrupt: function () { gsap.set(this.targets(), { y: 0 }); } }); gsap.fromTo('.tk-count', { scale: 1.5 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1,0.35)' }); }
+  if (window.gsap && !reduce) gsap.fromTo(b, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
+});
+$('.mn-tabs').addEventListener('click', (e) => {
+  const t = e.target.closest('button[data-f]'); if (!t || t.getAttribute('aria-pressed') === 'true') return;
+  $$('.mn-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+  const f = t.dataset.f, cards = $$('.mn-card');
+  const state = window.Flip && !reduce ? Flip.getState(cards) : null;
+  cards.forEach((c) => (c.hidden = f !== 'all' && c.dataset.g !== f));
+  if (state) Flip.from(state, { duration: 0.55, ease: 'power3.inOut', absolute: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.3 }) });
 });
 
 // ---------- "or build your own": the wrap fills itself while it's on screen ----------
@@ -365,7 +372,7 @@ function sync(bump) {
   const n = total();
   $$('.tk-count').forEach((e) => (e.textContent = n));
   $$('.lg-add').forEach((b) => { const q = bag[b.dataset.id] || 0; b.classList.toggle('on', q > 0); b.textContent = q ? `× ${q}` : 'Add'; b.setAttribute('aria-label', q ? `Add another ${byId[b.dataset.id].name}, ${q} added` : `Add ${byId[b.dataset.id].name}`); });
-  $('.dock-txt').textContent = [dest ? `To ${dest.name}` : 'Your delivery', n ? `${n} ${n === 1 ? 'bunch' : 'bunches'}` : ''].filter(Boolean).join(', ');
+  $('.dock-txt').textContent = [dest ? `To ${dest.name}` : 'Your delivery', n ? `${n} ${n === 1 ? 'bunch' : 'bunches'}` : ''].filter(Boolean).join(' · ');
   $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${glyph(i, 28)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
   $('.tk-empty').hidden = n > 0;
   $('.tk-dest').textContent = dest ? `To ${dest.name}, about ${dest.miles.toFixed(1)} miles from the field.` : 'No destination yet. Tap the chart to choose one.';
@@ -493,7 +500,7 @@ function run() {
   gsap.registerPlugin(MotionPathPlugin, ScrollTrigger, Flip);
   sync();
   if (reduce) { endIntro(); clearTimeout(safety); return; }
-  $$('.pl img, .card-pic img').forEach((img) => { const row = img.closest('.s3, .sh-track'); const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
+  $$('.pl img, .mn-pic img').forEach((img) => { const row = img.closest('.s3');  const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
   gsap.set(['.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'], { opacity: 0, y: 18 });
   gsap.set('.hero-pic img', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });

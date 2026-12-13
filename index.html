@@ -84,7 +84,13 @@
     <h2 id="lg-h">In the field this season</h2>
     <p>An example menu. Anita posts what she has cut each week, so it changes with the field. Prices show as $&nbsp;— until she sets them.</p>
   </div>
-  <div class="sh-wall"></div>
+  <div class="mn-tabs" role="toolbar" aria-label="Filter the menu">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="Spring" aria-pressed="false">Spring</button>
+    <button type="button" data-f="Summer" aria-pressed="false">Summer</button>
+    <button type="button" data-f="Ready to send" aria-pressed="false">Ready to send</button>
+  </div>
+  <ul class="mn-grid"></ul>
   <a class="own" href="build.html" aria-labelledby="own-h">
     <div class="own-pic"><svg class="own-wrap" role="img" aria-label="A kraft paper wrap filling with stems"></svg></div>
     <div class="own-txt">
@@ -154,7 +160,7 @@
   <p class="ft-fine">Coastline, roads and addresses from MassGIS. Photos from florabundantnantucket.com, reuse to be confirmed. Design concept, not a live ordering site.</p>
 </footer>
 
-<div class="dock"><button class="dock-btn" type="button" aria-controls="ticket"><span class="dock-txt">Your delivery</span><b class="tk-count">0</b></button></div>
+<div class="dock"><button class="dock-btn" type="button" aria-controls="ticket"><span class="dock-txt">Your delivery</span><span class="dock-view">View</span></button></div>
 
 <div class="scrim" hidden></div>
 <aside id="ticket" class="ticket" role="dialog" aria-modal="true" aria-labelledby="tk-h" hidden>
