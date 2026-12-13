@@ -387,6 +387,7 @@ function closeTk(after) {
   gsap.to(scrim, { autoAlpha: 0, duration: 0.25 });
   gsap.to(tk, Object.assign(desk() ? { xPercent: 100 } : { yPercent: 100 }, { duration: 0.4, ease: 'power3.in', onComplete: done }));
 }
+new IntersectionObserver(([en]) => $('.dock').classList.toggle('away', en.isIntersecting), { threshold: 0.25 }).observe($('.hero-ctas'));
 $$('.tk-btn, .dock-btn').forEach((b) => b.addEventListener('click', openTk));
 $('.tk-close').addEventListener('click', closeTk);
 scrim.addEventListener('click', closeTk);
@@ -452,8 +453,7 @@ function run() {
   $$('.pl img, .note img, .card-pic img').forEach((img) => { const row = img.closest('.s3, .notes-box, .sh-track'); const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
   gsap.set(['.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn'], { opacity: 0, y: 18 });
-  gsap.set('.hero-pic img', { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 });
-  gsap.set('.hero-pic figcaption', { opacity: 0 });
+  gsap.set('.hero-pic img', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
   const parts = $$('.intro .wl i');
   gsap.set(parts, { yPercent: (k) => (k % 2 ? -104 : 104) });
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { clearTimeout(safety); endIntro(); } });
@@ -466,7 +466,6 @@ function run() {
     .set(brandWM, { opacity: 1 }).set('.intro .wm', { opacity: 0 })
     .to(['.hero h1', '.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, '-=0.3')
     .to('.hero-pic img', { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out' }, '<0.1')
-    .to('.hero-pic figcaption', { opacity: 1, duration: 0.6 }, '-=0.8')
     .to(['.nav', '.tk-btn'], { opacity: 1, y: 0, duration: 0.6 }, '<');
 }
 try { if (window.gsap) run(); else { endIntro(); sync(); } } catch (err) { console.error(err); endIntro(); }
