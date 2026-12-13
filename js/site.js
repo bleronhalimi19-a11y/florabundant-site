@@ -13,15 +13,16 @@ const safety = setTimeout(endIntro, 7000);
 
 // ---------- flowers ----------
 const ITEMS = [
-  { id: 'choice', g: 'Ready to send', name: "Designer's choice", latin: 'arranged by Anita', note: 'The best of the week, in a vase.', img: '04-full-arrangement.webp', c: ['#C2185B', '#F2A541', '#7E57C2'], core: '#5B3A1E' },
-  { id: 'market', g: 'Ready to send', name: 'Market armful', latin: 'mixed, wrapped', note: 'A loose armful of the day, for your own vase.', img: '02-in-hand.webp', c: ['#F6C343', '#E57373', '#BA68C8'], core: '#6D4C2F' },
-  { id: 'weekly', g: 'Ready to send', name: 'Weekly flowers', latin: 'homes and businesses', note: 'A fresh arrangement every week.', img: 'greenhouse-harvest.webp', c: ['#9EB79F', '#C9D6C6', '#9EB79F'], core: '#243D46', ask: true },
-  { id: 'daff', g: 'Spring', name: 'Daffodils', latin: 'Narcissus', note: 'The first cut of the year.', img: '05-daffodil-bunch.webp', c: ['#F6C915', '#FFF3C4', '#F08A24'], core: '#E07B12' },
-  { id: 'tulip', g: 'Spring', name: 'Tulips', latin: 'Tulipa', note: 'Doubles and parrots, after the daffodils.', img: '06-tulip-detail.webp', c: ['#C2185B', '#F4B6C2', '#F7E7A1'], core: '#8E1645' },
-  { id: 'snap', g: 'Summer', name: 'Snapdragons', latin: 'Antirrhinum majus', note: 'Tall spires with a sweet scent.', img: 'field-bouquet.webp', c: ['#E2557A', '#F7B7C7', '#FFF1DB'], core: '#B23A5A' },
-  { id: 'zinnia', g: 'Summer', name: 'Zinnias', latin: 'Zinnia elegans', note: 'Hot colours that last all week in a vase.', img: '03-warm-mix.webp', c: ['#F2662E', '#EE5A8F', '#F6A84A'], core: '#7A3E12' },
-  { id: 'cone', g: 'Summer', name: 'Coneflowers', latin: 'Echinacea purpurea', note: 'Loved by bees, good in a loose bunch.', img: 'coneflowers.webp', c: ['#C06AA0', '#E7A3C8', '#D98BB8'], core: '#6B3B1F' },
-  { id: 'dahlia', g: 'Summer', name: 'Dahlias', latin: 'Dahlia', note: 'Big layered blooms, late summer into fall.', img: '01-on-blue.webp', c: ['#B0124E', '#F3D8D0', '#E8A23A'], core: '#F2C14E' }
+  { id: 'choice', pos: '50% 45%', g: 'Ready to send', name: "Designer's choice", latin: 'arranged by Anita', note: 'The best of the week, in a vase.', img: '04-full-arrangement.webp', c: ['#C2185B', '#F2A541', '#7E57C2'], core: '#5B3A1E' },
+  { id: 'market', pos: '50% 30%', g: 'Ready to send', name: 'Market armful', latin: 'mixed, wrapped', note: 'A loose armful of the day, for your own vase.', img: '02-in-hand.webp', c: ['#F6C343', '#E57373', '#BA68C8'], core: '#6D4C2F' },
+  { id: 'weekly', pos: '62% 75%', g: 'Ready to send', name: 'Weekly flowers', latin: 'homes and businesses', note: 'A fresh arrangement every week.', img: 'greenhouse-harvest.webp', c: ['#9EB79F', '#C9D6C6', '#9EB79F'], core: '#243D46', ask: true },
+  { id: 'daff', pos: '50% 40%', g: 'Spring', name: 'Daffodils', latin: 'Narcissus', note: 'The first cut of the year.', img: '05-daffodil-bunch.webp', c: ['#F6C915', '#FFF3C4', '#F08A24'], core: '#E07B12' },
+  { id: 'tulip', pos: '45% 62%', g: 'Spring', name: 'Tulips', latin: 'Tulipa', note: 'Doubles and parrots, after the daffodils.', img: '06-tulip-detail.webp', c: ['#C2185B', '#F4B6C2', '#F7E7A1'], core: '#8E1645' },
+  { id: 'snap', pos: '42% 40%', g: 'Summer', name: 'Snapdragons', latin: 'Antirrhinum majus', note: 'Tall spires with a sweet scent.', img: 'field-bouquet.webp', c: ['#E2557A', '#F7B7C7', '#FFF1DB'], core: '#B23A5A' },
+  { id: 'zinnia', pos: '55% 42%', g: 'Summer', name: 'Zinnias', latin: 'Zinnia elegans', note: 'Hot colours that last all week in a vase.', img: '03-warm-mix.webp', c: ['#F2662E', '#EE5A8F', '#F6A84A'], core: '#7A3E12' },
+  { id: 'cone', pos: '55% 55%', g: 'Summer', name: 'Coneflowers', latin: 'Echinacea purpurea', note: 'Loved by bees, good in a loose bunch.', img: 'coneflowers.webp', c: ['#C06AA0', '#E7A3C8', '#D98BB8'], core: '#6B3B1F' },
+  { id: 'dahlia', pos: '32% 28%', g: 'Summer', name: 'Dahlias', latin: 'Dahlia', note: 'Big layered blooms, late summer into fall.', img: '01-on-blue.webp', c: ['#B0124E', '#F3D8D0', '#E8A23A'], core: '#F2C14E' },
+  { id: 'own', g: null, name: 'Your own bunch', latin: '', note: '', img: '', c: ['#E0567F', '#F9DC4A', '#F2662E'], core: '#C49A70' }
 ];
 const byId = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 const bag = {};
@@ -312,29 +313,44 @@ $('.addr').addEventListener('submit', (e) => {
 });
 $('.whole').addEventListener('click', () => camera(viewFor(ISL, 30), 1.2));
 
-// ---------- legend ----------
-const list = $('.lg-list');
-let group = '';
-list.innerHTML = ITEMS.map((i) => {
-  const head = i.g !== group ? `<li class="lg-row sec">${(group = i.g)}</li>` : '';
-  return head + `<li class="lg-row" data-id="${i.id}">${glyph(i)}<div><button type="button" class="lg-name-btn" data-id="${i.id}" style="all:unset;cursor:pointer"><span class="lg-name">${i.name}</span></button><span class="lg-meta"><i>${i.latin}</i>. ${i.note}</span><button type="button" class="lg-see" data-id="${i.id}">See a photo</button><img class="lg-thumb" alt="" loading="lazy" hidden></div><div class="lg-right">${i.ask ? `<a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}" aria-label="Add ${i.name}">Add</button>`}</div></li>`;
-}).join('');
-const plate = $('.lg-plate img'), cap = $('.lg-plate figcaption');
-function show(id) {
-  const i = byId[id]; fadeSwap(plate, 'img/' + i.img, i.name); cap.textContent = `${i.name}. ${i.note} Past example.`;
-  $$('.lg-thumb').forEach((t) => { const on = t.closest('.lg-row').dataset.id === id && !t.hidden === false; });
-}
-list.addEventListener('mouseover', (e) => { const r = e.target.closest('.lg-row[data-id]'); if (r) show(r.dataset.id); });
-list.addEventListener('focusin', (e) => { const r = e.target.closest('.lg-row[data-id]'); if (r) show(r.dataset.id); });
-list.addEventListener('click', (e) => {
-  const nb = e.target.closest('.lg-name-btn, .lg-see');
-  if (nb) { const t = $('.lg-thumb', nb.closest('.lg-row')); const open = t.hidden; $$('.lg-thumb').forEach((x) => (x.hidden = true)); $$('.lg-see').forEach((x) => (x.textContent = 'See a photo')); if (open) { t.src = 'img/' + byId[nb.dataset.id].img; t.alt = byId[nb.dataset.id].name; t.hidden = false; if (window.gsap && !reduce) { const go = () => gsap.fromTo(t, { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.9, ease: 'expo.out' }); (t.decode ? t.decode() : Promise.resolve()).then(go, go); } $('.lg-see', nb.closest('.lg-row')).textContent = 'Hide photo'; } show(nb.dataset.id); return; }
+// ---------- the shop wall: one shelf per season ----------
+const shelves = [...new Set(ITEMS.filter((i) => i.g).map((i) => i.g))];
+$('.sh-wall').innerHTML = shelves.map((g) => `<div class="sh-row"><h3 class="sh-label">${g}</h3><ul class="sh-track">${ITEMS.filter((i) => i.g === g).map((i) => `<li class="card" data-id="${i.id}">
+  <div class="card-pic"><img src="img/${i.img}" alt="${i.name}, a past example" loading="lazy" style="object-position:${i.pos}"></div>
+  <div class="card-body"><h4>${i.name}</h4><p>${i.note}</p></div>
+  <span class="card-tag">${i.ask ? 'By request' : g}</span>
+  <div class="card-foot">${i.ask ? `<span class="lg-price"></span><a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}">Add</button>`}</div>
+</li>`).join('')}</ul><div class="sh-plank" aria-hidden="true"></div></div>`).join('');
+$('.sh-wall').addEventListener('click', (e) => {
   const b = e.target.closest('.lg-add'); if (!b) return;
   bag[b.dataset.id] = Math.min(9, (bag[b.dataset.id] || 0) + 1);
   sync(true);
-  if (window.gsap && !reduce) { gsap.fromTo($('.sym', b.closest('.lg-row')), { rotate: 0, scale: 1 }, { rotate: 120, scale: 1.15, duration: 0.5, ease: 'back.out(2)', yoyo: true, repeat: 1 }); gsap.fromTo('.tk-count', { scale: 1.5 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1,0.35)' }); }
+  if (window.gsap && !reduce) { gsap.fromTo(b.closest('.card'), { y: 0 }, { y: -8, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: true, onInterrupt: function () { gsap.set(this.targets(), { y: 0 }); } }); gsap.fromTo('.tk-count', { scale: 1.5 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1,0.35)' }); }
 });
-show('choice');
+
+// ---------- "or build your own": the wrap fills itself while it's on screen ----------
+const ownWrap = window.BUNCH && BUNCH.mount($('.own-wrap'));
+const DEMO = ['tulip', 'zinnia', 'snap', 'daff', 'dahlia', 'cone', 'tulip', 'zinnia', 'dahlia'];
+let demoT = null, demoK = 0;
+function demoStep() {
+  if (demoK < DEMO.length) { ownWrap.add(DEMO[demoK++]); demoT = setTimeout(demoStep, 650); }
+  else { demoT = setTimeout(() => { ownWrap.clear(); demoK = 0; demoT = setTimeout(demoStep, 900); }, 2600); }
+}
+if (ownWrap) {
+  if (reduce) DEMO.slice(0, 7).forEach((id) => ownWrap.add(id, false));
+  else new IntersectionObserver(([en]) => { if (en.isIntersecting && !demoT) demoStep(); else if (!en.isIntersecting && demoT) { clearTimeout(demoT); demoT = null; } }, { threshold: 0.35 }).observe($('.own'));
+}
+
+// a bunch built on build.html comes back as one line in the delivery
+let ownText = '';
+try {
+  const order = JSON.parse(sessionStorage.getItem('fb-own-bunch') || '[]');
+  if (order.length && window.BUNCH) {
+    const c = order.reduce((o, id) => ((o[id] = (o[id] || 0) + 1), o), {});
+    ownText = `${order.length} ${order.length === 1 ? 'stem' : 'stems'}: ${BUNCH.describe(c)}`;
+    bag.own = 1;
+  }
+} catch (err) { /* storage can be off */ }
 
 // ---------- ticket ----------
 const tk = $('#ticket'), scrim = $('.scrim');
@@ -350,7 +366,7 @@ function sync(bump) {
   $$('.tk-count').forEach((e) => (e.textContent = n));
   $$('.lg-add').forEach((b) => { const q = bag[b.dataset.id] || 0; b.classList.toggle('on', q > 0); b.textContent = q ? `× ${q}` : 'Add'; b.setAttribute('aria-label', q ? `Add another ${byId[b.dataset.id].name}, ${q} added` : `Add ${byId[b.dataset.id].name}`); });
   $('.dock-txt').textContent = [dest ? `To ${dest.name}` : 'Your delivery', n ? `${n} ${n === 1 ? 'bunch' : 'bunches'}` : ''].filter(Boolean).join(', ');
-  $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${glyph(i, 28)}<span>${i.name}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
+  $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${glyph(i, 28)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
   $('.tk-empty').hidden = n > 0;
   $('.tk-dest').textContent = dest ? `To ${dest.name}, about ${dest.miles.toFixed(1)} miles from the field.` : 'No destination yet. Tap the chart to choose one.';
   $('.tk-change').textContent = dest ? 'Change address' : 'Add an address';
@@ -384,7 +400,7 @@ form.addEventListener('submit', (e) => {
   const f = form.elements, bad = [];
   const need = (n, ok, msg) => { if (n) n.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(msg); };
   need(null, !!dest, 'Choose where the flowers are going on the chart.');
-  need(null, total() > 0, 'Add at least one bunch from the menu.');
+  need(null, total() > 0, 'Add at least one bunch from the menu, or build your own.');
   need(f.date, f.date.value && f.date.value >= tomorrow, 'Choose tomorrow or later.');
   need(f.addr, f.addr.value.trim().length > 3, 'Add the street address.');
   need(f.rname, f.rname.value.trim(), "Add the recipient's name.");
@@ -433,7 +449,7 @@ function run() {
   gsap.registerPlugin(MotionPathPlugin, ScrollTrigger, Flip);
   sync();
   if (reduce) { endIntro(); clearTimeout(safety); return; }
-  $$('.pl img, .note img').forEach((img) => { const row = img.closest('.s3, .notes-box'); const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
+  $$('.pl img, .note img, .card-pic img').forEach((img) => { const row = img.closest('.s3, .notes-box, .sh-track'); const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
   gsap.set(['.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn'], { opacity: 0, y: 18 });
   gsap.set('.hero-pic img', { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 });

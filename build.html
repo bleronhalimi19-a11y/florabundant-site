@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your bunch | Florabundant Nantucket</title>
+<meta name="description" content="Pick stems from the Florabundant field one at a time and watch your wrap fill up, then choose where on Nantucket it goes.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/build.css">
+</head>
+<body class="bb-page">
+<main class="bb">
+  <header class="bb-hd">
+    <a class="bb-back" href="index.html#flowers" aria-label="Back to the flower menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div>
+      <h1>Build your bunch</h1>
+      <p class="bb-sub">In the field this season</p>
+    </div>
+  </header>
+
+  <section class="bb-stage" aria-label="Your wrap">
+    <div class="bb-tools">
+      <button type="button" class="bb-undo" disabled>Undo</button>
+      <button type="button" class="bb-clear" disabled>Start over</button>
+    </div>
+    <svg class="bb-wrap" role="img" aria-label="A kraft paper wrap tied with twine. Stems you pick appear in it."></svg>
+    <div class="bb-status">
+      <p class="bb-pill" aria-live="polite">No stems yet</p>
+      <p class="bb-hint">Tap flowers below to add them to your wrap.</p>
+    </div>
+  </section>
+
+  <section class="bb-pick" aria-labelledby="pick-h">
+    <h2 id="pick-h">Pick from the field</h2>
+    <ul class="bb-list"></ul>
+    <p class="bb-sum" hidden></p>
+    <p class="bb-fine">An example of what's growing. Anita confirms the stems and the price by email before anything is charged.</p>
+  </section>
+
+  <div class="bb-bar">
+    <button type="button" class="bb-go" disabled>Choose delivery</button>
+  </div>
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="js/bunch.js"></script>
+<script src="js/build.js"></script>
+</body>
+</html>
