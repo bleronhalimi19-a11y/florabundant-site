@@ -387,7 +387,12 @@ function closeTk(after) {
   gsap.to(scrim, { autoAlpha: 0, duration: 0.25 });
   gsap.to(tk, Object.assign(desk() ? { xPercent: 100 } : { yPercent: 100 }, { duration: 0.4, ease: 'power3.in', onComplete: done }));
 }
-new IntersectionObserver(([en]) => $('.dock').classList.toggle('away', en.isIntersecting), { threshold: 0.25 }).observe($('.hero-ctas'));
+// keep the delivery bar out of the way while the hero's own buttons are on screen
+const heroBtns = $('.hero-ctas');
+let dockQueued = false;
+const dockCheck = () => { dockQueued = false; const r = heroBtns.getBoundingClientRect(); $('.dock').classList.toggle('away', r.bottom > 0 && r.top < innerHeight - 40); };
+const queueDock = () => { if (!dockQueued) { dockQueued = true; requestAnimationFrame(dockCheck); } };
+addEventListener('scroll', queueDock, { passive: true }); addEventListener('resize', queueDock); addEventListener('load', queueDock); dockCheck();
 $$('.tk-btn, .dock-btn').forEach((b) => b.addEventListener('click', openTk));
 $('.tk-close').addEventListener('click', closeTk);
 scrim.addEventListener('click', closeTk);

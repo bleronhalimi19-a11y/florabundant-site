@@ -114,7 +114,7 @@ b,strong{font-weight:500}
 /* or build your own */
 .own{display:grid;margin:44px var(--pad) 0;border-radius:16px;background:var(--blush);color:var(--g);text-decoration:none;overflow:hidden}
 .own-pic{display:grid;place-items:center;padding:26px 20px 0;background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,0) 100%)}
-.own-wrap{width:min(62vw,250px);height:auto;aspect-ratio:4/5;overflow:visible}
+.own-wrap{width:min(46vw,200px);height:auto;aspect-ratio:4/7;overflow:visible}
 .own-txt{padding:8px 22px 26px}
 .own-or{margin:0;font-size:15px;color:var(--ink2);line-height:1.4}
 .own h3{margin:2px 0 8px;font:500 clamp(28px,7.4vw,44px)/1.08 Poppins,Arial,sans-serif;letter-spacing:-.01em}
@@ -215,7 +215,7 @@ b,strong{font-weight:500}
   .card-foot{padding:10px 0 12px}
   .own{max-width:1100px;margin:72px auto 0;grid-template-columns:5fr 6fr;align-items:center}
   .own-pic{padding:40px 20px}
-  .own-wrap{width:300px}
+  .own-wrap{width:240px}
   .own-txt{padding:40px 64px 40px 0}
 
   .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:min(100svh,900px)}
