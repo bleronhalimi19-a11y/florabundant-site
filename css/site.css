@@ -180,8 +180,8 @@ b,strong{font-weight:500}
 
 /* footer */
 .foot{background:var(--g);color:#fff;text-align:center;padding:56px var(--pad) calc(110px + env(safe-area-inset-bottom));display:grid;justify-items:center}
-.ft-plate{background:var(--blush);border-radius:12px;padding:14px 22px}
-.ft-word{display:block;width:170px;height:auto}
+.ft-plate{background:none;padding:0}
+.ft-word{display:block;width:190px;height:auto;filter:brightness(0) invert(1)}
 .ft-island{display:block;width:min(64vw,260px);height:auto;margin:38px 0 30px;overflow:visible}
 .ft-island path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
 .foot a{color:#fff;text-underline-offset:5px}
