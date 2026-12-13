@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Florabundant Nantucket</title>
+<meta name="claude:search" content="A website concept for a Nantucket flower farm built around a nautical chart of the island. Visitors tap the chart where their flowers should go and a route is drawn from the field, pick stems from a chart-legend style flower menu, and send a delivery request. Chart-blue water, buff land, magenta routes and field photography, like a vintage sea chart turned into a shop.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="intro" aria-hidden="true"><div class="intro-in"><div class="wm" data-wm></div><span class="intro-rule"></span><span class="intro-note">Nantucket flowers, since 2006</span></div></div>
+
+<header class="hd">
+  <a class="brand" href="#top" aria-label="Florabundant, home"><img class="brand-word" src="img/wordmark.png" alt=""></a>
+  <nav class="nav" aria-label="Main"><a href="#flowers">Flowers</a><a href="#field">The field</a><a href="#notes">Gardens and events</a><a href="#anita">Anita</a></nav>
+  <button class="tk-btn" type="button" aria-controls="ticket"><span>Your delivery</span><b class="tk-count">0</b></button>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-text">
+    <h1 id="h1">Grown on this island. Delivered anywhere on&nbsp;it.</h1>
+    <p class="lede">Flowers from Anita Nettles Stefanski's field near Cisco, cut in the morning and brought to homes, businesses and hotels across Nantucket.</p>
+    <div class="hero-ctas"><a class="cta" href="#deliver">Check delivery to your address</a><a class="cta-2" href="#flowers">See the flower menu</a></div>
+  </div>
+  <figure class="hero-pic"><img src="img/field-bouquet.webp" alt="Anita holding a just-cut bunch of snapdragons and zinnias in her field" width="1024" height="1377"><figcaption>Snapdragons and zinnias, straight from the row.</figcaption></figure>
+</section>
+
+<section id="deliver" class="deliver" aria-labelledby="dl-h">
+  <div class="dl-card">
+    <div class="dl-ask">
+      <h2 id="dl-h">Where are the flowers going?</h2>
+      <p class="dl-intro">Type a Nantucket address and we'll show you the way from our field.</p>
+    <div class="addr-wrap">
+    <form class="addr" novalidate>
+      <label class="vh" for="addr-in">Delivery address on Nantucket</label>
+      <input id="addr-in" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addr-list" placeholder="Type an address" autocomplete="off" autocapitalize="words" enterkeyhint="go">
+      <button type="submit">Check delivery</button>
+    </form>
+    <ul id="addr-list" class="addr-list" role="listbox" aria-label="Matching addresses" hidden></ul>
+    </div>
+      <p class="dl-err" role="alert"></p>
+    </div>
+    <div class="dl-done" hidden>
+      <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle class="tick-c" cx="32" cy="32" r="29" fill="none" stroke="#243D46" stroke-width="3"/><path class="tick-p" d="M19 33 L28 42 L46 23" fill="none" stroke="#F09366" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h3 class="dl-thanks" tabindex="-1">Thank you.</h3><p class="dl-msg"></p></div>
+    </div>
+    <div class="dl-map" hidden>
+      <div class="chart-vp">
+        <button class="whole" type="button">Whole island</button>
+    <svg class="chart" viewBox="0 0 1240 800" role="img" aria-label="Chart of Nantucket Island. Tap a spot on land to set where your flowers are going.">
+      <defs>
+        <mask id="tripMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><path class="trip-mask" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></mask>
+        
+      </defs>
+      <g class="grat"></g>
+      <g class="shoal"></g>
+      <g class="land"></g>
+      <g class="coast"></g>
+      <g class="labels"></g>
+      <g class="rose" transform="translate(1168 150) scale(.82)"></g>
+      <g class="scale" transform="translate(70 760)"></g>
+      <g class="trip" mask="url(#tripMask)"><path fill="none" stroke="#243D46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#F09366" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/></g>
+      <g class="dest" opacity="0"><g class="dest-in"><path d="M0 0 L0 -34" stroke="#243D46" stroke-width="2.4"/><path d="M0 -34 L20 -27 L0 -20 Z" fill="#F09366" stroke="#243D46" stroke-width="1.5" stroke-linejoin="round"/><circle r="5" fill="#243D46"/></g></g>
+      <g class="field-pin"></g>
+      <circle class="car" r="8" fill="#F09366" stroke="#243D46" stroke-width="2.5" opacity="0"/>
+      <text class="nfn" x="1220" y="788" text-anchor="end">Not for navigation</text>
+    </svg>
+      </div>
+    </div>
+    <div class="dl-foot" hidden>
+      <p class="dest-read" aria-live="polite"><span class="dr-main"></span> <span class="dr-sub"></span></p>
+      <div class="dl-actions"><a class="cta" href="#flowers">Choose flowers</a><button class="dl-change" type="button">Change address</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="flowers" class="legend" aria-labelledby="lg-h">
+  <div class="lg-head">
+    <h2 id="lg-h">In the field this season</h2>
+    <p>An example menu. Anita posts what she has cut each week, so it changes with the field. Prices show as $&nbsp;— until she sets them.</p>
+  </div>
+  <div class="lg-body">
+    <ul class="lg-list"></ul>
+    <figure class="lg-plate"><img alt="" src="img/04-full-arrangement.webp"><figcaption></figcaption></figure>
+  </div>
+</section>
+
+<section id="field" class="plates" aria-labelledby="pl-h">
+  <h2 id="pl-h">From the field</h2>
+  <div class="spread s1">
+    <figure class="pl" style="--mw:680px"><img src="img/field-wide.webp" alt="Anita bent over a row of zinnias and snapdragons, cutting stems" loading="lazy" width="1024" height="683"><figcaption>Cutting the morning's stems.</figcaption></figure>
+  </div>
+  <div class="spread s2">
+    <figure class="pl" style="--mw:680px"><img src="img/coneflowers.webp" alt="Pink coneflowers backlit at the end of the day" loading="lazy" width="1024" height="683"><figcaption>Coneflowers at last light.</figcaption></figure>
+    <figure class="pl" style="--mw:680px"><img src="img/field-bouquet.webp" alt="Anita holding a just-cut bunch of snapdragons in the field" loading="lazy" width="1024" height="1377"><figcaption>Snapdragons, straight from the row.</figcaption></figure>
+  </div>
+  <div class="spread s3">
+    <figure class="pl"><img src="img/05-daffodil-bunch.webp" alt="A bunch of daffodils" loading="lazy" width="1440" height="1800"><figcaption>Spring opens with daffodils.</figcaption></figure>
+    <figure class="pl"><img src="img/06-tulip-detail.webp" alt="Tulips laid on a table" loading="lazy" width="1440" height="1800"><figcaption>Then tulips.</figcaption></figure>
+    <figure class="pl"><img src="img/01-on-blue.webp" alt="Dahlias, echinacea and yarrow against blue" loading="lazy" width="1440" height="1800"><figcaption>Dahlias by late summer.</figcaption></figure>
+  </div>
+</section>
+
+<section id="notes" class="notes" aria-labelledby="nt-h">
+  <div class="notes-box">
+    <h2 id="nt-h">Notes</h2>
+    <div class="note">
+      <h3>Gardens and containers</h3>
+      <p>Garden design and planting, weekly care, spring and fall cleanup, and seasonal containers for island properties.</p>
+      <img src="img/holiday-urn.webp" alt="A stone urn of cedar, magnolia leaves and winterberry against grey shingles" loading="lazy" width="1632" height="2176">
+      <a href="mailto:hello@florabundantnantucket.com?subject=Garden%20inquiry">Ask about your garden</a>
+    </div>
+    <div class="note">
+      <h3>Weddings and events</h3>
+      <p>Bouquets, boutonnieres, ceremony and table flowers, and candles. Each event is quoted on its own.</p>
+      <img src="img/arrangement-detail.webp" alt="A wedding arrangement of blush garden roses, sea holly and astilbe" loading="lazy" width="683" height="1024">
+      <a href="mailto:hello@florabundantnantucket.com?subject=Wedding%20or%20event%20inquiry">Plan your flowers</a>
+    </div>
+    <div class="note">
+      <h3>Cut flowers for florists</h3>
+      <p>Island-grown stems for florists, plus standing weekly flowers for homes and businesses.</p>
+      <img src="img/greenhouse-harvest.webp" alt="Anita carrying armfuls of cut stems past the greenhouses" loading="lazy" width="1024" height="683">
+      <a href="mailto:hello@florabundantnantucket.com?subject=Cut%20flower%20partnership">Become a partner</a>
+    </div>
+    <p class="notes-mail">All three by email: hello@florabundantnantucket.com</p>
+  </div>
+</section>
+
+<section id="anita" class="anita" aria-labelledby="an-h">
+  <figure class="pl an-pl" style="--mw:680px"><img src="img/anita-portrait.webp" alt="Anita Nettles Stefanski laughing among zinnias in her field" loading="lazy" width="1024" height="683"><figcaption>Anita in the field.</figcaption></figure>
+  <div class="an-text">
+    <h2 id="an-h">Anita Nettles Stefanski</h2>
+    <p>She started Florabundant in 2006. She grows most of what she sells, much of it from seed, and designs every garden and arrangement herself. She is a member of the Nantucket Flower Collective.</p>
+    <a href="https://www.n-magazine.com/anita-nettles-stefanski">Read her N Magazine profile</a>
+  </div>
+</section>
+</main>
+
+<footer class="cartouche">
+  <div class="ct-box">
+    <img class="ct-word" src="img/wordmark.png" alt="Florabundant" width="619" height="180">
+    <p class="ct-title">Nantucket Island</p>
+    <p class="ct-sub">Florabundant, flower farm and garden studio. Grown and delivered on the island since 2006.</p>
+    <div class="ct-contact">
+      <a href="mailto:hello@florabundantnantucket.com">hello@florabundantnantucket.com</a>
+      <a href="tel:+15084235109">508 423 5109</a>
+      <a href="https://www.instagram.com/florabundantnantucket">Instagram</a>
+    </div>
+    <p class="ct-fine">PO Box 3536, Nantucket, MA 02584. Mail only, no storefront. Coastline, roads and addresses from MassGIS, the Massachusetts Bureau of Geographic Information. Photos from florabundantnantucket.com, reuse to be confirmed. Private design concept by dce labs; not a live ordering site.</p>
+  </div>
+</footer>
+
+<div class="dock"><button class="dock-btn" type="button" aria-controls="ticket"><span class="dock-txt">Your delivery</span><b class="tk-count">0</b></button></div>
+
+<div class="scrim" hidden></div>
+<aside id="ticket" class="ticket" role="dialog" aria-modal="true" aria-labelledby="tk-h" hidden>
+  <div class="tk-top"><h2 id="tk-h">Your delivery</h2><button class="tk-close" type="button" aria-label="Close your delivery"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+  <div class="tk-view" data-v="main">
+    <div class="tk-route"><svg class="mini" viewBox="0 0 1240 800" aria-hidden="true"></svg><p class="tk-dest"></p><button class="tk-change" type="button">Change on the chart</button></div>
+    <ul class="tk-lines"></ul>
+    <p class="tk-empty">Nothing added yet. Pick stems from the menu.</p>
+    <form class="tk-form" novalidate>
+      <label>Date<input type="date" name="date"></label>
+      <label>Street address<input type="text" name="addr" autocomplete="street-address"></label>
+      <label>Recipient's name<input type="text" name="rname"></label>
+      <label>Your email<input type="email" name="email" autocomplete="email"></label>
+      <label>Card message (optional)<textarea name="msg" rows="2"></textarea></label>
+      <p class="tk-err" role="alert"></p>
+      <p class="tk-fine">Anita confirms the flowers, date and total by email before anything is charged.</p>
+      <button type="submit" class="tk-send">Send request</button>
+    </form>
+  </div>
+  <div class="tk-view" data-v="done" hidden>
+    <svg class="mini done-mini" viewBox="0 0 1240 800" aria-hidden="true"></svg>
+    <h3>Request received.</h3>
+    <p>It's pending confirmation. Anita will email you about the flowers, date and price before anything is charged.</p>
+    <p class="tk-fine">Concept preview: nothing was sent.</p>
+  </div>
+</aside>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="js/chart-data.js"></script>
+<script src="js/geo-data.js"></script>
+<script src="js/addresses.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
