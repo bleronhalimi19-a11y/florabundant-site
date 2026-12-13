@@ -393,6 +393,38 @@ let dockQueued = false;
 const dockCheck = () => { dockQueued = false; const r = heroBtns.getBoundingClientRect(); $('.dock').classList.toggle('away', r.bottom > 0 && r.top < innerHeight - 40); };
 const queueDock = () => { if (!dockQueued) { dockQueued = true; requestAnimationFrame(dockCheck); } };
 addEventListener('scroll', queueDock, { passive: true }); addEventListener('resize', queueDock); addEventListener('load', queueDock); dockCheck();
+// ---------- more than bouquets: tabs ----------
+const tabs = $$('.mo-tabs [role=tab]');
+function pickTab(t, focus) {
+  const cur = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
+  if (cur === t) return;
+  tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+  const panel = $('#' + t.getAttribute('aria-controls'));
+  if (window.gsap && !reduce) {
+    gsap.fromTo($('.mo-pic img', panel), { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' });
+    gsap.fromTo($$('.mo-txt > *', panel), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' });
+  }
+}
+tabs.forEach((t, k) => {
+  t.addEventListener('click', () => pickTab(t));
+  t.addEventListener('keydown', (e) => {
+    const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (e.key === 'Home') { e.preventDefault(); pickTab(tabs[0], true); }
+    else if (e.key === 'End') { e.preventDefault(); pickTab(tabs[tabs.length - 1], true); }
+    else if (n) { e.preventDefault(); pickTab(tabs[(k + n + tabs.length) % tabs.length], true); }
+  });
+});
+
+// ---------- footer island: the coastline alone ----------
+{
+  const fi = $('.ft-island');
+  A.paths.forEach((d) => el('path', { d }, fi));
+  const bb = fi.getBBox(), pad = 14;
+  fi.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2}`);
+  $$('path', fi).forEach((p) => p.setAttribute('vector-effect', 'non-scaling-stroke'));
+}
+
 // phone menu
 const navBtn = $('.nav-toggle'), nav = $('.nav');
 const setNav = (open) => { navBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); $('.nt-txt').textContent = open ? 'Close' : 'Menu'; if (open && window.gsap && !reduce) gsap.fromTo('.nav.open a', { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.04 }); };
@@ -461,7 +493,7 @@ function run() {
   gsap.registerPlugin(MotionPathPlugin, ScrollTrigger, Flip);
   sync();
   if (reduce) { endIntro(); clearTimeout(safety); return; }
-  $$('.pl img, .note img, .card-pic img').forEach((img) => { const row = img.closest('.s3, .notes-box, .sh-track'); const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
+  $$('.pl img, .card-pic img').forEach((img) => { const row = img.closest('.s3, .sh-track'); const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
   gsap.set(['.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'], { opacity: 0, y: 18 });
   gsap.set('.hero-pic img', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });

@@ -112,28 +112,26 @@
   </div>
 </section>
 
-<section id="notes" class="notes" aria-labelledby="nt-h">
-  <div class="notes-box">
-    <h2 id="nt-h">Notes</h2>
-    <div class="note">
-      <h3>Gardens and containers</h3>
-      <p>Garden design and planting, weekly care, spring and fall cleanup, and seasonal containers for island properties.</p>
-      <img src="img/holiday-urn.webp" alt="A stone urn of cedar, magnolia leaves and winterberry against grey shingles" loading="lazy" width="1632" height="2176">
-      <a href="mailto:hello@florabundantnantucket.com?subject=Garden%20inquiry">Ask about your garden</a>
+<section id="notes" class="more" aria-labelledby="mo-h">
+  <h2 id="mo-h">More than bouquets</h2>
+  <div class="mo-tabs" role="tablist" aria-label="Other work">
+    <button type="button" role="tab" id="t-gardens" aria-controls="p-gardens" aria-selected="false" tabindex="-1">Gardens</button>
+    <button type="button" role="tab" id="t-weddings" aria-controls="p-weddings" aria-selected="true">Weddings</button>
+    <button type="button" role="tab" id="t-florists" aria-controls="p-florists" aria-selected="false" tabindex="-1">Florists</button>
+  </div>
+  <div class="mo-card">
+    <div class="mo-panel" role="tabpanel" id="p-gardens" aria-labelledby="t-gardens" hidden>
+      <div class="mo-pic"><img src="img/holiday-urn.webp" alt="A stone urn of cedar, magnolia leaves and winterberry against grey shingles" loading="lazy" width="1632" height="2176" style="object-position:50% 30%"></div>
+      <div class="mo-txt"><h3>Gardens and containers</h3><p>Garden design and planting, weekly care, spring and fall cleanup, and seasonal containers for island properties.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Garden%20inquiry">Ask about your garden<span aria-hidden="true">→</span></a></div>
     </div>
-    <div class="note">
-      <h3>Weddings and events</h3>
-      <p>Bouquets, boutonnieres, ceremony and table flowers, and candles. Each event is quoted on its own.</p>
-      <img src="img/arrangement-detail.webp" alt="A wedding arrangement of blush garden roses, sea holly and astilbe" loading="lazy" width="683" height="1024">
-      <a href="mailto:hello@florabundantnantucket.com?subject=Wedding%20or%20event%20inquiry">Plan your flowers</a>
+    <div class="mo-panel" role="tabpanel" id="p-weddings" aria-labelledby="t-weddings">
+      <div class="mo-pic"><img src="img/arrangement-detail.webp" alt="A wedding arrangement of blush garden roses, sea holly and astilbe" loading="lazy" width="683" height="1024" style="object-position:50% 40%"></div>
+      <div class="mo-txt"><h3>Weddings and events</h3><p>Bouquets, boutonnieres, ceremony and table flowers, and candles. Each event is quoted on its own.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Wedding%20or%20event%20inquiry">Plan your flowers<span aria-hidden="true">→</span></a></div>
     </div>
-    <div class="note">
-      <h3>Cut flowers for florists</h3>
-      <p>Island-grown stems for florists, plus standing weekly flowers for homes and businesses.</p>
-      <img src="img/greenhouse-harvest.webp" alt="Anita carrying armfuls of cut stems past the greenhouses" loading="lazy" width="1024" height="683">
-      <a href="mailto:hello@florabundantnantucket.com?subject=Cut%20flower%20partnership">Become a partner</a>
+    <div class="mo-panel" role="tabpanel" id="p-florists" aria-labelledby="t-florists" hidden>
+      <div class="mo-pic"><img src="img/greenhouse-harvest.webp" alt="Anita carrying armfuls of cut stems past the greenhouses" loading="lazy" width="1024" height="683" style="object-position:60% 50%"></div>
+      <div class="mo-txt"><h3>Cut flowers for florists</h3><p>Island-grown stems for florists, plus standing weekly flowers for homes and businesses.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Cut%20flower%20partnership">Become a partner<span aria-hidden="true">→</span></a></div>
     </div>
-    <p class="notes-mail">All three by email: hello@florabundantnantucket.com</p>
   </div>
 </section>
 
@@ -147,18 +145,13 @@
 </section>
 </main>
 
-<footer class="cartouche">
-  <div class="ct-box">
-    <img class="ct-word" src="img/wordmark.png" alt="Florabundant" width="619" height="180">
-    <p class="ct-title">Nantucket Island</p>
-    <p class="ct-sub">Florabundant, flower farm and garden studio. Grown and delivered on the island since 2006.</p>
-    <div class="ct-contact">
-      <a href="mailto:hello@florabundantnantucket.com">hello@florabundantnantucket.com</a>
-      <a href="tel:+15084235109">508 423 5109</a>
-      <a href="https://www.instagram.com/florabundantnantucket">Instagram</a>
-    </div>
-    <p class="ct-fine">PO Box 3536, Nantucket, MA 02584. Mail only, no storefront. Coastline, roads and addresses from MassGIS, the Massachusetts Bureau of Geographic Information. Photos from florabundantnantucket.com, reuse to be confirmed. Private design concept by dce labs; not a live ordering site.</p>
-  </div>
+<footer class="foot">
+  <div class="ft-plate"><img class="ft-word" src="img/wordmark.png" alt="Florabundant" width="619" height="180"></div>
+  <svg class="ft-island" role="img" aria-label="Outline of Nantucket Island"></svg>
+  <a class="ft-mail" href="mailto:hello@florabundantnantucket.com">hello@florabundantnantucket.com</a>
+  <div class="ft-links"><a href="tel:+15084235109">508 423 5109</a><a href="https://www.instagram.com/florabundantnantucket">Instagram</a></div>
+  <p class="ft-addr">PO Box 3536, Nantucket, MA 02584</p>
+  <p class="ft-fine">Coastline, roads and addresses from MassGIS. Photos from florabundantnantucket.com, reuse to be confirmed. Design concept, not a live ordering site.</p>
 </footer>
 
 <div class="dock"><button class="dock-btn" type="button" aria-controls="ticket"><span class="dock-txt">Your delivery</span><b class="tk-count">0</b></button></div>
