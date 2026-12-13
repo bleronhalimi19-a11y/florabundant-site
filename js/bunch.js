@@ -7,14 +7,14 @@
   const G = () => (window.gsap && !reduce ? window.gsap : null);
   const DIR = 'img/bunch/';
 
-  // w, h: image size; ax: where the cut end of the stem sits across the image
+  // w, h: image size; ax: where the cut end of the stem sits across the image; hh: how far down the flower head reaches
   const FLOWERS = [
-    { id: 'daff', name: 'Daffodils', one: 'daffodil', season: 'Spring', w: 149, h: 448, ax: 66 },
-    { id: 'tulip', name: 'Tulips', one: 'tulip', season: 'Spring', w: 106, h: 360, ax: 59.5 },
-    { id: 'snap', name: 'Snapdragons', one: 'snapdragon', season: 'Summer', w: 117, h: 438, ax: 53.7 },
-    { id: 'zinnia', name: 'Zinnias', one: 'zinnia', season: 'Summer', w: 185, h: 339, ax: 93 },
-    { id: 'cone', name: 'Coneflowers', one: 'coneflower', season: 'Summer', w: 215, h: 356, ax: 105.5 },
-    { id: 'dahlia', name: 'Dahlias', one: 'dahlia', season: 'Summer', w: 183, h: 342, ax: 83 }
+    { id: 'daff', hh: 150, name: 'Daffodils', one: 'daffodil', season: 'Spring', w: 149, h: 448, ax: 66 },
+    { id: 'tulip', hh: 84, name: 'Tulips', one: 'tulip', season: 'Spring', w: 106, h: 360, ax: 59.5 },
+    { id: 'snap', hh: 270, name: 'Snapdragons', one: 'snapdragon', season: 'Summer', w: 117, h: 438, ax: 53.7 },
+    { id: 'zinnia', hh: 120, name: 'Zinnias', one: 'zinnia', season: 'Summer', w: 185, h: 339, ax: 93 },
+    { id: 'cone', hh: 112, name: 'Coneflowers', one: 'coneflower', season: 'Summer', w: 215, h: 356, ax: 105.5 },
+    { id: 'dahlia', hh: 158, name: 'Dahlias', one: 'dahlia', season: 'Summer', w: 183, h: 342, ax: 83 }
   ];
   const byId = Object.fromEntries(FLOWERS.map((f) => [f.id, f]));
 
@@ -40,17 +40,27 @@
         <path d="${above}" fill="#fff"/><image href="${DIR}wrap-mask.png" x="${WX}" y="${WY}" width="${WW}" height="${WH}"/></mask></defs>
       <g class="w-all"><g class="w-paper"><image href="${DIR}wrap-back.webp" x="${WX}" y="${WY}" width="${WW}" height="${WH}"/></g>
       <g class="w-stems" mask="url(#${id})"></g>
-      <g class="w-front"><image href="${DIR}wrap-front.webp" x="${WX}" y="${WY}" width="${WW}" height="${WH}"/></g></g>`;
-    const stems = svg.querySelector('.w-stems');
+      <g class="w-front"><image href="${DIR}wrap-front.webp" x="${WX}" y="${WY}" width="${WW}" height="${WH}"/></g><g class="w-heads"></g></g>`;
+    const stems = svg.querySelector('.w-stems'), heads = svg.querySelector('.w-heads');
+    let clipN = 0;
     const list = [];
 
     function make(fid, slot) {
       const f = byId[fid], [a, d] = SLOTS[slot];
+      const tf = `translate(${BASE[0]},${BASE[1]}) rotate(${a}) translate(0,${d})`;
+      const flip = slot % 3 === 2 ? 'transform="scale(-1,1)"' : '';
+      const img = `<image href="${DIR}${fid}.webp" x="${-f.ax}" y="${-f.h}" width="${f.w}" height="${f.h}"/>`;
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'stem');
-      g.setAttribute('transform', `translate(${BASE[0]},${BASE[1]}) rotate(${a}) translate(0,${d})`);
-      g.innerHTML = `<g class="st-in"><image href="${DIR}${fid}.webp" x="${-f.ax}" y="${-f.h}" width="${f.w}" height="${f.h}" ${slot % 3 === 2 ? 'transform="scale(-1,1)"' : ''}/></g>`;
-      return { g, d };
+      g.setAttribute('transform', tf);
+      g.innerHTML = `<g class="st-in"><g ${flip}>${img}</g></g>`;
+      // the head again, unmasked and in front of the paper, so it is never cut at the rim
+      const cid = `${id}h${++clipN}`;
+      const hg = document.createElementNS(NS, 'g');
+      hg.setAttribute('class', 'head');
+      hg.setAttribute('transform', tf);
+      hg.innerHTML = `<clipPath id="${cid}"><rect x="${-f.ax - 10}" y="${-f.h - 10}" width="${f.w + 20}" height="${f.hh + 10}"/></clipPath><g class="st-in"><g ${flip}><g clip-path="url(#${cid})">${img}</g></g></g>`;
+      return { g, hg, d };
     }
 
     function add(fid, animate = true) {
@@ -60,18 +70,19 @@
       // stems set deeper in the wrap sit in front
       const before = list.slice().sort((x, y) => x.d - y.d).find((o) => o.d > s.d);
       stems.insertBefore(s.g, before ? before.g : null);
+      heads.insertBefore(s.hg, before ? before.hg : null);
       list.push({ id: fid, slot, ...s });
       const g = G();
       if (g && animate) {
-        g.fromTo(s.g.querySelector('.st-in'), { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.1)' });
+        g.fromTo([s.g, s.hg].map((x) => x.querySelector('.st-in')), { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.1)' });
         g.fromTo(svg.querySelector('.w-all'), { rotation: -1.2 }, { rotation: 0, duration: 0.9, ease: 'elastic.out(1,0.35)', svgOrigin: '200 700', overwrite: true, onComplete() { g.set(this.targets(), { clearProps: 'transform' }); } });
       }
       return true;
     }
     function drop(item, animate) {
       const g = G();
-      if (g && animate) g.to(item.g.querySelector('.st-in'), { y: 260, opacity: 0, duration: 0.45, ease: 'power2.in', onComplete: () => item.g.remove() });
-      else item.g.remove();
+      if (g && animate) g.to([item.g, item.hg].map((x) => x.querySelector('.st-in')), { y: 260, opacity: 0, duration: 0.45, ease: 'power2.in', onComplete: () => { item.g.remove(); item.hg.remove(); } });
+      else { item.g.remove(); item.hg.remove(); }
     }
     const removeLast = (animate = true) => { const item = list.pop(); if (item) drop(item, animate); return !!item; };
     const clear = (animate = true) => { while (list.length) drop(list.pop(), animate); };

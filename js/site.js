@@ -393,6 +393,12 @@ let dockQueued = false;
 const dockCheck = () => { dockQueued = false; const r = heroBtns.getBoundingClientRect(); $('.dock').classList.toggle('away', r.bottom > 0 && r.top < innerHeight - 40); };
 const queueDock = () => { if (!dockQueued) { dockQueued = true; requestAnimationFrame(dockCheck); } };
 addEventListener('scroll', queueDock, { passive: true }); addEventListener('resize', queueDock); addEventListener('load', queueDock); dockCheck();
+// phone menu
+const navBtn = $('.nav-toggle'), nav = $('.nav');
+const setNav = (open) => { navBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); $('.nt-txt').textContent = open ? 'Close' : 'Menu'; if (open && window.gsap && !reduce) gsap.fromTo('.nav.open a', { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.04 }); };
+navBtn.addEventListener('click', () => setNav(navBtn.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); navBtn.focus(); } });
 $$('.tk-btn, .dock-btn').forEach((b) => b.addEventListener('click', openTk));
 $('.tk-close').addEventListener('click', closeTk);
 scrim.addEventListener('click', closeTk);
@@ -457,7 +463,7 @@ function run() {
   if (reduce) { endIntro(); clearTimeout(safety); return; }
   $$('.pl img, .note img, .card-pic img').forEach((img) => { const row = img.closest('.s3, .notes-box, .sh-track'); const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
-  gsap.set(['.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn'], { opacity: 0, y: 18 });
+  gsap.set(['.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'], { opacity: 0, y: 18 });
   gsap.set('.hero-pic img', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
   const parts = $$('.intro .wl i');
   gsap.set(parts, { yPercent: (k) => (k % 2 ? -104 : 104) });
@@ -471,7 +477,7 @@ function run() {
     .set(brandWM, { opacity: 1 }).set('.intro .wm', { opacity: 0 })
     .to(['.hero h1', '.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, '-=0.3')
     .to('.hero-pic img', { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out' }, '<0.1')
-    .to(['.nav', '.tk-btn'], { opacity: 1, y: 0, duration: 0.6 }, '<');
+    .to(['.nav', '.tk-btn', '.nav-toggle'], { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform' }, '<');
 }
 try { if (window.gsap) run(); else { endIntro(); sync(); } } catch (err) { console.error(err); endIntro(); }
 }
