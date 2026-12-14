@@ -326,13 +326,25 @@ grid.addEventListener('click', (e) => {
   sync(true);
   if (window.gsap && !reduce) gsap.fromTo(b, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
 });
+let filterTl = null;
 $('.mn-tabs').addEventListener('click', (e) => {
   const t = e.target.closest('button[data-f]'); if (!t || t.getAttribute('aria-pressed') === 'true') return;
   $$('.mn-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
   const f = t.dataset.f, cards = $$('.mn-card');
-  const state = window.Flip && !reduce ? Flip.getState(cards) : null;
-  cards.forEach((c) => (c.hidden = f !== 'all' && c.dataset.g !== f));
-  if (state) Flip.from(state, { duration: 0.55, ease: 'power3.inOut', absolute: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.3 }) });
+  const show = (c) => f === 'all' || c.dataset.g === f;
+  if (!window.gsap || reduce) { cards.forEach((c) => (c.hidden = !show(c))); return; }
+  if (filterTl) filterTl.progress(1).kill();
+  const out = cards.filter((c) => !c.hidden);
+  // hold the grid's height while the cards swap, so the page below doesn't jump
+  grid.style.minHeight = grid.offsetHeight + 'px';
+  filterTl = gsap.timeline()
+    .to(out, { opacity: 0, y: -10, scale: 0.98, duration: 0.28, ease: 'power2.in', stagger: 0.02 })
+    .add(() => {
+      cards.forEach((c) => (c.hidden = !show(c)));
+      grid.style.minHeight = '';
+      const inn = cards.filter((c) => !c.hidden);
+      gsap.fromTo(inn, { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'expo.out', stagger: 0.06, overwrite: true, onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh() });
+    });
 });
 
 // ---------- "or build your own": the wrap fills itself while it's on screen ----------
@@ -430,7 +442,7 @@ tabs.forEach((t, k) => {
   const bb = hm.getBBox(), pad = 16;
   hm.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2 + 30}`);
   const shown = hm.getBoundingClientRect().width || 340;
-  const k = (bb.width + pad * 2) / shown * (desk() ? 1.5 : 1); // one screen pixel, so the dot and label keep a readable size
+  const k = (bb.width + pad * 2) / shown * (desk() ? 1.15 : 1); // one screen pixel, so the dot and label keep a readable size
   const { x, y } = A.field;
   el('line', { x1: x, y1: y, x2: x - 6 * k, y2: y + 26 * k, class: 'hm-lead' }, hm);
   const t = el('text', { x: x - 6 * k, y: y + 44 * k, 'text-anchor': 'middle', style: `font-size:${13 * k}px` }, hm); t.textContent = 'Our field';

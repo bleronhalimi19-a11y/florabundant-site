@@ -423,3 +423,13 @@ html.lenis.lenis-stopped{overflow:visible}
   .hero-map{width:min(640px,44vw,calc((100svh - 560px) * 1.7));min-width:420px;margin-top:clamp(28px,4.4vh,48px)}
   .hm-photo{right:0;top:52%;width:19%;border-width:5px}
 }
+
+/* desktop hero, second mockup */
+@media (min-width:900px){
+  .hero h1{font-size:clamp(48px,min(5.8vw,10vh),88px);line-height:1.02;letter-spacing:-.03em}
+  .lede{font-size:clamp(17px,min(1.65vw,2.6vh),22px);color:var(--ink2);background:rgba(255,255,255,.55);border-radius:16px;padding:6px 10px;box-shadow:0 10px 30px -14px rgba(36,61,70,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:30em;margin-top:clamp(18px,3vh,30px)}
+  .hero-ctas{margin-top:clamp(22px,3.6vh,36px)}
+  .hero-map{width:min(620px,44vw,calc((100svh - 610px) * 1.75));min-width:400px}
+  .hm-island .hm-land{fill:#FFFBF8}
+  .hm-photo{right:2%;top:66%;width:19%}
+}

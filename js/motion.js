@@ -55,8 +55,6 @@
     start: 'top 92%', once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, overwrite: true })
   });
-  // cards revealed later by the season filter must not stay hidden
-  $('.mn-tabs') && $('.mn-tabs').addEventListener('click', () => gsap.set('.mn-card', { opacity: 1, y: 0 }));
 
   [['.dl-card', 0.96], ['.mo-card', 0.97], ['.own', 0.97]].forEach(([sel, sc]) => {
     const el = $(sel); if (!el) return;
