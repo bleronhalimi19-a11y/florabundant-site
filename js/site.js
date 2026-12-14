@@ -430,7 +430,7 @@ tabs.forEach((t, k) => {
   const bb = hm.getBBox(), pad = 16;
   hm.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2 + 30}`);
   const shown = hm.getBoundingClientRect().width || 340;
-  const k = (bb.width + pad * 2) / shown * (desk() ? 1.25 : 1); // one screen pixel, so the dot and label keep a readable size
+  const k = (bb.width + pad * 2) / shown * (desk() ? 1.5 : 1); // one screen pixel, so the dot and label keep a readable size
   const { x, y } = A.field;
   el('line', { x1: x, y1: y, x2: x - 6 * k, y2: y + 26 * k, class: 'hm-lead' }, hm);
   const t = el('text', { x: x - 6 * k, y: y + 44 * k, 'text-anchor': 'middle', style: `font-size:${13 * k}px` }, hm); t.textContent = 'Our field';
