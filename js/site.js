@@ -423,6 +423,26 @@ tabs.forEach((t, k) => {
   });
 });
 
+// ---------- meet the grower: island mark and the name reveal ----------
+{
+  const gi = $('.gr-island');
+  A.paths.forEach((d) => el('path', { d }, gi));
+  const bb = gi.getBBox(), pad = 10;
+  gi.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2}`);
+  $$('path', gi).forEach((p) => p.setAttribute('vector-effect', 'non-scaling-stroke'));
+  if (window.gsap && window.ScrollTrigger && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.set('.gr-name > span', { yPercent: 108 });
+    gsap.set('.gr-photo', { clipPath: 'inset(0% 100% 0% 0%)' });
+    gsap.set(['.gr-eyebrow', '.gr-cap', '.gr-story', '.gr-foot', '.gr-island'], { opacity: 0, y: 8 });
+    gsap.timeline({ scrollTrigger: { trigger: '.grower', start: 'top 80%', once: true } })
+      .to('.gr-first > span', { yPercent: 0, duration: 0.88, ease: 'power3.out' }, 0)
+      .to('.gr-photo', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.95, ease: 'power3.out' }, 0.09)
+      .to('.gr-last > span', { yPercent: 0, duration: 0.88, ease: 'power3.out' }, 0.19)
+      .to(['.gr-eyebrow', '.gr-cap', '.gr-story', '.gr-foot', '.gr-island'], { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out', stagger: 0.05 }, 0.45);
+  }
+}
+
 // ---------- footer island: the coastline alone ----------
 {
   const fi = $('.ft-island');
