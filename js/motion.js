@@ -73,13 +73,8 @@
     gsap.fromTo(grImg, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.gr-photo', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
   // desktop hero: the photo settles back as the page moves on
-  const heroImg = $('.hero-pic img');
-  if (heroImg && desk()) {
-    gsap.to(heroImg, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero-text', { yPercent: -12, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  }
-  // phone hero: the island and its photo part slightly as you scroll away
-  if (!desk() && $('.hm-in')) {
+  // hero: the island and its photo part slightly as you scroll away
+  if ($('.hm-in')) {
     gsap.to('.hm-photo', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 

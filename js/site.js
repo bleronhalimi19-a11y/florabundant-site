@@ -429,12 +429,13 @@ tabs.forEach((t, k) => {
   A.paths.forEach((d) => el('path', { d, class: 'hm-land' }, hm));
   const bb = hm.getBBox(), pad = 16;
   hm.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2 + 30}`);
-  const k = bb.width / 340; // about one screen pixel, so the dot and label keep their size
+  const shown = hm.getBoundingClientRect().width || 340;
+  const k = (bb.width + pad * 2) / shown * (desk() ? 1.25 : 1); // one screen pixel, so the dot and label keep a readable size
   const { x, y } = A.field;
   el('line', { x1: x, y1: y, x2: x - 6 * k, y2: y + 26 * k, class: 'hm-lead' }, hm);
   const t = el('text', { x: x - 6 * k, y: y + 44 * k, 'text-anchor': 'middle', style: `font-size:${13 * k}px` }, hm); t.textContent = 'Our field';
   const dot = el('circle', { cx: x, cy: y, r: 7 * k, fill: '#F09366', stroke: '#fff', 'stroke-width': 2 * k }, hm);
-  if (window.gsap && !reduce && !desk()) {
+  if (window.gsap && !reduce) {
     const land = $$('.hm-land', hm);
     land.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.fillOpacity = 0; });
     gsap.timeline({ delay: 1.4 })
