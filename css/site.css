@@ -433,3 +433,23 @@ html.lenis.lenis-stopped{overflow:visible}
   .hm-island .hm-land{fill:#FFFBF8}
   .hm-photo{right:2%;top:66%;width:19%}
 }
+/* phone hero, final mockup */
+@media (max-width:899px){
+  .hero-text{padding:52px var(--pad) 28px}
+  .hero h1{font-size:clamp(24px,6.8vw,32px);line-height:1.22;max-width:10.6em;margin:0 auto}
+  .hero-map{margin:28px auto 0;width:80%;flex:1;display:flex;align-items:center}
+  .hm-in{padding-bottom:0}
+  .hm-island .hm-land{stroke-width:2.6}
+  .hm-photo{right:9%;top:66%;width:22%;border-width:3px}
+  .hero-ctas{width:min(100%,300px);margin:28px auto 0;padding-top:0}
+  .hero .cta{width:100%}
+}
+@media (max-width:899px){
+  .hero h1{font-size:clamp(25px,7.2vw,32px);max-width:9.6em}
+  .hero-map{width:90%}
+  .hm-photo{right:8%;top:70%;width:22%}
+  .hero .cta{font-size:15.5px;padding:0 16px;min-height:54px;white-space:nowrap}
+}
+
+.br-m{display:none}
+@media (max-width:899px){.br-m{display:inline}.hero h1{max-width:none}}
