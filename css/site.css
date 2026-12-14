@@ -387,16 +387,21 @@ html.lenis.lenis-stopped{overflow:visible}
 .hero-pic{display:none}
 @media (min-width:900px){
   .hero{display:block;background:var(--blush);min-height:min(100svh,940px)}
-  .hero-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". m" "h m" "l m" "c m";column-gap:64px;align-items:start;max-width:1360px;margin:0 auto;padding:110px 56px 64px;min-height:inherit}
-  .hero h1{grid-area:h;font-size:clamp(44px,4.4vw,72px);line-height:1.08;max-width:14ch}
-  .lede{grid-area:l;margin-top:20px;max-width:38ch}
-  .hero-ctas{grid-area:c;margin-top:30px}
-  .hero-map{display:flex;align-items:center;grid-area:m;margin:0}
+  .hero-text{display:grid;grid-template-columns:1fr;grid-template-areas:"h" "l" "c" "m";justify-items:center;text-align:center;max-width:1180px;margin:0 auto;padding:104px 56px 40px;min-height:0}
+  .hero h1{grid-area:h;font-size:clamp(44px,4.6vw,74px);line-height:1.05;max-width:17ch;margin:0 auto}
+  .lede{grid-area:l;margin:22px auto 0;max-width:52ch}
+  .hero-ctas{grid-area:c;margin-top:30px;justify-content:center}
+  .hero-map{display:block;grid-area:m;width:min(100%,720px);margin:26px auto 0}
   .hm-in{position:relative;width:100%;padding-bottom:40px}
   .hm-island{display:block;width:100%;height:auto;overflow:visible}
   .hm-island .hm-land{fill:#fff;stroke:var(--g);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .hm-island .hm-lead{stroke:var(--g);stroke-width:1;vector-effect:non-scaling-stroke}
   .hm-island text{font-family:Poppins,Arial,sans-serif;fill:var(--g)}
-  .hm-photo{position:absolute;right:4%;top:50%;width:30%;aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;object-position:50% 30%;border:6px solid #fff;box-shadow:0 18px 40px -18px rgba(36,61,70,.55)}
+  .hm-photo{position:absolute;right:5%;top:46%;width:24%;aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;object-position:50% 30%;border:6px solid #fff;box-shadow:0 18px 40px -18px rgba(36,61,70,.55)}
   .hero-pic::before{display:none}
+}
+
+@media (max-width:899px){
+  .hero-text{text-align:center;align-items:center}
+  .hero h1{margin:0 auto;max-width:16ch}
 }
