@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A website concept for a Nantucket flower farm built around a nautical chart of the island. Visitors tap the chart where their flowers should go and a route is drawn from the field, pick stems from a chart-legend style flower menu, and send a delivery request. Chart-blue water, buff land, magenta routes and field photography, like a vintage sea chart turned into a shop.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -45,7 +46,7 @@
       <input id="addr-in" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addr-list" placeholder="Type an address" autocomplete="off" autocapitalize="words" enterkeyhint="go">
       <button type="submit">Check delivery</button>
     </form>
-    <ul id="addr-list" class="addr-list" role="listbox" aria-label="Matching addresses" hidden></ul>
+    <ul id="addr-list" data-lenis-prevent class="addr-list" role="listbox" aria-label="Matching addresses" hidden></ul>
     </div>
       <p class="dl-err" role="alert"></p>
     </div>
@@ -112,11 +113,11 @@
     <h2 id="pl-h">From the field this season</h2>
     <p class="pl-intro">A closer look at what's blooming, being cut, and heading to vases from our Nantucket fields.</p>
   </div>
-  <figure class="pl pl-wide"><img src="img/field-wide.webp" alt="Anita bent over a row of zinnias and snapdragons, cutting stems" loading="lazy" width="1024" height="683"><figcaption>Cutting the morning's stems.</figcaption></figure>
-  <figure class="pl pl-tall"><img src="img/01-on-blue.webp" alt="Dahlias, cosmos and yarrow against a deep blue background" loading="lazy" width="1440" height="1800"><figcaption>Dahlias by late summer.</figcaption></figure>
-  <figure class="pl pl-a"><img src="img/05-daffodil-bunch.webp" alt="A bunch of daffodils on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 42%"><figcaption>Spring opens with daffodils.</figcaption></figure>
-  <figure class="pl pl-b"><img src="img/06-tulip-detail.webp" alt="Tulips laid on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 55%"><figcaption>Then tulips.</figcaption></figure>
-  <figure class="pl pl-c"><img src="img/field-bouquet.webp" alt="Anita holding a just-cut bunch of snapdragons in the field" loading="lazy" width="1024" height="1377" style="object-position:45% 35%"><figcaption>Snapdragons, straight from the row.</figcaption></figure>
+  <figure class="pl pl-wide"><div class="pl-frame"><img src="img/field-wide.webp" alt="Anita bent over a row of zinnias and snapdragons, cutting stems" loading="lazy" width="1024" height="683"></div><figcaption>Cutting the morning's stems.</figcaption></figure>
+  <figure class="pl pl-tall"><div class="pl-frame"><img src="img/01-on-blue.webp" alt="Dahlias, cosmos and yarrow against a deep blue background" loading="lazy" width="1440" height="1800"></div><figcaption>Dahlias by late summer.</figcaption></figure>
+  <figure class="pl pl-a"><div class="pl-frame"><img src="img/05-daffodil-bunch.webp" alt="A bunch of daffodils on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 42%"></div><figcaption>Spring opens with daffodils.</figcaption></figure>
+  <figure class="pl pl-b"><div class="pl-frame"><img src="img/06-tulip-detail.webp" alt="Tulips laid on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 55%"></div><figcaption>Then tulips.</figcaption></figure>
+  <figure class="pl pl-c"><div class="pl-frame"><img src="img/field-bouquet.webp" alt="Anita holding a just-cut bunch of snapdragons in the field" loading="lazy" width="1024" height="1377" style="object-position:45% 35%"></div><figcaption>Snapdragons, straight from the row.</figcaption></figure>
 </section>
 
 <section id="notes" class="more" aria-labelledby="mo-h">
@@ -169,7 +170,7 @@
 <div class="dock"><button class="dock-btn" type="button" aria-controls="ticket"><span class="dock-txt">Your delivery</span><span class="dock-view">View</span></button></div>
 
 <div class="scrim" hidden></div>
-<aside id="ticket" class="ticket" role="dialog" aria-modal="true" aria-labelledby="tk-h" hidden>
+<aside id="ticket" data-lenis-prevent class="ticket" role="dialog" aria-modal="true" aria-labelledby="tk-h" hidden>
   <div class="tk-top"><h2 id="tk-h">Your delivery</h2><button class="tk-close" type="button" aria-label="Close your delivery"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
   <div class="tk-view" data-v="main">
     <div class="tk-route"><svg class="mini" viewBox="0 0 1240 800" aria-hidden="true"></svg><p class="tk-dest"></p><button class="tk-change" type="button">Change on the chart</button></div>
@@ -198,10 +199,14 @@
 <script src="vendor/MotionPathPlugin.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/Flip.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="js/chart-data.js"></script>
 <script src="js/geo-data.js"></script>
 <script src="js/addresses.js"></script>
 <script src="js/bunch.js"></script>
 <script src="js/site.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>

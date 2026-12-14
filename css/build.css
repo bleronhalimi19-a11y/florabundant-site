@@ -61,3 +61,7 @@
   .bb-bar{grid-column:2;grid-row:3;position:static;padding:24px 0 0;background:none;align-self:start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@view-transition{navigation:auto}
+.bb-wrap{view-transition-name:bunch-wrap}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

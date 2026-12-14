@@ -512,7 +512,7 @@ function reveal(img, delay = 0) {
   gsap.set(img, { clipPath: 'inset(14% 8% 14% 8%)', opacity: 0, scale: 1.1 });
   cap && gsap.set(cap, { opacity: 0, y: 10 });
   ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true, onEnter: () => {
-    const go = () => { gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1, duration: 1.4, delay, ease: 'expo.out' }); cap && gsap.to(cap, { opacity: 1, y: 0, duration: 0.8, delay: delay + 0.35, ease: 'power3.out' }); };
+    const go = () => { gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: img.closest('.pl-frame') ? 1.12 : 1, duration: 1.4, delay, ease: 'expo.out' }); cap && gsap.to(cap, { opacity: 1, y: 0, duration: 0.8, delay: delay + 0.35, ease: 'power3.out' }); };
     (img.decode ? img.decode() : Promise.resolve()).then(go, go);
   } });
 }
@@ -540,12 +540,14 @@ brand.addEventListener('mouseenter', () => { if (window.gsap && !reduce) gsap.fr
 
 // ---------- intro: the wordmark, then draw the island and zoom into the field ----------
 function run() {
-  gsap.registerPlugin(MotionPathPlugin, ScrollTrigger, Flip);
+  gsap.registerPlugin(MotionPathPlugin, ScrollTrigger, Flip, ...(window.SplitText ? [SplitText] : []));
   sync();
   if (reduce) { endIntro(); clearTimeout(safety); return; }
-  $$('.pl img, .mn-pic img').forEach((img) => { const row = img.closest('.s3');  const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
+  $$('.pl img').forEach((img) => { const row = img.closest('.s3');  const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
-  gsap.set(['.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'], { opacity: 0, y: 18 });
+  const heroSplit = window.SplitText ? SplitText.create('.hero h1', { type: 'lines', mask: 'lines', linesClass: 'split-line' }) : null;
+  if (heroSplit) gsap.set(heroSplit.lines, { yPercent: 110 });
+  gsap.set([heroSplit ? null : '.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'].filter(Boolean), { opacity: 0, y: 18 });
   gsap.set('.hero-pic img', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
   const parts = $$('.intro .wl i');
   gsap.set(parts, { yPercent: (k) => (k % 2 ? -104 : 104) });
@@ -557,7 +559,8 @@ function run() {
     .add(Flip.fit('.intro .wm', brandWM, { duration: 1, ease: 'power3.inOut' }), '<0.1')
     .to('.intro', { backgroundColor: 'rgba(253,234,222,0)', duration: 0.7 }, '<0.3')
     .set(brandWM, { opacity: 1 }).set('.intro .wm', { opacity: 0 })
-    .to(['.hero h1', '.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, '-=0.3')
+    .add(heroSplit ? gsap.to(heroSplit.lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, onComplete: () => heroSplit.revert() }) : gsap.to('.hero h1', { opacity: 1, y: 0, duration: 0.9 }), '-=0.3')
+    .to(['.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, '<0.35')
     .to('.hero-pic img', { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out' }, '<0.1')
     .to(['.nav', '.tk-btn', '.nav-toggle'], { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform' }, '<');
 }
