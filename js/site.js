@@ -78,8 +78,8 @@ for (let m = 0; m < 3; m++) el('rect', { x: m * MILE, y: 0, width: MILE, height:
 const fp = $('.field-pin', svg);
 fp.setAttribute('transform', `translate(${A.field.x} ${A.field.y})`);
 el('circle', { r: 26, class: 'pulse', fill: 'none', stroke: '#F09366', 'stroke-width': 2, opacity: 0 }, fp);
-el('circle', { r: 22, fill: '#FFFFFF', stroke: '#243D46', 'stroke-width': 2 }, fp);
-el('circle', { r: 9, fill: '#F09366', stroke: '#243D46', 'stroke-width': 2 }, fp);
+el('path', { d: 'M0 0 C-6 -14 -21 -23 -21 -38 A21 21 0 1 1 21 -38 C21 -23 6 -14 0 0Z', fill: '#F09366', stroke: '#243D46', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, fp);
+el('circle', { cy: -38, r: 8, fill: '#FFFFFF', stroke: '#243D46', 'stroke-width': 2 }, fp);
 const ft = el('text', { x: 0, y: 46, class: 'lbl-field', 'text-anchor': 'middle' }, fp); ft.textContent = 'Our field';
 const fs = el('text', { x: 0, y: 66, 'text-anchor': 'middle', fill: '#243D46', 'font-size': 13 }, fp); fs.textContent = 'near Cisco, approximate';
 
@@ -422,6 +422,29 @@ tabs.forEach((t, k) => {
     else if (n) { e.preventDefault(); pickTab(tabs[(k + n + tabs.length) % tabs.length], true); }
   });
 });
+
+// ---------- phone hero: the island with our field ----------
+{
+  const hm = $('.hm-island');
+  A.paths.forEach((d) => el('path', { d, class: 'hm-land' }, hm));
+  const bb = hm.getBBox(), pad = 16;
+  hm.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2 + 30}`);
+  const k = bb.width / 340; // about one screen pixel, so the dot and label keep their size
+  const { x, y } = A.field;
+  el('line', { x1: x, y1: y, x2: x - 6 * k, y2: y + 26 * k, class: 'hm-lead' }, hm);
+  const t = el('text', { x: x - 6 * k, y: y + 44 * k, 'text-anchor': 'middle', style: `font-size:${13 * k}px` }, hm); t.textContent = 'Our field';
+  const dot = el('circle', { cx: x, cy: y, r: 7 * k, fill: '#F09366', stroke: '#fff', 'stroke-width': 2 * k }, hm);
+  if (window.gsap && !reduce && !desk()) {
+    const land = $$('.hm-land', hm);
+    land.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.fillOpacity = 0; });
+    gsap.timeline({ delay: 1.4 })
+      .to(land, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: 0.08 })
+      .to(land, { fillOpacity: 1, duration: 0.6 }, '-=0.5')
+      .from(dot, { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(3)' }, '-=0.3')
+      .from([t, $('.hm-lead', hm)], { opacity: 0, duration: 0.4 }, '<0.2')
+      .from('.hm-photo', { scale: 0.4, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }, '<');
+  }
+}
 
 // ---------- meet the grower: island mark and the name reveal ----------
 {
