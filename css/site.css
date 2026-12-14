@@ -405,3 +405,9 @@ html.lenis.lenis-stopped{overflow:visible}
   .hero-text{text-align:center;align-items:center}
   .hero h1{margin:0 auto;max-width:16ch}
 }
+/* flower menu: heading, filters, grid and banner share one set of edges */
+@media (min-width:900px){
+  .sh-head,.mn-tabs,.mn-grid,.own{box-sizing:border-box;width:calc(100% - 80px);max-width:1180px;margin-left:auto;margin-right:auto}
+  .sh-head{padding:0}
+  .mn-tabs{padding:0}
+}
