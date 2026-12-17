@@ -29,7 +29,7 @@
   gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
 
   // ---------- headings rise line by line from behind a mask ----------
-  const heads = ['.dl-ask h2', '.sh-head h2', '.own h3', '.plates h2', '.more h2'];
+  const heads = ['.sh-head h2', '.own h3', '.plates h2', '.more h2'];
   const splitIn = (sel) => {
     const el = $(sel);
     if (!el || !window.SplitText) return;
@@ -44,7 +44,7 @@
   after.then(() => heads.forEach(splitIn));
 
   // supporting text and eyebrows follow their heading
-  [['.dl-intro', '.dl-ask'], ['.addr-wrap', '.dl-ask'], ['.sh-head p', '.sh-head'], ['.mn-tabs', '.sh-head'], ['.pl-eyebrow', '.pl-head'], ['.pl-intro', '.pl-head'], ['.mo-tabs', '.more']].forEach(([sel, trig]) => {
+  [['.sh-head p', '.sh-head'], ['.mn-tabs', '.sh-head'], ['.pl-eyebrow', '.pl-head'], ['.pl-intro', '.pl-head'], ['.mo-tabs', '.more']].forEach(([sel, trig]) => {
     const el = $(sel); if (!el) return;
     gsap.from(el, { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', delay: 0.25, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
   });
@@ -56,7 +56,7 @@
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, overwrite: true })
   });
 
-  [['.dl-card', 0.96], ['.mo-card', 0.97], ['.own', 0.97]].forEach(([sel, sc]) => {
+  [['.mo-card', 0.97], ['.own', 0.97]].forEach(([sel, sc]) => {
     const el = $(sel); if (!el) return;
     gsap.from(el, { opacity: 0, y: 60, scale: sc, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });

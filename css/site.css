@@ -583,3 +583,21 @@ html.lenis.lenis-stopped{overflow:visible}
   .tk-route .tk-change{align-self:start;justify-self:start;font-size:13px;min-height:32px}
   .ticket{max-height:88svh}
 }
+
+/* the address check now lives in step 2 of the basket */
+.tk-deliver .dl-card{max-width:none;margin:0;padding:0;background:none;box-shadow:none;border-radius:0}
+.tk-deliver .dl-ask h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tk-deliver .dl-intro{margin:0 0 12px;font-size:15px;color:var(--ink2)}
+.tk-deliver .addr{display:flex;gap:8px;flex-wrap:nowrap}
+.tk-deliver .addr input{min-height:52px;border-radius:8px}
+.tk-deliver .addr button{min-height:52px;border-radius:8px;padding:0 18px;font-size:15px;white-space:nowrap}
+.tk-deliver .dl-done{gap:12px;margin:0}
+.tk-deliver .dl-done .tick{width:40px;height:40px}
+.tk-deliver .dl-thanks{font-size:20px}
+.tk-deliver .dl-msg{font-size:14px}
+.tk-deliver .dl-map{margin:12px 0 0;border-radius:8px}
+.tk-deliver .dl-foot .cta{display:none}
+.tk-deliver .dl-foot{margin-top:10px}
+.tk-deliver .dest-read{font-size:14px}
+@media (max-width:899px){.tk-deliver .addr{flex-wrap:wrap}.tk-deliver .addr input,.tk-deliver .addr button{flex:1 1 100%}}
+.ticket[hidden],.scrim[hidden]{display:none!important}

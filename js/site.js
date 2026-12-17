@@ -303,14 +303,16 @@ function resetCard() {
   inp.focus();
 }
 $('.dl-change').addEventListener('click', resetCard);
-$('.addr').addEventListener('submit', (e) => {
-  e.preventDefault();
+function checkAddr() {
   const q = inp.value.trim();
   if (!q) { inp.focus(); return; }
   const hit = resolve(q);
   if (!hit) { $('.dl-err').textContent = "We couldn't find that address on Nantucket. Check the street name and number. We deliver on the island only."; if (window.gsap && !reduce) gsap.fromTo('.addr', { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1,0.3)' }); return; }
   go(hit.i, hit.note);
-});
+}
+$('.addr-go').addEventListener('click', checkAddr);
+// Enter in the address box checks it (it sits inside the basket's own form)
+inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (box.hidden || active < 0)) { e.preventDefault(); checkAddr(); } });
 $('.whole').addEventListener('click', () => camera(viewFor(ISL, 30), 1.2));
 
 // ---------- the flower menu: a grid with season filters ----------
@@ -417,16 +419,15 @@ function sync(bump) {
   $('.dock-txt').textContent = [dest ? `To ${dest.name}` : 'Your delivery', n ? `${n} ${n === 1 ? 'bunch' : 'bunches'}` : ''].filter(Boolean).join(' · ');
   $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${i.img ? `<img src="img/${i.img}" alt="" style="object-position:${i.pos || '50% 50%'}">` : glyph(i, 56)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
   $('.tk-empty').hidden = n > 0;
-  $('.tk-dest').textContent = dest ? `To ${dest.name}, about ${dest.miles.toFixed(1)} miles from the field.` : 'No address checked yet. Check one first and the route appears here.';
-  $('.tk-change').textContent = dest ? 'Change address' : 'Check an address';
-  miniChart($('.mini'));
+  if ($('.tk-dest')) $('.tk-dest').textContent = dest ? `To ${dest.name}, about ${dest.miles.toFixed(1)} miles from the field.` : 'No address checked yet. Check one first and the route appears here.';
+  if ($('.tk-change')) $('.tk-change').textContent = dest ? 'Change address' : 'Check an address';
 }
 $('.tk-lines').addEventListener('click', (e) => { const b = e.target.closest('button[data-d]'); if (!b) return; const id = b.dataset.id; bag[id] = Math.max(0, Math.min(9, (bag[id] || 0) + +b.dataset.d)); if (!bag[id]) delete bag[id]; sync(); });
 let lastFocus;
 const desk = () => matchMedia('(min-width: 900px)').matches;
 function view(v) { $$('.tk-view').forEach((x) => (x.hidden = x.dataset.v !== v)); }
-function openTk() {
-  lastFocus = document.activeElement; view('main'); sync(); setStep(0, 0, true); tk.hidden = false; scrim.hidden = false;
+function openTk(start = 0) {
+  lastFocus = document.activeElement; view('main'); sync(); setStep(typeof start === 'number' ? start : 0, 0, true); tk.hidden = false; scrim.hidden = false;
   if (window.gsap && !reduce) { gsap.fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }); gsap.fromTo(tk, desk() ? { y: 24, scale: 0.96, opacity: 0 } : { yPercent: 100 }, { y: 0, yPercent: 0, scale: 1, opacity: 1, duration: desk() ? 0.5 : 0.7, ease: 'expo.out', clearProps: 'transform,opacity' }); }
   $('.tk-close').focus();
 }
@@ -535,7 +536,6 @@ $$('.tk-btn, .dock-btn').forEach((b) => b.addEventListener('click', openTk));
 $('.tk-close').addEventListener('click', closeTk);
 scrim.addEventListener('click', closeTk);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tk.hidden) closeTk(); });
-$('.tk-change').addEventListener('click', () => closeTk(() => { $('#deliver').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); resetCard(); }));
 const form = $('.tk-form');
 const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; })();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -600,6 +600,9 @@ function review() {
     + row('Arrives', f.date.value ? longDate(f.date.value) : '', 2)
     + row('Card', f.msg.value.trim() ? esc(f.msg.value.trim()) : '<span style="color:var(--ink2);font-weight:400">No message</span>', 2);
 }
+// the hero's delivery button, and links from the bunch builder, open the basket at the address step
+$$('[data-open-basket]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openTk(1); }));
+if (location.hash === '#basket') { history.replaceState(null, '', location.pathname); setTimeout(() => openTk(1), 1800); }
 $('.tk-review').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) setStep(+b.dataset.go, -1); });
 // each step checks only its own questions
 function check(n) {
@@ -607,8 +610,7 @@ function check(n) {
   const need = (el, ok, msg) => { if (el) el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(msg); };
   if (n === 0) need(null, total() > 0, 'Add at least one bunch from the menu, or build your own.');
   if (n === 1) {
-    need(null, !!dest, 'Choose where the flowers are going on the map first.');
-    need(f.addr, f.addr.value.trim().length > 3, 'Add the street address.');
+    need(inp, !!dest, 'Type the delivery address and press Check delivery.');
     need(f.rname, f.rname.value.trim(), "Add the recipient's name.");
   }
   if (n === 2) { const ok = f.date.value && f.date.value >= tomorrow; need(f.date, ok, 'Pick a day, tomorrow or later.'); $('.day-chips').classList.toggle('bad', !ok); }

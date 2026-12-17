@@ -47,7 +47,7 @@
   $('.bb-go').addEventListener('click', () => {
     if (!wrap.size()) return;
     update();
-    location.href = 'index.html#deliver';
+    location.href = 'index.html#basket';
   });
 
   // come back to the same wrap

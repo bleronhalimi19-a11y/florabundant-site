@@ -31,56 +31,7 @@
       <img class="hm-photo" src="img/field-bouquet.webp" alt="" width="1024" height="1377"></div>
     </figure>
     <p class="lede">Flowers from Anita Nettles Stefanski's field near Cisco, cut in the morning and brought to homes, businesses and hotels across Nantucket.</p>
-    <div class="hero-ctas"><a class="cta" href="#deliver">Check delivery to your address</a><a class="cta-2" href="#flowers">See the flower menu</a></div>
-  </div>
-</section>
-
-<section id="deliver" class="deliver" aria-labelledby="dl-h">
-  <div class="dl-card">
-    <div class="dl-ask">
-      <h2 id="dl-h">Where are the flowers going?</h2>
-      <p class="dl-intro">Type a Nantucket address and we'll show you the way from our field.</p>
-    <div class="addr-wrap">
-    <form class="addr" novalidate>
-      <label class="vh" for="addr-in">Delivery address on Nantucket</label>
-      <input id="addr-in" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addr-list" placeholder="Type an address" autocomplete="off" autocapitalize="words" enterkeyhint="go">
-      <button type="submit">Check delivery</button>
-    </form>
-    <ul id="addr-list" data-lenis-prevent class="addr-list" role="listbox" aria-label="Matching addresses" hidden></ul>
-    </div>
-      <p class="dl-err" role="alert"></p>
-    </div>
-    <div class="dl-done" hidden>
-      <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle class="tick-c" cx="32" cy="32" r="29" fill="none" stroke="#243D46" stroke-width="3"/><path class="tick-p" d="M19 33 L28 42 L46 23" fill="none" stroke="#F09366" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><h3 class="dl-thanks" tabindex="-1">Thank you.</h3><p class="dl-msg"></p></div>
-    </div>
-    <div class="dl-map" hidden>
-      <div class="chart-vp">
-        <button class="whole" type="button">Whole island</button>
-    <svg class="chart" viewBox="0 0 1240 800" role="img" aria-label="Chart of Nantucket Island. Tap a spot on land to set where your flowers are going.">
-      <defs>
-        <mask id="tripMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><path class="trip-mask" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></mask>
-        
-      </defs>
-      <g class="grat"></g>
-      <g class="shoal"></g>
-      <g class="land"></g>
-      <g class="coast"></g>
-      <g class="labels"></g>
-      <g class="rose" transform="translate(1168 150) scale(.82)"></g>
-      <g class="scale" transform="translate(70 760)"></g>
-      <g class="trip" mask="url(#tripMask)"><path fill="none" stroke="#243D46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#F09366" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/></g>
-      <g class="dest" opacity="0"><g class="dest-in"><path d="M0 0 C-4 -9 -13 -15 -13 -24 A13 13 0 1 1 13 -24 C13 -15 4 -9 0 0Z" fill="#F09366" stroke="#243D46" stroke-width="2" stroke-linejoin="round"/><circle cy="-24" r="4.6" fill="#fff"/></g></g>
-      <g class="field-pin"></g>
-      <circle class="car" r="8" fill="#F09366" stroke="#243D46" stroke-width="2.5" opacity="0"/>
-      <text class="nfn" x="1220" y="788" text-anchor="end">Not for navigation</text>
-    </svg>
-      </div>
-    </div>
-    <div class="dl-foot" hidden>
-      <p class="dest-read" aria-live="polite"><span class="dr-main"></span> <span class="dr-sub"></span></p>
-      <div class="dl-actions"><a class="cta" href="#flowers">Choose flowers</a><button class="dl-change" type="button">Change address</button></div>
-    </div>
+    <div class="hero-ctas"><a class="cta" href="#basket" data-open-basket>Check delivery to your address</a><a class="cta-2" href="#flowers">See the flower menu</a></div>
   </div>
 </section>
 
@@ -184,8 +135,55 @@
           <div class="tk-empty"><p>Your basket is empty.</p><button type="button" class="tk-browse">Browse the flower menu</button></div>
         </section>
         <section class="tk-step" data-s="1" hidden>
-          <div class="tk-route"><svg class="mini" viewBox="0 0 1240 800" aria-hidden="true"></svg><p class="tk-dest"></p><button class="tk-change" type="button">Change address</button></div>
-          <label class="fld"><span>Street address</span><input type="text" name="addr" autocomplete="street-address" placeholder="12 Orange Street"></label>
+          <div id="deliver" class="tk-deliver">
+  <div class="dl-card">
+    <div class="dl-ask">
+      <h2 id="dl-h">Where are the flowers going?</h2>
+      <p class="dl-intro">Type a Nantucket address and we'll show you the way from our field.</p>
+    <div class="addr-wrap">
+    <div class="addr">
+      <label class="vh" for="addr-in">Delivery address on Nantucket</label>
+      <input id="addr-in" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addr-list" placeholder="Type an address" autocomplete="off" autocapitalize="words" enterkeyhint="go">
+      <button type="button" class="addr-go">Check delivery</button>
+    </div>
+    <ul id="addr-list" data-lenis-prevent class="addr-list" role="listbox" aria-label="Matching addresses" hidden></ul>
+    </div>
+      <p class="dl-err" role="alert"></p>
+    </div>
+    <div class="dl-done" hidden>
+      <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle class="tick-c" cx="32" cy="32" r="29" fill="none" stroke="#243D46" stroke-width="3"/><path class="tick-p" d="M19 33 L28 42 L46 23" fill="none" stroke="#F09366" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h3 class="dl-thanks" tabindex="-1">Thank you.</h3><p class="dl-msg"></p></div>
+    </div>
+    <div class="dl-map" hidden>
+      <div class="chart-vp">
+        <button class="whole" type="button">Whole island</button>
+    <svg class="chart" viewBox="0 0 1240 800" role="img" aria-label="Chart of Nantucket Island. Tap a spot on land to set where your flowers are going.">
+      <defs>
+        <mask id="tripMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><path class="trip-mask" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></mask>
+        
+      </defs>
+      <g class="grat"></g>
+      <g class="shoal"></g>
+      <g class="land"></g>
+      <g class="coast"></g>
+      <g class="labels"></g>
+      <g class="rose" transform="translate(1168 150) scale(.82)"></g>
+      <g class="scale" transform="translate(70 760)"></g>
+      <g class="trip" mask="url(#tripMask)"><path fill="none" stroke="#243D46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#F09366" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/></g>
+      <g class="dest" opacity="0"><g class="dest-in"><path d="M0 0 C-4 -9 -13 -15 -13 -24 A13 13 0 1 1 13 -24 C13 -15 4 -9 0 0Z" fill="#F09366" stroke="#243D46" stroke-width="2" stroke-linejoin="round"/><circle cy="-24" r="4.6" fill="#fff"/></g></g>
+      <g class="field-pin"></g>
+      <circle class="car" r="8" fill="#F09366" stroke="#243D46" stroke-width="2.5" opacity="0"/>
+      <text class="nfn" x="1220" y="788" text-anchor="end">Not for navigation</text>
+    </svg>
+      </div>
+    </div>
+    <div class="dl-foot" hidden>
+      <p class="dest-read" aria-live="polite"><span class="dr-main"></span> <span class="dr-sub"></span></p>
+      <div class="dl-actions"><a class="cta" href="#flowers">Choose flowers</a><button class="dl-change" type="button">Change address</button></div>
+    </div>
+  </div>
+          </div>
+          <input type="hidden" name="addr">
           <label class="fld"><span>Who are they for?</span><input type="text" name="rname" autocomplete="off" placeholder="Recipient's name"></label>
         </section>
         <section class="tk-step" data-s="2" hidden>
