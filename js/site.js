@@ -256,46 +256,56 @@ function prepIsland() {
   gsap.set($('.dest', svg), { opacity: 0 });
   gsap.set($('.trip-mask', svg), { strokeDasharray: 99999, strokeDashoffset: 99999 });
 }
+// step 2 only confirms the address; the route itself plays after the request is sent
+let pending = null;
+function computeDest(x, y, addr) {
+  const d = lineD(roadTo(x, y));
+  lastRoute = d;
+  const tmp = el('path', { d }, svg); const L = tmp.getTotalLength(); tmp.remove();
+  dest = { x, y, name: addr.label, miles: L / MILE };
+  pending = { x, y, addr };
+}
 function deliverTo(x, y, addr) {
   seq && seq.kill(); tripTl && tripTl.kill();
-  $('.dl-msg').textContent = `We deliver to ${addr.label}. Here's the way from our field.`;
+  computeDest(x, y, addr);
+  const m = dest.miles < 1.2 ? 'about a mile' : `about ${dest.miles.toFixed(1)} miles`;
+  $('.dl-msg').textContent = `We deliver to ${addr.label}, ${m} by road from our field. You'll see it on its way once you send.`;
   const showFoot = () => { foot.hidden = false; window.gsap && !reduce && gsap.fromTo(foot, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }); };
-  if (!window.gsap || reduce) {
-    ask.hidden = true; done.hidden = false; mapBox.hidden = false; prepIsland();
-    svg.setAttribute('viewBox', viewFor(fieldBox(), 0).join(' '));
-    setDest(x, y, null, addr, { onStart: showFoot });
-    $('.dl-thanks').focus();
-    return;
-  }
-  const field = () => viewFor(fieldBox(), 0);
+  if (!window.gsap || reduce) { ask.hidden = true; done.hidden = false; showFoot(); $('.dl-thanks').focus(); return; }
   seq = gsap.timeline();
-  seq.to(ask, { height: 0, opacity: 0, duration: 0.5, ease: 'power2.inOut', onComplete: () => { ask.hidden = true; gsap.set(ask, { clearProps: 'height,opacity' }); } })
+  seq.to(ask, { height: 0, opacity: 0, duration: 0.45, ease: 'power2.inOut', onComplete: () => { ask.hidden = true; gsap.set(ask, { clearProps: 'height,opacity' }); } })
     .add(() => { done.hidden = false; $('.dl-thanks').focus({ preventScroll: true }); })
     .fromTo(done, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 })
     .fromTo('.tick-c', { strokeDasharray: 183, strokeDashoffset: 183 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, '<')
     .fromTo('.tick-p', { strokeDasharray: 42, strokeDashoffset: 42 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, '-=0.1')
     .fromTo('.tick', { scale: 0.7, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.7, ease: 'back.out(3)' }, '<-0.3')
-    .add(() => {
-      mapBox.hidden = false; prepIsland();
-      const h = mapBox.offsetHeight;
-      const top = card.getBoundingClientRect().top + scrollY - 16;
-      if (Math.abs(scrollY - top) > 40) window.scrollTo({ top, behavior: 'smooth' });
-      const coast = $$('.coast .cs', svg), fv = field();
-      seq.add(gsap.timeline()
-        .fromTo(mapBox, { height: 0 }, { height: h, duration: 0.9, ease: 'power3.inOut', clearProps: 'height' })
-        .fromTo(svg, { scale: 0.86, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 1, ease: 'back.out(1.5)' }, '<0.25')
-        .to(coast, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', stagger: 0.08 }, '<0.1')
-        .to(['.shoal', '.land', '.grat'], { opacity: 1, duration: 0.7, stagger: 0.08 }, '<0.7')
-        .to(['.roads', '.labels', '.scale', '.nfn', '.whole'], { opacity: 1, duration: 0.6 }, '<0.3')
-        .to('.rose', { opacity: 1, rotate: 0, duration: 1.2, ease: 'expo.out' }, '<')
-        .add(camera(fv, 1.7, 'power3.inOut'), '+=0.25')
-        .fromTo('.field-pin', { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(2.4)' }, '-=0.6')
-        .fromTo('.pulse', { attr: { r: 26 }, opacity: 0.9 }, { attr: { r: 70 }, opacity: 0, duration: 1.4, ease: 'power2.out' }, '-=0.3')
-        .add(() => setDest(x, y, null, addr, { onStart: showFoot }), '-=0.6'));
-    }, '+=0.35');
+    .add(showFoot, '-=0.2');
+}
+// after "Send request": the island appears and the flowers set off from the field to the address
+function playRoute(host) {
+  if (!pending) return;
+  const { x, y, addr } = pending;
+  seq && seq.kill(); tripTl && tripTl.kill();
+  host.appendChild(mapBox);
+  mapBox.hidden = false; prepIsland();
+  if (!window.gsap || reduce) { svg.setAttribute('viewBox', viewFor(fieldBox(), 0).join(' ')); setDest(x, y, null, addr); return; }
+  const h = mapBox.offsetHeight, coast = $$('.coast .cs', svg), fv = viewFor(fieldBox(), 0);
+  seq = gsap.timeline({ delay: 0.5 })
+    .fromTo(mapBox, { height: 0 }, { height: h, duration: 0.8, ease: 'power3.inOut', clearProps: 'height' })
+    .fromTo(svg, { scale: 0.9, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.9, ease: 'back.out(1.5)' }, '<0.2')
+    .to(coast, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', stagger: 0.08 }, '<0.1')
+    .to(['.shoal', '.land', '.grat'], { opacity: 1, duration: 0.6, stagger: 0.08 }, '<0.6')
+    .to(['.roads', '.labels', '.scale', '.nfn', '.whole'], { opacity: 1, duration: 0.5 }, '<0.3')
+    .to('.rose', { opacity: 1, rotate: 0, duration: 1.1, ease: 'expo.out' }, '<')
+    .add(camera(fv, 1.5, 'power3.inOut'), '+=0.2')
+    .fromTo('.field-pin', { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(2.4)' }, '-=0.6')
+    .fromTo('.pulse', { attr: { r: 26 }, opacity: 0.9 }, { attr: { r: 70 }, opacity: 0, duration: 1.4, ease: 'power2.out' }, '-=0.3')
+    .add(() => setDest(x, y, null, addr), '-=0.6');
 }
 function resetCard() {
   seq && seq.kill(); tripTl && tripTl.kill();
+  if (mapBox.parentElement !== card) card.insertBefore(mapBox, foot);
+  pending = null; dest = null;
   done.hidden = true; mapBox.hidden = true; foot.hidden = true; ask.hidden = false;
   if (window.gsap) gsap.set([ask, done, foot], { clearProps: 'all' });
   inp.value = ''; $('.dl-err').textContent = '';
@@ -624,7 +634,9 @@ form.addEventListener('submit', (e) => {
   if (!check(step)) return;
   if (step < 3) return setStep(step + 1, 1);
   for (let k = 0; k < 3; k++) if (!check(k)) return setStep(k, -1);
-  view('done'); miniChart($('.done-mini'));
+  view('done');
+  $('.done-route').textContent = `From our field to ${dest.name}, about ${dest.miles.toFixed(1)} miles by road.`;
+  playRoute($('.done-map'));
   $('.tk-title').textContent = 'All done'; $('.tk-kicker').hidden = true; $('.tk-prog').hidden = true;
   if (window.gsap && !reduce) {
     const c = $('.tk-tick circle'), t = $('.tk-tick path');

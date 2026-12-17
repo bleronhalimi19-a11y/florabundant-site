@@ -601,3 +601,10 @@ html.lenis.lenis-stopped{overflow:visible}
 .tk-deliver .dest-read{font-size:14px}
 @media (max-width:899px){.tk-deliver .addr{flex-wrap:wrap}.tk-deliver .addr input,.tk-deliver .addr button{flex:1 1 100%}}
 .ticket[hidden],.scrim[hidden]{display:none!important}
+
+/* the route plays on the final screen */
+.tk-deliver .dest-read{display:none}
+.done-map{width:100%;margin-top:6px}
+.done-map .dl-map{margin:0;border-radius:8px;overflow:hidden;background:var(--sea)}
+.done-route{font-size:14px!important;font-weight:500;color:var(--g)!important}
+.done-route:empty{display:none}
