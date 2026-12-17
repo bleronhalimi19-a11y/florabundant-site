@@ -171,27 +171,45 @@
 
 <div class="scrim" hidden></div>
 <aside id="ticket" data-lenis-prevent class="ticket" role="dialog" aria-modal="true" aria-labelledby="tk-h" hidden>
-  <div class="tk-top"><h2 id="tk-h">Your delivery</h2><button class="tk-close" type="button" aria-label="Close your delivery"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+  <div class="tk-top">
+    <div><p class="tk-kicker" aria-live="polite">Step <span class="tk-n">1</span> of 4</p><h2 id="tk-h" class="tk-title">Your flowers</h2></div>
+    <button class="tk-close" type="button" aria-label="Close your basket"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <ol class="tk-prog" aria-hidden="true"><li class="on"><i></i>Flowers</li><li><i></i>Where</li><li><i></i>When</li><li><i></i>Send</li></ol>
   <div class="tk-view" data-v="main">
-    <div class="tk-route"><svg class="mini" viewBox="0 0 1240 800" aria-hidden="true"></svg><p class="tk-dest"></p><button class="tk-change" type="button">Change on the chart</button></div>
-    <ul class="tk-lines"></ul>
-    <p class="tk-empty">Nothing added yet. Pick stems from the menu.</p>
     <form class="tk-form" novalidate>
-      <label>Date<input type="date" name="date"></label>
-      <label>Street address<input type="text" name="addr" autocomplete="street-address"></label>
-      <label>Recipient's name<input type="text" name="rname"></label>
-      <label>Your email<input type="email" name="email" autocomplete="email"></label>
-      <label>Card message (optional)<textarea name="msg" rows="2"></textarea></label>
-      <p class="tk-err" role="alert"></p>
-      <p class="tk-fine">Anita confirms the flowers, date and total by email before anything is charged.</p>
-      <button type="submit" class="tk-send">Send request</button>
+      <div class="tk-body">
+        <section class="tk-step" data-s="0">
+          <ul class="tk-lines"></ul>
+          <div class="tk-empty"><p>Your basket is empty.</p><button type="button" class="tk-browse">Browse the flower menu</button></div>
+        </section>
+        <section class="tk-step" data-s="1" hidden>
+          <div class="tk-route"><svg class="mini" viewBox="0 0 1240 800" aria-hidden="true"></svg><p class="tk-dest"></p><button class="tk-change" type="button">Change address</button></div>
+          <label class="fld"><span>Street address</span><input type="text" name="addr" autocomplete="street-address" placeholder="12 Orange Street"></label>
+          <label class="fld"><span>Who are they for?</span><input type="text" name="rname" autocomplete="off" placeholder="Recipient's name"></label>
+        </section>
+        <section class="tk-step" data-s="2" hidden>
+          <fieldset class="tk-days"><legend>Pick a day</legend><div class="day-chips"></div></fieldset>
+          <label class="fld fld-sm"><span>Or choose another date</span><input type="date" name="date"></label>
+          <label class="fld"><span>Card message <em>optional</em></span><textarea name="msg" rows="3" placeholder="A few words for the card"></textarea></label>
+        </section>
+        <section class="tk-step" data-s="3" hidden>
+          <label class="fld"><span>Your email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
+          <dl class="tk-review"></dl>
+          <p class="tk-fine">Anita confirms the flowers, date and total by email before anything is charged.</p>
+        </section>
+        <p class="tk-err" role="alert"></p>
+      </div>
+      <div class="tk-nav"><button type="button" class="tk-back">Back</button><button type="submit" class="tk-next">Continue</button></div>
     </form>
   </div>
-  <div class="tk-view" data-v="done" hidden>
-    <svg class="mini done-mini" viewBox="0 0 1240 800" aria-hidden="true"></svg>
+  <div class="tk-view tk-doneview" data-v="done" hidden>
+    <svg class="tk-tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#F09366" stroke-width="3"/><path d="M19 33l9 9 17-19" fill="none" stroke="#243D46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h3>Request received.</h3>
     <p>It's pending confirmation. Anita will email you about the flowers, date and price before anything is charged.</p>
+    <svg class="mini done-mini" viewBox="0 0 1240 800" aria-hidden="true"></svg>
     <p class="tk-fine">Concept preview: nothing was sent.</p>
+    <button type="button" class="tk-finish">Back to the site</button>
   </div>
 </aside>
 

@@ -415,10 +415,10 @@ function sync(bump) {
   $('.tk-btn').setAttribute('aria-label', `Your basket, ${n} ${n === 1 ? 'bunch' : 'bunches'}`);
   $$('.lg-add').forEach((b) => { const q = bag[b.dataset.id] || 0; b.classList.toggle('on', q > 0); b.textContent = q ? `× ${q}` : 'Add'; b.setAttribute('aria-label', q ? `Add another ${byId[b.dataset.id].name}, ${q} added` : `Add ${byId[b.dataset.id].name}`); });
   $('.dock-txt').textContent = [dest ? `To ${dest.name}` : 'Your delivery', n ? `${n} ${n === 1 ? 'bunch' : 'bunches'}` : ''].filter(Boolean).join(' · ');
-  $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${glyph(i, 28)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
+  $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${i.img ? `<img src="img/${i.img}" alt="" style="object-position:${i.pos || '50% 50%'}">` : glyph(i, 56)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
   $('.tk-empty').hidden = n > 0;
-  $('.tk-dest').textContent = dest ? `To ${dest.name}, about ${dest.miles.toFixed(1)} miles from the field.` : 'No destination yet. Tap the chart to choose one.';
-  $('.tk-change').textContent = dest ? 'Change address' : 'Add an address';
+  $('.tk-dest').textContent = dest ? `To ${dest.name}, about ${dest.miles.toFixed(1)} miles from the field.` : 'No address checked yet. Check one first and the route appears here.';
+  $('.tk-change').textContent = dest ? 'Change address' : 'Check an address';
   miniChart($('.mini'));
 }
 $('.tk-lines').addEventListener('click', (e) => { const b = e.target.closest('button[data-d]'); if (!b) return; const id = b.dataset.id; bag[id] = Math.max(0, Math.min(9, (bag[id] || 0) + +b.dataset.d)); if (!bag[id]) delete bag[id]; sync(); });
@@ -426,7 +426,7 @@ let lastFocus;
 const desk = () => matchMedia('(min-width: 900px)').matches;
 function view(v) { $$('.tk-view').forEach((x) => (x.hidden = x.dataset.v !== v)); }
 function openTk() {
-  lastFocus = document.activeElement; view('main'); sync(); tk.hidden = false; scrim.hidden = false;
+  lastFocus = document.activeElement; view('main'); sync(); setStep(0, 0, true); tk.hidden = false; scrim.hidden = false;
   if (window.gsap && !reduce) { gsap.fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }); gsap.fromTo(tk, desk() ? { xPercent: 100 } : { yPercent: 100 }, { xPercent: 0, yPercent: 0, duration: 0.7, ease: 'expo.out' }); }
   $('.tk-close').focus();
 }
@@ -538,22 +538,101 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tk.hidd
 $('.tk-change').addEventListener('click', () => closeTk(() => { $('#deliver').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); resetCard(); }));
 const form = $('.tk-form');
 const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; })();
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const longDate = (v) => new Date(v + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 form.elements.date.min = tomorrow;
+
+// ---------- the basket, one step at a time ----------
+const STEPS = ['Your flowers', 'Where are they going?', 'When should they arrive?', 'Check and send'];
+let step = 0;
+const steps = $$('.tk-step');
+function setStep(n, dir = 1, instant = false) {
+  step = n;
+  $('.tk-kicker').hidden = false; $('.tk-prog').hidden = false;
+  steps.forEach((el) => (el.hidden = +el.dataset.s !== n));
+  $$('.tk-prog li').forEach((li, k) => li.classList.toggle('on', k <= n));
+  $('.tk-n').textContent = n + 1;
+  $('.tk-title').textContent = STEPS[n];
+  $('.tk-back').hidden = n === 0;
+  const next = $('.tk-next');
+  next.textContent = n === 3 ? 'Send request' : 'Continue';
+  next.classList.toggle('send', n === 3);
+  $('.tk-err').textContent = '';
+  if (n === 2) chips();
+  if (n === 3) review();
+  $('.tk-body').scrollTop = 0;
+  const el = steps[n];
+  if (!instant && window.gsap && !reduce) {
+    gsap.fromTo(el, { x: dir * 36, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'expo.out', clearProps: 'transform' });
+    gsap.fromTo('.tk-title', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+  }
+  if (!instant) { const first = el.querySelector('input:not([type=date]), textarea'); first && desk() && first.focus({ preventScroll: true }); }
+}
+// day buttons: the next eight days from tomorrow
+function chips() {
+  const box = $('.day-chips'), f = form.elements;
+  if (!box.children.length) {
+    const d = new Date(); let html = '';
+    for (let k = 1; k <= 8; k++) {
+      d.setDate(d.getDate() + 1);
+      const wd = k === 1 ? 'Tmrw' : d.toLocaleDateString('en-US', { weekday: 'short' });
+      html += `<button type="button" data-d="${iso(d)}" aria-pressed="false" aria-label="${longDate(iso(d))}"><b>${wd}</b><span>${d.getDate()}</span></button>`;
+    }
+    box.innerHTML = html;
+  }
+  $$('button', box).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.d === f.date.value)));
+}
+$('.day-chips').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  form.elements.date.value = b.dataset.d; form.elements.date.setAttribute('aria-invalid', 'false');
+  $('.day-chips').classList.remove('bad'); $('.tk-err').textContent = '';
+  chips();
+  if (window.gsap && !reduce) gsap.fromTo(b, { scale: 0.92 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.45)' });
+});
+form.elements.date.addEventListener('change', chips);
+function review() {
+  const f = form.elements, n = total();
+  const flowers = ITEMS.filter((i) => bag[i.id]).map((i) => `${i.name}${bag[i.id] > 1 ? ' × ' + bag[i.id] : ''}`).join(', ');
+  const row = (k, v, s) => `<div><dt>${k}</dt><dd>${v}</dd><button type="button" data-go="${s}">Edit</button></div>`;
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('.tk-review').innerHTML = row('Flowers', `${n} ${n === 1 ? 'bunch' : 'bunches'}: ${esc(flowers)}`, 0)
+    + row('To', `${esc(f.rname.value.trim())}<br>${esc(f.addr.value.trim())}`, 1)
+    + row('Arrives', f.date.value ? longDate(f.date.value) : '', 2)
+    + row('Card', f.msg.value.trim() ? esc(f.msg.value.trim()) : '<span style="color:var(--ink2);font-weight:400">No message</span>', 2);
+}
+$('.tk-review').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) setStep(+b.dataset.go, -1); });
+// each step checks only its own questions
+function check(n) {
+  const f = form.elements, bad = [];
+  const need = (el, ok, msg) => { if (el) el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(msg); };
+  if (n === 0) need(null, total() > 0, 'Add at least one bunch from the menu, or build your own.');
+  if (n === 1) {
+    need(null, !!dest, 'Choose where the flowers are going on the map first.');
+    need(f.addr, f.addr.value.trim().length > 3, 'Add the street address.');
+    need(f.rname, f.rname.value.trim(), "Add the recipient's name.");
+  }
+  if (n === 2) { const ok = f.date.value && f.date.value >= tomorrow; need(f.date, ok, 'Pick a day, tomorrow or later.'); $('.day-chips').classList.toggle('bad', !ok); }
+  if (n === 3) need(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value), 'Add an email Anita can reply to.');
+  $('.tk-err').textContent = bad.join(' ');
+  if (bad.length && window.gsap && !reduce) gsap.fromTo('.tk-err', { x: -6 }, { x: 0, duration: 0.5, ease: 'elastic.out(1,0.3)' });
+  return !bad.length;
+}
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const f = form.elements, bad = [];
-  const need = (n, ok, msg) => { if (n) n.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(msg); };
-  need(null, !!dest, 'Choose where the flowers are going on the chart.');
-  need(null, total() > 0, 'Add at least one bunch from the menu, or build your own.');
-  need(f.date, f.date.value && f.date.value >= tomorrow, 'Choose tomorrow or later.');
-  need(f.addr, f.addr.value.trim().length > 3, 'Add the street address.');
-  need(f.rname, f.rname.value.trim(), "Add the recipient's name.");
-  need(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value), 'Add an email Anita can reply to.');
-  $('.tk-err').textContent = bad.join(' ');
-  if (bad.length) return;
+  if (!check(step)) return;
+  if (step < 3) return setStep(step + 1, 1);
+  for (let k = 0; k < 3; k++) if (!check(k)) return setStep(k, -1);
   view('done'); miniChart($('.done-mini'));
-  if (window.gsap && !reduce) { const r = $('.done-mini path[stroke-dasharray]'); r && gsap.from(r, { opacity: 0, duration: 0.8 }); }
+  $('.tk-title').textContent = 'All done'; $('.tk-kicker').hidden = true; $('.tk-prog').hidden = true;
+  if (window.gsap && !reduce) {
+    const c = $('.tk-tick circle'), t = $('.tk-tick path');
+    [c, t].forEach((p) => { const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: p === c ? 0.7 : 0.45, delay: p === c ? 0 : 0.55, ease: 'power2.out' }); });
+    gsap.from('.tk-doneview > :not(.tk-tick)', { opacity: 0, y: 14, duration: 0.6, stagger: 0.07, delay: 0.6, ease: 'power3.out' });
+  }
 });
+$('.tk-back').addEventListener('click', () => step > 0 && setStep(step - 1, -1));
+$('.tk-browse').addEventListener('click', () => closeTk(() => $('#flowers').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })));
+$('.tk-finish').addEventListener('click', () => closeTk());
 
 // ---------- photos: reveal once loaded and in view ----------
 function reveal(img, delay = 0) {
