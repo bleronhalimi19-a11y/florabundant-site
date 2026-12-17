@@ -427,14 +427,14 @@ const desk = () => matchMedia('(min-width: 900px)').matches;
 function view(v) { $$('.tk-view').forEach((x) => (x.hidden = x.dataset.v !== v)); }
 function openTk() {
   lastFocus = document.activeElement; view('main'); sync(); setStep(0, 0, true); tk.hidden = false; scrim.hidden = false;
-  if (window.gsap && !reduce) { gsap.fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }); gsap.fromTo(tk, desk() ? { xPercent: 100 } : { yPercent: 100 }, { xPercent: 0, yPercent: 0, duration: 0.7, ease: 'expo.out' }); }
+  if (window.gsap && !reduce) { gsap.fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }); gsap.fromTo(tk, desk() ? { y: 24, scale: 0.96, opacity: 0 } : { yPercent: 100 }, { y: 0, yPercent: 0, scale: 1, opacity: 1, duration: desk() ? 0.5 : 0.7, ease: 'expo.out', clearProps: 'transform,opacity' }); }
   $('.tk-close').focus();
 }
 function closeTk(after) {
   const done = () => { tk.hidden = true; scrim.hidden = true; if (typeof after === 'function') after(); else lastFocus && lastFocus.focus && lastFocus.focus(); };
   if (!window.gsap || reduce) return done();
   gsap.to(scrim, { autoAlpha: 0, duration: 0.25 });
-  gsap.to(tk, Object.assign(desk() ? { xPercent: 100 } : { yPercent: 100 }, { duration: 0.4, ease: 'power3.in', onComplete: done }));
+  gsap.to(tk, Object.assign(desk() ? { y: 16, scale: 0.97, opacity: 0 } : { yPercent: 100 }, { duration: desk() ? 0.25 : 0.4, ease: 'power3.in', onComplete: () => { gsap.set(tk, { clearProps: 'transform,opacity' }); done(); } }));
 }
 // keep the delivery bar out of the way while the hero's own buttons are on screen
 const heroBtns = $('.hero-ctas');

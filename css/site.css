@@ -556,3 +556,30 @@ html.lenis.lenis-stopped{overflow:visible}
   .tk-nav{padding:16px 28px 22px}
 }
 .tk-prog[hidden],.tk-kicker[hidden]{display:none}
+
+/* basket: a compact centred modal on desktop, crisper corners everywhere */
+.ticket{border-radius:12px 12px 0 0}
+.tk-lines li,.tk-empty,.tk-route,.tk-review{border-radius:8px}
+.tk-lines img,.tk-lines li>svg,.tk-route .mini{border-radius:6px}
+.tk-form .fld input,.tk-form .fld textarea,.day-chips button,.tk-back,.tk-next,.tk-browse,.tk-finish{border-radius:8px}
+.tk-close{border-radius:8px}
+@media (min-width:900px){
+  .ticket{inset:0;margin:auto;width:min(560px,92vw);height:fit-content;max-height:min(720px,88vh);border-radius:12px;box-shadow:0 40px 100px -30px rgba(36,61,70,.55),0 0 0 1px rgba(36,61,70,.06)}
+  .tk-body{flex:0 1 auto}
+  .tk-view[data-v=main]{flex:0 1 auto}
+  .tk-form{flex:0 1 auto}
+  .day-chips{grid-template-columns:repeat(8,1fr);gap:6px}
+  .day-chips button{min-height:60px;padding:8px 2px}
+  .tk-route{display:grid;grid-template-columns:200px 1fr;gap:4px 16px;align-items:center}
+  .tk-route .mini{grid-row:1/3}
+  .tk-route .tk-dest{margin:0;align-self:end}
+  .tk-route .tk-change{align-self:start;justify-self:start}
+  .scrim{background:rgba(36,61,70,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+}
+@media (max-width:899px){
+  .tk-route{display:grid;grid-template-columns:132px 1fr;gap:2px 12px;align-items:center;padding:8px}
+  .tk-route .mini{grid-row:1/3}
+  .tk-route .tk-dest{margin:0;align-self:end;font-size:14px}
+  .tk-route .tk-change{align-self:start;justify-self:start;font-size:13px;min-height:32px}
+  .ticket{max-height:88svh}
+}
