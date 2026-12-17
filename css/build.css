@@ -65,3 +65,32 @@
 @view-transition{navigation:auto}
 .bb-wrap{view-transition-name:bunch-wrap}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* the gift card, written in real time */
+@font-face{font-family:Caveat;src:url(../img/caveat-500.woff2) format("woff2");font-weight:500;font-display:swap}
+.bb-wrapbox{position:relative;display:block}
+.bb-card{position:absolute;right:-30%;bottom:12%;width:58%;min-height:34%;padding:14% 9% 9%;background:#FFFDF8;border-radius:4px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 14px 28px -12px rgba(36,61,70,.45),0 2px 6px rgba(36,61,70,.12);transform:rotate(-6deg);transform-origin:20% 10%;z-index:2}
+.bb-card[hidden]{display:none}
+.bb-card::after{content:"";position:absolute;inset:6px;border:1px solid rgba(240,147,102,.35);border-radius:2px;pointer-events:none}
+.bb-card-hole{position:absolute;left:12%;top:8%;width:8px;height:8px;border-radius:50%;background:#EFE6DC;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.bb-card-hole::before{content:"";position:absolute;left:3px;bottom:5px;width:2px;height:46px;background:#8A6A44;transform:rotate(28deg);transform-origin:50% 100%;border-radius:1px}
+.bb-card-txt{margin:0;font-family:Caveat,'Segoe Script','Bradley Hand',cursive;font-weight:500;font-size:clamp(15px,4.6vw,20px);line-height:1.12;color:#2B3F47;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+.bb-card-txt .caret{display:inline-block;width:1.5px;height:1em;margin-left:1px;vertical-align:-2px;background:var(--coral);animation:bbcaret 1s steps(1) infinite}
+@keyframes bbcaret{50%{opacity:0}}
+.bb-msg{display:grid;gap:8px;margin:18px var(--pad) 0}
+.bb-msg-h{font-weight:500;font-size:16px}
+.bb-msg-h em{font-style:normal;font-weight:400;font-size:13px;color:var(--ink2);margin-left:4px}
+.bb-msg textarea{width:100%;min-height:84px;padding:12px 14px;font:inherit;font-size:16px;color:var(--g);background:#fff;border:1.5px solid #DCD6D0;border-radius:8px;resize:vertical}
+.bb-msg textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px rgba(240,147,102,.25)}
+.bb-count{justify-self:end;font-size:12px;color:var(--ink2)}
+@media (min-width:900px){
+  .bb-msg{margin:20px 0 0}
+  .bb-card{right:-34%;width:56%}
+  .bb-card-txt{font-size:clamp(18px,1.7vw,24px)}
+}
+@media (prefers-reduced-motion:reduce){.bb-card-txt .caret{animation:none}}
+
+.bb-card-mini{position:relative;right:auto;bottom:auto;display:block;width:min(260px,72%);min-height:96px;margin:4px auto 6px;padding:26px 20px 16px;transform:rotate(-3deg)}
+.bb-card-mini .bb-card-hole::before{display:none}
+.bb-card-mini .bb-card-txt{display:block;font-size:21px}
+@media (min-width:900px){.bb-card-mini{display:none!important}}

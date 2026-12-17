@@ -4,7 +4,7 @@
   const B = window.BUNCH;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gs = window.gsap && !reduce ? window.gsap : null;
-  const KEY = 'fb-own-bunch';
+  const KEY = 'fb-own-bunch', CARD = 'fb-own-card';
 
   const wrap = B.mount($('.bb-wrap'));
   const order = []; // ids in the order they were added, so it can be restored
@@ -44,6 +44,29 @@
   });
   $('.bb-undo').addEventListener('click', () => { if (wrap.removeLast()) { order.pop(); update(); } });
   $('.bb-clear').addEventListener('click', () => { wrap.clear(); order.length = 0; update(); });
+  // the card: what's typed appears on it straight away, in handwriting
+  const ta = $('.bb-msg textarea'), card = $('.bb-wrapbox .bb-card'), txt = $('.bb-wrapbox .bb-card-txt'), mini = $('.bb-card-mini'), miniTxt = $('.bb-card-mini .bb-card-txt');
+  let typing = null;
+  function writeCard(animate) {
+    const v = ta.value;
+    $('.bb-count').textContent = `${v.length} / 140`;
+    const was = !card.hidden;
+    card.hidden = !v.trim();
+    txt.textContent = v;
+    mini.hidden = card.hidden; miniTxt.textContent = v; miniTxt.style.fontSize = v.length > 90 ? '17px' : '';
+    // longer notes get slightly smaller writing so they stay on the card
+    txt.style.fontSize = v.length > 90 ? '0.78em' : v.length > 50 ? '0.9em' : '';
+    if (document.activeElement === ta) [txt, miniTxt].forEach((t) => { const c = document.createElement('span'); c.className = 'caret'; t.appendChild(c); });
+    if (!card.hidden && !was && animate && gs) gs.fromTo([card, mini], { scale: 0.4, rotation: -24, opacity: 0, y: 30 }, { scale: 1, rotation: -6, opacity: 1, y: 0, duration: 0.8, ease: 'back.out(1.7)' });
+    else if (!card.hidden && animate && gs) { clearTimeout(typing); gs.to(card, { rotation: -6 + (Math.random() * 2 - 1), duration: 0.25, overwrite: 'auto' }); }
+    try { v.trim() ? sessionStorage.setItem(CARD, v) : sessionStorage.removeItem(CARD); } catch (e) { /* storage can be off */ }
+  }
+  ta.addEventListener('input', () => writeCard(true));
+  ta.addEventListener('focus', () => writeCard(false));
+  ta.addEventListener('blur', () => writeCard(false));
+  try { ta.value = sessionStorage.getItem(CARD) || ''; } catch (e) { /* storage can be off */ }
+  writeCard(false);
+
   $('.bb-go').addEventListener('click', () => {
     if (!wrap.size()) return;
     update();

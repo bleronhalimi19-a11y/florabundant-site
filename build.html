@@ -24,7 +24,10 @@
       <button type="button" class="bb-undo" disabled>Undo</button>
       <button type="button" class="bb-clear" disabled>Start over</button>
     </div>
-    <svg class="bb-wrap" role="img" aria-label="A kraft paper wrap tied with twine. Stems you pick appear in it."></svg>
+    <div class="bb-wrapbox">
+      <svg class="bb-wrap" role="img" aria-label="A kraft paper wrap tied with twine. Stems you pick appear in it."></svg>
+      <div class="bb-card" aria-hidden="true" hidden><span class="bb-card-hole"></span><p class="bb-card-txt"></p></div>
+    </div>
     <div class="bb-status">
       <p class="bb-pill" aria-live="polite">No stems yet</p>
       <p class="bb-hint">Tap flowers below to add them to your wrap.</p>
@@ -35,6 +38,12 @@
     <h2 id="pick-h">Pick from the field</h2>
     <ul class="bb-list"></ul>
     <p class="bb-sum" hidden></p>
+    <label class="bb-msg">
+      <span class="bb-msg-h">Add a card <em>optional</em></span>
+      <span class="bb-card bb-card-mini" aria-hidden="true" hidden><span class="bb-card-hole"></span><span class="bb-card-txt"></span></span>
+      <textarea name="card" rows="3" maxlength="140" placeholder="Write your message and watch it appear on the card"></textarea>
+      <small class="bb-count" aria-live="polite">0 / 140</small>
+    </label>
     <p class="bb-fine">An example of what's growing. Anita confirms the stems and the price by email before anything is charged.</p>
   </section>
 

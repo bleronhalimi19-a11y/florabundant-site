@@ -411,6 +411,8 @@ try {
     bag.own = 1;
   }
 } catch (err) { /* storage can be off */ }
+// a card written on the bunch builder fills the basket's card message
+try { const note = sessionStorage.getItem('fb-own-card'); if (note) $('.tk-form [name=msg]').value = note; } catch (err) { /* storage can be off */ }
 
 // ---------- ticket ----------
 const tk = $('#ticket'), scrim = $('.scrim');
