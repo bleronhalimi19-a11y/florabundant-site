@@ -323,9 +323,38 @@ grid.innerHTML = ITEMS.filter((i) => i.g).map((i) => `<li class="mn-card" data-i
 grid.addEventListener('click', (e) => {
   const b = e.target.closest('.lg-add'); if (!b) return;
   bag[b.dataset.id] = Math.min(9, (bag[b.dataset.id] || 0) + 1);
-  sync(true);
-  if (window.gsap && !reduce) gsap.fromTo(b, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
+  if (window.gsap && !reduce) {
+    gsap.fromTo(b, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
+    flyToBasket($('.mn-pic img', b.closest('.mn-card')), () => sync(true));
+  } else sync(true);
 });
+
+// a copy of the flower's photo arcs up into the basket, then the basket bounces and the count ticks up
+function flyToBasket(img, done) {
+  const basket = $('.tk-btn');
+  const to = basket.getBoundingClientRect();
+  if (!img || !to.width) { done(); return; }
+  const from = img.getBoundingClientRect();
+  const size = Math.min(from.width, from.height, 120);
+  const fly = document.createElement('img');
+  fly.src = img.currentSrc || img.src; fly.alt = ''; fly.className = 'fly-flower';
+  fly.style.width = fly.style.height = size + 'px';
+  fly.style.objectPosition = img.style.objectPosition || '50% 50%';
+  document.body.appendChild(fly);
+  const x0 = from.left + from.width / 2 - size / 2, y0 = from.top + from.height / 2 - size / 2;
+  const x1 = to.left + to.width / 2 - size / 2, y1 = to.top + to.height / 2 - size / 2;
+  const peak = Math.min(y0, y1) - Math.max(80, Math.abs(y0 - y1) * 0.25);
+  gsap.set(fly, { x: x0, y: y0, scale: 1, opacity: 0 });
+  gsap.timeline({ onComplete: () => fly.remove() })
+    .to(fly, { opacity: 1, scale: 0.86, duration: 0.18, ease: 'power2.out' })
+    .to(fly, { duration: 0.9, ease: 'power2.inOut', motionPath: { path: [{ x: x0, y: y0 }, { x: (x0 + x1) / 2, y: peak }, { x: x1, y: y1 }], curviness: 1.2 }, scale: 24 / size, rotation: 200 })
+    .to(fly, { opacity: 0, duration: 0.12 }, '-=0.08')
+    .add(() => {
+      done();
+      gsap.fromTo(basket, { scale: 1, rotation: 0 }, { keyframes: [{ scale: 1.22, rotation: -12, duration: 0.14 }, { scale: 0.94, rotation: 8, duration: 0.14 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'elastic.out(1,0.35)' }] });
+      gsap.fromTo($('.tk-count', basket), { scale: 0.2 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
+    }, '-=0.1');
+}
 let filterTl = null;
 $('.mn-tabs').addEventListener('click', (e) => {
   const t = e.target.closest('button[data-f]'); if (!t || t.getAttribute('aria-pressed') === 'true') return;
@@ -382,7 +411,8 @@ function miniChart(svgEl) {
 }
 function sync(bump) {
   const n = total();
-  $$('.tk-count').forEach((e) => (e.textContent = n));
+  $$('.tk-count').forEach((e) => { e.textContent = n; if (e.closest('.tk-btn')) e.hidden = !n; });
+  $('.tk-btn').setAttribute('aria-label', `Your basket, ${n} ${n === 1 ? 'bunch' : 'bunches'}`);
   $$('.lg-add').forEach((b) => { const q = bag[b.dataset.id] || 0; b.classList.toggle('on', q > 0); b.textContent = q ? `× ${q}` : 'Add'; b.setAttribute('aria-label', q ? `Add another ${byId[b.dataset.id].name}, ${q} added` : `Add ${byId[b.dataset.id].name}`); });
   $('.dock-txt').textContent = [dest ? `To ${dest.name}` : 'Your delivery', n ? `${n} ${n === 1 ? 'bunch' : 'bunches'}` : ''].filter(Boolean).join(' · ');
   $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${glyph(i, 28)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
@@ -486,6 +516,13 @@ tabs.forEach((t, k) => {
   const bb = fi.getBBox(), pad = 14;
   fi.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2}`);
   $$('path', fi).forEach((p) => p.setAttribute('vector-effect', 'non-scaling-stroke'));
+}
+
+// the navbar gains a soft frosted background once the page has moved
+{
+  const hd = $('.hd');
+  const stick = () => hd.classList.toggle('stuck', scrollY > 12);
+  addEventListener('scroll', stick, { passive: true }); stick();
 }
 
 // phone menu
