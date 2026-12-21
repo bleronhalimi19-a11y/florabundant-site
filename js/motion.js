@@ -80,16 +80,17 @@
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
-  // The horizon opens. At rest the photograph has the frame to itself; the arcs
-  // are set below it and transparent here rather than in the stylesheet, so that
-  // with no JS, or under reduced motion (this file returns early), the curve
-  // keeps its resting styles and simply sits at the foot of the hero.
-  if ($('.hero-open')) {
-    gsap.set('.hero-open', { opacity: 0, yPercent: 62 });
-    gsap.timeline({ defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } })
-      .to('.hero-open', { opacity: 1, yPercent: 0, duration: 0.42 }, 0)
-      .to('.ho-b', { scaleY: 2.3, duration: 0.58 }, 0.26);
+  // The horizon opens. The arc is always fully opaque: fading it in turned it
+  // grey over the photograph and let the hero's bottom edge read as a hard
+  // line beneath it. Instead it is parked below the frame and slides up, and
+  // .hero-open clips it, so at rest the field has the whole frame and the edge
+  // is crisp the entire way. Set here rather than in the stylesheet: this file
+  // returns early under reduced motion, where the arc simply sits at the foot
+  // of the hero the way the reference site's does.
+  if ($('.ho-b')) {
+    gsap.set('.ho-b', { yPercent: 100 });
+    gsap.to('.ho-b', { yPercent: 0, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: '55% top', scrub: 0.45 } });
   }
 
   // ---------- the build-your-own wrap tilts gently with the scroll ----------

@@ -21,25 +21,27 @@ are tuned so those two lines span about 63% of the viewport.
 
 The page opens on a full-bleed photograph of the field with the headline centred on
 it, and nothing else: no subline, no buttons. At rest the photograph has the frame to
-itself. A single solid arc sits on top of it rather than in the layout, faded out and
-pushed below the frame; as the hero scrolls it fades in, rises and flattens, so a
-white curve sweeps up over the field and hands the reader to the cut list underneath.
-It is the colour of that section, so the hero opens into the page rather than ending
-at an edge.
+itself. A single solid arc sits on top of it rather than in the layout, parked below
+the frame; as the hero scrolls it slides up, so a white curve sweeps over the field
+and hands the reader to the cut list underneath. It is the colour of that section, so
+the hero opens into the page rather than ending at an edge.
 
 Three details that are easy to undo by accident:
 
-- One arc, not a stack. Layered translucent bands greyed the photograph and read as
-  stripes rather than as an edge.
+- One arc, not a stack, and it never changes opacity. Layered translucent bands
+  greyed the photograph and read as stripes; fading a single arc in did the same and
+  also let the hero's bottom edge show through underneath it as a hard line. The arc
+  is solid at every point of the scroll and slides instead, clipped by `.hero-open`
+  so nothing escapes into the section below.
 - The arc's *width* sets how deep the curve looks: the wider the ellipse, the flatter
   the slice of it that crosses the screen. 132% is about the shallowest that still
   reads as a curve. It is wider than the screen, so `.hero` clips sideways only
   (`overflow-x: clip`) and the arc can still grow upward out of its own box.
 - The hero image is `118%` tall at `top: -9%`, because the parallax moves it between
   `-4%` and `+6%` and a 100%-tall image drags its own edge into view at rest.
-- The faded-out start is set in `js/motion.js`, not the stylesheet. That file returns
-  early under reduced motion, so the resting styles are a curve that simply sits at
-  the foot of the hero, which is what the reference site does at all times.
+- The parked-below start is set in `js/motion.js`, not the stylesheet. That file
+  returns early under reduced motion, so the resting styles are a curve that simply
+  sits at the foot of the hero, which is what the reference site does at all times.
 
 With no button in the hero, the basket is reached from the header, from the delivery
 dock on a phone, from the Add buttons in the cut list, and from the `#basket` link the

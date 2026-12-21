@@ -194,11 +194,15 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 
    One solid arc, not a stack of translucent ones: layering transparent bands
    over the photograph greyed it and read as stripes rather than as an edge.
+   It never changes opacity either - a fading arc goes grey over the field and
+   lets the hero's bottom edge show through as a hard line underneath it. It is
+   parked below the frame and slides up instead, always fully solid, and
+   .hero-open clips it so nothing escapes into the section below.
    The width sets how deep the curve looks - the wider the ellipse, the flatter
    the part of it that crosses the screen - so 132% is about the shallowest
    that still reads as a curve rather than a line. */
 .hero-open{position:absolute;left:0;right:0;bottom:0;z-index:3;
-  height:clamp(96px,14vh,180px);pointer-events:none}
+  height:clamp(104px,15vh,200px);pointer-events:none;overflow:hidden}
 .ho-b{position:absolute;left:50%;bottom:-1px;display:block;width:132%;height:100%;
   transform:translateX(-50%);transform-origin:50% 100%;
   background:var(--paper);
