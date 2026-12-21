@@ -793,7 +793,11 @@ function run() {
   if (reduce) { endIntro(); clearTimeout(safety); markIntro(); return; }
   $$('.pl img').forEach((img) => { const row = img.closest('.s3');  const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
-  const heroSplit = window.SplitText ? SplitText.create('.hero h1', { type: 'lines', mask: 'lines', linesClass: 'split-line' }) : null;
+  // Split into lines on wide screens only, and only once the face is in. Narrow
+  // screens rise as one block: SplitText honours the desktop-only <br> even while
+  // it is hidden, which re-wrapped the headline for a second on every load.
+  const heroSplit = window.SplitText && desk() && document.fonts.check('48px Fraunces')
+    ? SplitText.create('.hero h1', { type: 'lines', mask: 'lines', linesClass: 'split-line' }) : null;
   if (heroSplit) gsap.set(heroSplit.lines, { yPercent: 110 });
   gsap.set([heroSplit ? null : '.hero h1', '.masthead', '.nav', '.tk-btn', '.nav-toggle'].filter(Boolean), { opacity: 0, y: 18 });
   gsap.set('.hero-bg', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
