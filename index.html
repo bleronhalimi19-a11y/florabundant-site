@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body class="home">
 
 <div class="intro" aria-hidden="true"><div class="intro-in"><div class="wm" data-wm></div><span class="intro-rule"></span><span class="intro-note">Nantucket flowers, since 2006</span></div></div>
 
@@ -26,8 +26,12 @@
 
 <main id="top" tabindex="-1">
 <section class="hero" aria-labelledby="h1">
+  <div class="hero-shot">
+    <img class="hero-bg" src="img/field-wide.webp" srcset="img/field-wide-380.webp 380w, img/field-wide-760.webp 760w, img/field-wide.webp 1024w" sizes="100vw" alt="Anita cutting flowers in her field near Cisco, early in the morning" width="1024" height="683" fetchpriority="high">
+    <span class="hero-veil" aria-hidden="true"></span>
+  </div>
   <p class="masthead">
-    <span class="mh-l">Flower farm &amp; garden studio · Since 2006</span>
+    <span class="mh-l">Flower farm &amp; garden studio &middot; Since 2006</span>
     <span class="mh-c">Grown near Cisco</span>
     <span class="mh-r">41&deg;16&prime;&nbsp;N &middot; 70&deg;06&prime;&nbsp;W</span>
   </p>
@@ -35,18 +39,20 @@
     <h1 id="h1">Grown on this island.<br class="br-d"> Delivered anywhere on&nbsp;it.</h1>
     <p class="lede">Flowers from Anita Nettles Stefanski's field near Cisco, cut in the morning and brought to homes, businesses and hotels across Nantucket.</p>
     <div class="hero-ctas"><a class="cta" href="#basket" data-open-basket>Check delivery to your address</a><a class="cta-2" href="#flowers">See the flower menu</a></div>
-    <figure class="hero-pic">
-      <div class="pic-frame"><img src="img/field-bouquet.webp" srcset="img/field-bouquet-380.webp 380w, img/field-bouquet-760.webp 760w, img/field-bouquet.webp 1024w" sizes="(min-width:900px) 42vw, 92vw" alt="Anita holding a just-cut bunch of snapdragons in the field" width="1024" height="1377" fetchpriority="high"></div>
-      <figcaption><span>Anita with the morning's snapdragons</span><span>The field</span></figcaption>
-    </figure>
-    <figure class="hero-map">
-      <div class="hm-in">
-        <svg class="hm-island" role="img" aria-label="Outline of Nantucket Island with Anita's field marked near Cisco"></svg>
-        <figcaption class="hm-note"><span>Delivery anywhere on the island</span><span>Coastline from MassGIS</span></figcaption>
-      </div>
-    </figure>
+  </div>
+  <div class="hero-open" aria-hidden="true">
+    <span class="ho-b ho-3"></span>
+    <span class="ho-b ho-2"></span>
+    <span class="ho-b ho-1"></span>
   </div>
 </section>
+
+<figure class="hero-map">
+  <div class="hm-in">
+    <svg class="hm-island" role="img" aria-label="Outline of Nantucket Island with Anita's field marked near Cisco"></svg>
+    <figcaption class="hm-note"><span>Delivery anywhere on the island</span><span>Coastline from MassGIS</span></figcaption>
+  </div>
+</figure>
 
 <section id="flowers" class="shop" aria-labelledby="lg-h">
   <div class="sh-head">

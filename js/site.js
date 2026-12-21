@@ -786,7 +786,7 @@ function run() {
   const heroSplit = window.SplitText ? SplitText.create('.hero h1', { type: 'lines', mask: 'lines', linesClass: 'split-line' }) : null;
   if (heroSplit) gsap.set(heroSplit.lines, { yPercent: 110 });
   gsap.set([heroSplit ? null : '.hero h1', '.masthead', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'].filter(Boolean), { opacity: 0, y: 18 });
-  gsap.set('.hero-pic img', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
+  gsap.set('.hero-bg', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
   const parts = $$('.intro .wl i');
   gsap.set(parts, { yPercent: (k) => (k % 2 ? -104 : 104) });
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { clearTimeout(safety); endIntro(); markIntro(); } });
@@ -805,7 +805,7 @@ function run() {
   }
   tl.add(heroSplit ? gsap.to(heroSplit.lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, onComplete: () => heroSplit.revert() }) : gsap.to('.hero h1', { opacity: 1, y: 0, duration: 0.9 }), seenIntro ? 0.1 : '-=0.3')
     .to(['.masthead', '.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.09 }, '<0.3')
-    .to('.hero-pic img', { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out' }, '<0.1')
+    .to('.hero-bg', { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out' }, '<0.1')
     .to(['.nav', '.tk-btn', '.nav-toggle'], { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform' }, '<');
 }
 try { if (window.gsap) run(); else { endIntro(); sync(); } } catch (err) { console.error(err); endIntro(); }

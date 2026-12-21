@@ -73,9 +73,18 @@
     gsap.set(grImg, { scale: 1.14 });
     gsap.fromTo(grImg, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.gr-photo', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
-  // the hero plate drifts a little inside its frame as the page moves on
-  if ($('.hero-pic img')) {
-    gsap.fromTo('.hero-pic img', { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '.hero-pic', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // The photograph holds back a little while the hero scrolls, so the field
+  // reads as something the page is moving across rather than a flat backdrop.
+  if ($('.hero-bg')) {
+    gsap.fromTo('.hero-bg', { yPercent: -4 }, { yPercent: 6, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  // The horizon opens: the three arcs rise faster than the page and flatten out,
+  // so the curve sweeps up and hands the reader to the chart band underneath.
+  if ($('.hero-open')) {
+    gsap.to('.ho-b', { scaleY: 2.3, ease: 'none', stagger: 0.06,
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
   }
 
   // ---------- the build-your-own wrap tilts gently with the scroll ----------
