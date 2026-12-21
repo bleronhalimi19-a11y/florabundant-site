@@ -163,10 +163,12 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
    nav ride on it at 11.5px, so that band is carried deeper than the rest:
    measured, not guessed - see the contrast table in the README. */
 .hero-veil{position:absolute;inset:0;
+  /* light on purpose: the photograph is already graded dark, so this only
+     holds the header band and the middle where the white type sits */
   background:
-    radial-gradient(118% 62% at 50% 52%,rgba(20,38,44,.50) 0%,rgba(20,38,44,.15) 62%,rgba(20,38,44,0) 100%),
-    linear-gradient(180deg,rgba(18,34,40,.68) 0,rgba(18,34,40,.62) 112px,rgba(18,34,40,.40) 186px,
-      rgba(20,38,44,.22) 290px,rgba(20,38,44,.28) 62%,rgba(20,38,44,.50) 100%)}
+    radial-gradient(118% 62% at 50% 48%,rgba(20,38,44,.30) 0%,rgba(20,38,44,.10) 62%,rgba(20,38,44,0) 100%),
+    linear-gradient(180deg,rgba(18,34,40,.44) 0,rgba(18,34,40,.38) 112px,rgba(18,34,40,.18) 186px,
+      rgba(20,38,44,0) 290px,rgba(20,38,44,0) 70%,rgba(20,38,44,.20) 100%)}
 
 .masthead{position:relative;z-index:2;
   display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;
@@ -216,6 +218,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .tk-btn{order:3;margin-right:-8px}
   .hd .nav{order:4}
   .hero h1{max-width:15ch}
+  .hero-bg{object-position:80% 46%}
   .cta{width:100%}
 }
 @media (min-width:900px){

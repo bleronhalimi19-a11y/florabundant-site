@@ -126,6 +126,12 @@ Both new faces are SIL Open Font Licence 1.1 and are preloaded in `index.html` a
 
 ## Known limitation
 
-`img/field-wide.webp` is 1024px wide, so the full-bleed hero upscales on screens
-wider than that: about 1.9x at 1920. There is no larger original in the repository
-and nothing here is generated, so the photograph is served as it is.
+The hero uses `img/field-hero*.webp` (1702x924), a darker, retouched and apparently
+AI-upscaled version of the field photograph, supplied by the client's side. Compared
+with `img/field-wide.webp`: finer detail in Anita's face than the original holds, the
+blurred leaves over it gone, the wire fence in the sky smoothed away. Get Anita's OK
+on it before publishing; reverting is a one-line change to the `<img class="hero-bg">`
+in `index.html`. The cut list still uses the original photograph.
+
+On phones only a narrow slice of the frame shows, so `.hero-bg` is positioned at 80%
+there to keep her in it.
