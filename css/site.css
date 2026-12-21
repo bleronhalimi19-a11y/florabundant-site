@@ -66,6 +66,9 @@
 /* --- 3. Base ------------------------------------------------------------- */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+/* the page scrolls without a visible bar; wheel, keys and touch are untouched */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--paper);color:var(--g);
   font:400 var(--t-body)/1.65 var(--sans);
   overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -241,6 +244,11 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 
 /* --- 7. The cut list ----------------------------------------------------- */
 .shop{padding:var(--section) 0;background:var(--paper)}
+/* the hero's arc already hands over a band of paper, so the section that
+   follows it does not need its own full run-up as well: with both, the curve
+   ended and the page waited around 200-290px before saying anything, and the
+   two read as separate blocks rather than one opening into the other */
+.hero + .shop{padding-top:clamp(14px,2vh,30px)}
 .sh-head{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);
   display:grid;gap:14px var(--gap);align-items:end}
 .sh-head h2{max-width:11ch}

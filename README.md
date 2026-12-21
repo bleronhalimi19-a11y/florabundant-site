@@ -43,6 +43,17 @@ Three details that are easy to undo by accident:
   returns early under reduced motion, so the resting styles are a curve that simply
   sits at the foot of the hero, which is what the reference site does at all times.
 
+The section under the hero carries a much smaller top padding than the rest
+(`.hero + .shop`). The arc already hands over a band of paper, so with both that
+band and a full `--section` run-up the curve ended and the page said nothing for
+195-294px, and the hero and the cut list read as two separate blocks instead of one
+opening into the other. It is 143-184px now.
+
+The page hides its scrollbar (`html{scrollbar-width:none}` and the WebKit
+pseudo-element). Wheel, trackpad, touch, keyboard and programmatic scrolling are
+untouched; only the visible bar goes. Checked that the document still scrolls and
+that no layout gutter is reserved.
+
 With no button in the hero, the basket is reached from the header, from the delivery
 dock on a phone, from the Add buttons in the cut list, and from the `#basket` link the
 bunch builder sends people back with. All five were exercised after the change.
