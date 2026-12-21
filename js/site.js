@@ -363,11 +363,11 @@ const grid = $('.mn-grid');
 const listed = ITEMS.filter((i) => i.g);
 const plate = { img: $('.cut-img'), season: $('.cut-season'), name: $('.cut-name') };
 grid.innerHTML = listed.map((i, k) => `<li class="mn-card" data-id="${i.id}" data-g="${i.g}">
-  <h3 class="mn-h"><button type="button" class="mn-row" data-pick="${i.id}">
+  <h3 class="mn-h"><span class="mn-row" data-pick="${i.id}">
     <span class="mn-idx">${String(k + 1).padStart(2, '0')}</span>
     <span class="mn-name">${i.name}</span>
     <span class="mn-latin">${i.latin}</span>
-  </button></h3>
+  </span></h3>
   <p class="mn-note"><span>${i.note}</span></p>
   <div class="mn-foot">${i.ask ? `<span class="lg-price">Weekly</span><a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}">Add</button>`}</div>
 </li>`).join('');
@@ -398,7 +398,7 @@ const openFirst = () => { const c = $$('.mn-card').find((x) => !x.hidden); if (c
 }
 const pointer = matchMedia('(hover:hover) and (pointer:fine)');
 grid.addEventListener('mouseover', (e) => { const r = e.target.closest('.mn-row'); if (r && pointer.matches) setActive(r.dataset.pick); });
-grid.addEventListener('focusin', (e) => { const r = e.target.closest('.mn-row'); if (r) setActive(r.dataset.pick); });
+grid.addEventListener('focusin', (e) => { const c = e.target.closest('.mn-card'); if (c) setActive(c.dataset.id); });
 grid.addEventListener('click', (e) => {
   const row = e.target.closest('.mn-row');
   if (row) { setActive(row.dataset.pick); return; }
