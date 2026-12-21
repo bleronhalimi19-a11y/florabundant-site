@@ -761,13 +761,16 @@ function setFor(src) {
   return out.join(', ');
 }
 function fadeSwap(img, src, alt) {
-  if (img.getAttribute('src') === src) return;
+  // compare with the photo last asked for, not the one on screen: a second change
+  // during the fade-out used to be ignored, leaving the wrong photo under a caption
+  if ((img.dataset.want || img.getAttribute('src')) === src) return;
+  img.dataset.want = src;
   const put = () => { img.srcset = setFor(src); img.src = src; img.alt = alt; };
   if (!window.gsap || reduce) { put(); return; }
-  gsap.to(img, { opacity: 0, scale: 0.98, duration: 0.2, ease: 'power2.in', onComplete: () => {
+  const show = () => { if (img.dataset.want === src) gsap.fromTo(img, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', overwrite: true }); };
+  gsap.to(img, { opacity: 0, scale: 0.98, duration: 0.2, ease: 'power2.in', overwrite: true, onComplete: () => {
     put();
-    const go = () => gsap.fromTo(img, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' });
-    (img.decode ? img.decode() : Promise.resolve()).then(go, go);
+    (img.decode ? img.decode() : Promise.resolve()).then(show, show);
   } });
 }
 

@@ -268,7 +268,9 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
    follows it does not need its own full run-up as well: with both, the curve
    ended and the page waited around 200-290px before saying anything, and the
    two read as separate blocks rather than one opening into the other */
-.hero + .shop{padding-top:clamp(14px,2vh,30px)}
+/* the overlap: at 125% or 175% screen scaling the join falls between two device
+   pixels and a sliver of the photograph showed through as a line */
+.hero + .shop{position:relative;margin-top:-2px;padding-top:clamp(14px,2vh,30px)}
 .sh-head{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);
   display:grid;gap:14px var(--gap);align-items:end}
 .sh-head h2{max-width:11ch}
