@@ -14,6 +14,11 @@ kept for interface text. In the flower section each name is an oversized serif l
 that inks in as it reaches the middle of the screen, while the photograph lands in a
 plate that stays put beside the list.
 
+The headline is the positioning line - "Island-grown flowers for weddings, events,
+gardens and everyday life." - set across two lines on a desktop, broken where the
+sentence breaks with a `br.br-d` that only shows from 900px up. The measure and scale
+are tuned so those two lines span about 63% of the viewport.
+
 The page opens on a full-bleed photograph of the field with the type centred on it,
 and at rest the photograph has the frame to itself. Three flattened half-ellipses sit
 on top of it rather than in the layout, faded out and pushed below the frame; as the
