@@ -114,9 +114,9 @@ Both new faces are SIL Open Font Licence 1.1 and are preloaded in `index.html` a
 
   | element  |  390 |  768 | 1024 | 1440 | 1920 | needs |
   |----------|-----:|-----:|-----:|-----:|-----:|------:|
-  | masthead | 6.38 | 6.37 | 6.18 | 6.12 | 6.12 |   4.5 |
-  | nav      |    - |    - | 6.71 | 6.68 | 6.61 |   4.5 |
-  | h1       | 5.24 | 5.56 | 5.76 | 5.56 | 5.28 |   3.0 |
+  | masthead | 8.74 | 9.16 | 8.22 | 8.30 | 8.34 |   4.5 |
+  | nav      |    - |    - | 9.28 | 9.35 | 9.46 |   4.5 |
+  | h1       | 5.53 | 6.20 | 8.05 | 7.94 | 7.41 |   3.0 |
 
   The h1 is held to the large-text threshold of 3.0 (it is 40px and up at every
   width); everything else is held to 4.5. The nav is hidden behind the menu button
