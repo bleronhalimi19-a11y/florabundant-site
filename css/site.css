@@ -149,7 +149,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 /* A full-bleed photograph of the field, the type centred on it, and a curved
    horizon at its foot that opens upward as the page moves on. */
 .hero{position:relative;isolation:isolate;min-height:100svh;
-  display:grid;grid-template-rows:auto 1fr;background:var(--g);
+  display:grid;background:var(--g);
   /* the arcs are wider than the screen on purpose; clip sideways only, so they
      can still grow upward out of their own box when the horizon opens */
   overflow-x:clip}
@@ -170,7 +170,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
     linear-gradient(180deg,rgba(18,34,40,.44) 0,rgba(18,34,40,.38) 112px,rgba(18,34,40,.18) 186px,
       rgba(20,38,44,0) 290px,rgba(20,38,44,0) 70%,rgba(20,38,44,.20) 100%)}
 
-.masthead{position:relative;z-index:2;
+.masthead{position:absolute;top:0;left:0;right:0;z-index:2;
   display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;
   width:100%;max-width:var(--max);margin:0 auto;padding:14px var(--pad);
   color:rgba(255,255,255,.88);border-bottom:1px solid rgba(255,255,255,.22)}
@@ -179,9 +179,10 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 
 .hero-in{position:relative;z-index:2;
   width:100%;max-width:var(--max);margin:0 auto;
-  /* the headline is alone in a centred row now, so the deeper bottom pad is
-     what holds it above the middle rather than sitting dead centre */
-  padding:clamp(40px,9vh,104px) var(--pad) clamp(132px,30vh,340px);
+  /* dead centre of the screen. The header takes 62px above the hero, so the box
+     stops 62px short of it too; the equal padding only matters on short screens,
+     where it keeps the headline clear of the masthead */
+  align-self:start;min-height:calc(100svh - 124px);padding:84px var(--pad);
   display:grid;align-content:center;justify-items:center;text-align:center;
   gap:clamp(20px,3vh,34px)}
 .hero h1{max-width:19ch;margin:0 auto;color:#fff;text-wrap:balance;
@@ -224,10 +225,9 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 /* upright phones get their own tall frame: sky for the headline, the field
    and Anita below it */
 @media (max-width:899px) and (orientation:portrait){
-  .hero-bg{top:-2%;height:108%;object-position:70% 50%}
+  .hero-bg{top:4%;height:108%;object-position:70% 50%}
   .hero-veil{background:linear-gradient(180deg,rgba(18,34,40,.20) 0,rgba(18,34,40,0) 220px,
     rgba(20,38,44,0) 70%,rgba(20,38,44,.20) 100%)}
-  .hero-in{align-content:start;padding-top:clamp(20px,5.5svh,96px)}
   .hero h1{max-width:none;font-size:clamp(29px,8.2vw,60px);line-height:1.12}
 }
 @media (min-width:900px){
@@ -240,7 +240,8 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .tk-count{box-shadow:0 0 0 2px var(--paper)}
   .masthead{padding-top:92px;grid-template-columns:1fr auto 1fr}
   .mh-c{display:block;text-align:center}
-  .hero h1{max-width:min(94%,1340px);font-size:clamp(44px,5.1vw,96px);
+  .hero-in{min-height:100svh;padding-block:136px}
+  .hero h1{max-width:100%;font-size:clamp(44px,5.1vw,90px);
     line-height:1.045;text-wrap:initial}
   .cta{width:auto}
   /* the header floats on the photograph until it picks up its own background */
@@ -252,6 +253,13 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .home .hd:not(.stuck) .wm img{filter:brightness(0) invert(1)}
   .home .hd:not(.stuck) .tk-btn:hover{background:rgba(255,255,255,.16)}
   .home .hd:not(.stuck) .tk-count{color:var(--ink);box-shadow:0 0 0 2px rgba(20,38,44,.35)}
+}
+
+/* sideways phones: smaller type, so it can sit in the middle without running
+   into the masthead or off the bottom */
+@media (max-height:500px){
+  .hero-in{padding-block:56px}
+  .hero h1{max-width:20ch;font-size:clamp(28px,9svh,44px)}
 }
 
 /* --- 7. The cut list ----------------------------------------------------- */
