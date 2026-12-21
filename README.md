@@ -19,23 +19,31 @@ gardens and everyday life." - set across two lines on a desktop, broken where th
 sentence breaks with a `br.br-d` that only shows from 900px up. The measure and scale
 are tuned so those two lines span about 63% of the viewport.
 
-The page opens on a full-bleed photograph of the field with the type centred on it,
-and at rest the photograph has the frame to itself. Three flattened half-ellipses sit
-on top of it rather than in the layout, faded out and pushed below the frame; as the
-hero scrolls they fade in, rise, and flatten out, so a white curve sweeps up over the
-field and hands the reader to the band underneath. The front arc is that band's
-colour, so the hero opens into the page rather than ending at an edge.
+The page opens on a full-bleed photograph of the field with the headline centred on
+it, and nothing else: no subline, no buttons. At rest the photograph has the frame to
+itself. A single solid arc sits on top of it rather than in the layout, faded out and
+pushed below the frame; as the hero scrolls it fades in, rises and flattens, so a
+white curve sweeps up over the field and hands the reader to the cut list underneath.
+It is the colour of that section, so the hero opens into the page rather than ending
+at an edge.
 
-Two details that are easy to undo by accident:
+Three details that are easy to undo by accident:
 
-- The arcs are wider than the screen, which is what keeps the curve shallow, so
-  `.hero` clips sideways only (`overflow-x: clip`) and they can still grow upward
-  out of their own box.
+- One arc, not a stack. Layered translucent bands greyed the photograph and read as
+  stripes rather than as an edge.
+- The arc's *width* sets how deep the curve looks: the wider the ellipse, the flatter
+  the slice of it that crosses the screen. 132% is about the shallowest that still
+  reads as a curve. It is wider than the screen, so `.hero` clips sideways only
+  (`overflow-x: clip`) and the arc can still grow upward out of its own box.
 - The hero image is `118%` tall at `top: -9%`, because the parallax moves it between
   `-4%` and `+6%` and a 100%-tall image drags its own edge into view at rest.
-- The faded-out start is set in `js/motion.js`, not in the stylesheet. That file
-  returns early under reduced motion, so the resting styles are a curve that simply
-  sits at the foot of the hero — which is what the reference site does at all times.
+- The faded-out start is set in `js/motion.js`, not the stylesheet. That file returns
+  early under reduced motion, so the resting styles are a curve that simply sits at
+  the foot of the hero, which is what the reference site does at all times.
+
+With no button in the hero, the basket is reached from the header, from the delivery
+dock on a phone, from the Add buttons in the cut list, and from the `#basket` link the
+bunch builder sends people back with. All five were exercised after the change.
 
 ## Type
 
@@ -93,11 +101,9 @@ Both new faces are SIL Open Font Licence 1.1 and are preloaded in `index.html` a
 
   | element  |  390 |  768 | 1024 | 1440 | 1920 | needs |
   |----------|-----:|-----:|-----:|-----:|-----:|------:|
-  | masthead | 6.01 | 6.02 | 6.15 | 6.11 | 6.10 |   4.5 |
-  | nav      |    - |    - | 6.25 | 6.37 | 6.57 |   4.5 |
-  | h1       | 3.79 | 3.33 | 4.78 | 4.52 | 4.54 |   3.0 |
-  | lede     | 5.25 | 5.60 | 6.68 | 6.78 | 6.55 |   4.5 |
-  | cta-2    | 6.44 | 6.70 | 7.03 | 6.48 | 5.88 |   4.5 |
+  | masthead | 6.38 | 6.37 | 6.18 | 6.12 | 6.12 |   4.5 |
+  | nav      |    - |    - | 6.71 | 6.68 | 6.61 |   4.5 |
+  | h1       | 5.24 | 5.56 | 5.76 | 5.56 | 5.28 |   3.0 |
 
   The h1 is held to the large-text threshold of 3.0 (it is 40px and up at every
   width); everything else is held to 4.5. The nav is hidden behind the menu button

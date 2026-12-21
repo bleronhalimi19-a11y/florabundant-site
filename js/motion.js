@@ -89,7 +89,7 @@
     gsap.timeline({ defaults: { ease: 'none' },
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } })
       .to('.hero-open', { opacity: 1, yPercent: 0, duration: 0.42 }, 0)
-      .to('.ho-b', { scaleY: 2.3, stagger: 0.06, duration: 0.58 }, 0.26);
+      .to('.ho-b', { scaleY: 2.3, duration: 0.58 }, 0.26);
   }
 
   // ---------- the build-your-own wrap tilts gently with the scroll ----------

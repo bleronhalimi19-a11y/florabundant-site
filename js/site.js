@@ -523,10 +523,16 @@ function closeTk(after) {
   gsap.to(scrim, { autoAlpha: 0, duration: 0.25 });
   gsap.to(tk, Object.assign(desk() ? { y: 16, scale: 0.97, opacity: 0 } : { yPercent: 100 }, { duration: desk() ? 0.25 : 0.4, ease: 'power3.in', onComplete: () => { gsap.set(tk, { clearProps: 'transform,opacity' }); done(); } }));
 }
-// keep the delivery bar out of the way while the hero's own buttons are on screen
-const heroBtns = $('.hero-ctas');
+// keep the delivery bar out of the way while the hero still owns the screen
+const heroZone = $('.hero');
 let dockQueued = false;
-const dockCheck = () => { dockQueued = false; const r = heroBtns.getBoundingClientRect(); $('.dock').classList.toggle('away', r.bottom > 0 && r.top < innerHeight - 40); };
+const dockCheck = () => {
+  dockQueued = false;
+  const dock = $('.dock');
+  if (!dock || !heroZone) return;
+  const r = heroZone.getBoundingClientRect();
+  dock.classList.toggle('away', r.bottom > innerHeight * 0.4);
+};
 const queueDock = () => { if (!dockQueued) { dockQueued = true; requestAnimationFrame(dockCheck); } };
 addEventListener('scroll', queueDock, { passive: true }); addEventListener('resize', queueDock); addEventListener('load', queueDock); dockCheck();
 // ---------- more than bouquets: tabs ----------
@@ -551,29 +557,6 @@ tabs.forEach((t, k) => {
     else if (n) { e.preventDefault(); pickTab(tabs[(k + n + tabs.length) % tabs.length], true); }
   });
 });
-
-// ---------- phone hero: the island with our field ----------
-{
-  const hm = $('.hm-island');
-  A.paths.forEach((d) => el('path', { d, class: 'hm-land' }, hm));
-  const bb = hm.getBBox(), pad = 16;
-  hm.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2 + 30}`);
-  const shown = hm.getBoundingClientRect().width || 340;
-  const k = (bb.width + pad * 2) / shown * (desk() ? 1.15 : 1); // one screen pixel, so the dot and label keep a readable size
-  const { x, y } = A.field;
-  el('line', { x1: x, y1: y, x2: x - 6 * k, y2: y + 26 * k, class: 'hm-lead' }, hm);
-  const t = el('text', { x: x - 6 * k, y: y + 44 * k, 'text-anchor': 'middle', style: `font-size:${13 * k}px` }, hm); t.textContent = 'Our field';
-  const dot = el('circle', { cx: x, cy: y, r: 7 * k, fill: '#F09366', stroke: '#fff', 'stroke-width': 2 * k }, hm);
-  if (window.gsap && !reduce) {
-    const land = $$('.hm-land', hm);
-    land.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.fillOpacity = 0; });
-    gsap.timeline({ delay: 1.4 })
-      .to(land, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: 0.08 })
-      .to(land, { fillOpacity: 1, duration: 0.6 }, '-=0.5')
-      .from(dot, { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(3)' }, '-=0.3')
-      .from([t, $('.hm-lead', hm)], { opacity: 0, duration: 0.4 }, '<0.2');
-  }
-}
 
 // ---------- meet the grower: island mark and the name reveal ----------
 {
@@ -695,7 +678,8 @@ function review() {
     + row('Arrives', f.date.value ? longDate(f.date.value) : '', 2)
     + row('Card', f.msg.value.trim() ? esc(f.msg.value.trim()) : '<span style="color:var(--ink2);font-weight:400">No message</span>', 2);
 }
-// the hero's delivery button, and links from the bunch builder, open the basket at the address step
+// anything marked data-open-basket, and the #basket link the bunch builder sends
+// people back with, open the basket at the address step
 $$('[data-open-basket]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openTk(1); }));
 if (location.hash === '#basket') { history.replaceState(null, '', location.pathname); setTimeout(() => openTk(1), 1800); }
 $('.tk-review').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) setStep(+b.dataset.go, -1); });
@@ -785,7 +769,7 @@ function run() {
   gsap.set(brandWM, { opacity: 0 });
   const heroSplit = window.SplitText ? SplitText.create('.hero h1', { type: 'lines', mask: 'lines', linesClass: 'split-line' }) : null;
   if (heroSplit) gsap.set(heroSplit.lines, { yPercent: 110 });
-  gsap.set([heroSplit ? null : '.hero h1', '.masthead', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'].filter(Boolean), { opacity: 0, y: 18 });
+  gsap.set([heroSplit ? null : '.hero h1', '.masthead', '.nav', '.tk-btn', '.nav-toggle'].filter(Boolean), { opacity: 0, y: 18 });
   gsap.set('.hero-bg', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
   const parts = $$('.intro .wl i');
   gsap.set(parts, { yPercent: (k) => (k % 2 ? -104 : 104) });
@@ -804,7 +788,7 @@ function run() {
       .set(brandWM, { opacity: 1 }).set('.intro .wm', { opacity: 0 });
   }
   tl.add(heroSplit ? gsap.to(heroSplit.lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, onComplete: () => heroSplit.revert() }) : gsap.to('.hero h1', { opacity: 1, y: 0, duration: 0.9 }), seenIntro ? 0.1 : '-=0.3')
-    .to(['.masthead', '.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.09 }, '<0.3')
+    .to('.masthead', { opacity: 1, y: 0, duration: 0.9 }, '<0.3')
     .to('.hero-bg', { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out' }, '<0.1')
     .to(['.nav', '.tk-btn', '.nav-toggle'], { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform' }, '<');
 }

@@ -174,53 +174,35 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 
 .hero-in{position:relative;z-index:2;
   width:100%;max-width:var(--max);margin:0 auto;
-  padding:clamp(40px,9vh,104px) var(--pad) clamp(60px,9vh,112px);
+  /* the headline is alone in a centred row now, so the deeper bottom pad is
+     what holds it above the middle rather than sitting dead centre */
+  padding:clamp(40px,9vh,104px) var(--pad) clamp(132px,30vh,340px);
   display:grid;align-content:center;justify-items:center;text-align:center;
   gap:clamp(20px,3vh,34px)}
 .hero h1{max-width:19ch;margin:0 auto;color:#fff;text-wrap:balance;
   text-shadow:0 1px 34px rgba(16,32,38,.34)}
-.lede{margin:0 auto;max-width:48ch;font-size:var(--t-lede);font-weight:300;line-height:1.55;
-  color:rgba(255,255,255,.90)}
-.hero-ctas{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:330px}
-
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;
   background:var(--g);color:#fff;text-decoration:none;cursor:pointer;border:0;border-radius:2px;
   font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-.cta-2{display:inline-flex;align-items:center;min-height:44px;
-  font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--g);text-decoration:none;border-bottom:1px solid var(--rule-2);padding-bottom:2px;align-self:center}
-@media (hover:hover){.cta-2:hover{border-bottom-color:var(--g)}}
-/* on the photograph both buttons have to carry their own contrast */
-.hero .cta{background:var(--paper);color:var(--ink)}
-.hero .cta-2{color:#fff;border-bottom-color:rgba(255,255,255,.55)}
-@media (hover:hover){.hero .cta-2:hover{border-bottom-color:#fff}}
-
 /* the horizon: three flattened half-ellipses, the front one the colour of the
    chart band below, so the hero opens straight into the page */
 /* The opening sits on top of the photograph rather than in the layout, so at
    rest the field reaches all four edges. motion.js starts it faded out and
    below the frame, then brings it up as the hero leaves. With no JS, or under
    reduced motion, these are the resting styles and the curve simply sits there
-   the way the reference site's does. */
-.hero-open{position:absolute;left:0;right:0;bottom:0;z-index:3;
-  height:clamp(78px,12vh,146px);pointer-events:none}
-.ho-b{position:absolute;left:50%;bottom:-1px;display:block;width:150%;
-  transform:translateX(-50%);transform-origin:50% 100%;
-  border-radius:50% 50% 0 0 / 100% 100% 0 0}
-.ho-3{height:100%;background:rgba(255,252,248,.40)}
-.ho-2{height:84%;background:rgba(247,241,233,.78)}
-.ho-1{height:68%;background:var(--paper-2)}
+   the way the reference site's does.
 
-/* the island, drawn as the chart margin under the opening */
-.hero-map{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-1px;
-  background:var(--paper-2);padding:clamp(18px,2.4vw,34px) var(--pad) clamp(14px,2vw,24px)}
-.hm-in{position:relative;width:100%;max-width:var(--max);margin:0 auto}
-.hm-note{display:flex;justify-content:space-between;gap:14px;margin-top:6px;
-  font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
-.hm-island{display:block;width:min(100%,740px);height:auto;margin:0 auto;overflow:visible}
-.hm-island .hm-land{fill:var(--chart-land);stroke:var(--g);stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.hm-island .hm-lead{stroke:var(--g);stroke-width:1;vector-effect:non-scaling-stroke}
-.hm-island text{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;fill:var(--g)}
+   One solid arc, not a stack of translucent ones: layering transparent bands
+   over the photograph greyed it and read as stripes rather than as an edge.
+   The width sets how deep the curve looks - the wider the ellipse, the flatter
+   the part of it that crosses the screen - so 132% is about the shallowest
+   that still reads as a curve rather than a line. */
+.hero-open{position:absolute;left:0;right:0;bottom:0;z-index:3;
+  height:clamp(96px,14vh,180px);pointer-events:none}
+.ho-b{position:absolute;left:50%;bottom:-1px;display:block;width:132%;height:100%;
+  transform:translateX(-50%);transform-origin:50% 100%;
+  background:var(--paper);
+  border-radius:50% 50% 0 0 / 100% 100% 0 0}
 
 @media (max-width:899px){
   .nav-toggle{order:2;margin-left:auto}
@@ -241,10 +223,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .mh-c{display:block;text-align:center}
   .hero h1{max-width:min(94%,1340px);font-size:clamp(44px,5.1vw,96px);
     line-height:1.045;text-wrap:initial}
-  .hero-ctas{flex-direction:row;align-items:center;justify-content:center;
-    gap:14px 28px;margin-top:6px;max-width:none;width:auto}
   .cta{width:auto}
-  .hm-island text{font-size:10px}
   /* the header floats on the photograph until it picks up its own background */
   .home .hd:not(.stuck){color:#fff}
   .home .hd:not(.stuck) .nav a,
