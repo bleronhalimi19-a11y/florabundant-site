@@ -44,21 +44,24 @@
   after.then(() => heads.forEach(splitIn));
 
   // supporting text and eyebrows follow their heading
-  [['.sh-head p', '.sh-head'], ['.mn-tabs', '.sh-head'], ['.pl-eyebrow', '.pl-head'], ['.pl-intro', '.pl-head'], ['.mo-tabs', '.more']].forEach(([sel, trig]) => {
+  [['.sh-note', '.sh-head'], ['.mn-tabs', '.sh-head'], ['.pl-eyebrow', '.pl-head'], ['.pl-intro', '.pl-head'], ['.mo-tabs', '.more']].forEach(([sel, trig]) => {
     const el = $(sel); if (!el) return;
     gsap.from(el, { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', delay: 0.25, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
   });
 
   // ---------- cards: rise in small groups as they arrive ----------
-  gsap.set('.mn-card', { opacity: 0, y: 48 });
+  // list rows arrive in small groups, a short lift only: the ink fill carries the emphasis
+  gsap.set('.mn-card', { opacity: 0, y: 22 });
   ScrollTrigger.batch('.mn-card', {
-    start: 'top 92%', once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, overwrite: true })
+    start: 'top 96%', once: true,
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.055, overwrite: true })
   });
+  // the plate arrives with the list
+  if ($('.cut-plate')) gsap.from('.cut-plate', { opacity: 0, y: 34, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.cut', start: 'top 88%', once: true } });
 
-  [['.mo-card', 0.97], ['.own', 0.97]].forEach(([sel, sc]) => {
+  [['.mo-card', 1], ['.own', 1]].forEach(([sel, sc]) => {
     const el = $(sel); if (!el) return;
-    gsap.from(el, { opacity: 0, y: 60, scale: sc, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    gsap.from(el, { opacity: 0, y: 40, scale: sc, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
 
   // ---------- photos drift inside their frames ----------
@@ -70,10 +73,9 @@
     gsap.set(grImg, { scale: 1.14 });
     gsap.fromTo(grImg, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.gr-photo', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
-  // desktop hero: the photo settles back as the page moves on
-  // hero: the island and its photo part slightly as you scroll away
-  if ($('.hm-in')) {
-    gsap.to('.hm-photo', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // the hero plate drifts a little inside its frame as the page moves on
+  if ($('.hero-pic img')) {
+    gsap.fromTo('.hero-pic img', { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: '.hero-pic', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
   // ---------- the build-your-own wrap tilts gently with the scroll ----------

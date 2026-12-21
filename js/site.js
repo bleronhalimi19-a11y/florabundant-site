@@ -10,6 +10,9 @@ const P = (lon, lat) => [(lon - A.LON0) * A.K * A.S, (A.LAT0 - lat) * A.S];
 const intro = $('.intro');
 const endIntro = () => { if (intro) intro.style.display = 'none'; };
 const safety = setTimeout(endIntro, 7000);
+// the full wordmark sequence plays once per visit, not on every page view
+const seenIntro = (() => { try { return sessionStorage.getItem('fb-intro') === '1'; } catch (e) { return false; } })();
+const markIntro = () => { try { sessionStorage.setItem('fb-intro', '1'); } catch (e) { /* storage can be off */ } };
 
 // ---------- flowers ----------
 const ITEMS = [
@@ -87,14 +90,23 @@ const fs = el('text', { x: 0, y: 66, 'text-anchor': 'middle', fill: '#243D46', '
 const main = A.main;
 const inside = (x, y) => { let c = false; for (let i = 0, j = main.length - 1; i < main.length; j = i++) { const [xi, yi] = main[i], [xj, yj] = main[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const nearest = (x, y) => A.places.reduce((b, p) => { const d = Math.hypot(p.x - x, p.y - y); return d < b.d ? { p, d } : b; }, { p: null, d: 1e9 }).p;
-const G = window.GEO, RN = G.rnodes, adj = RN.map(() => []);
-G.redges.forEach((e, i) => { adj[e[0]].push([e[1], e[2], i]); adj[e[1]].push([e[0], e[2], i]); });
-const inBig = new Uint8Array(RN.length); G.big.forEach((n) => (inBig[n] = 1));
-// the island's real roads, drawn faintly (MassGIS road centrelines)
+const G = window.GEO, RN = G.rnodes;
+// The road graph and the drawn road network are only wanted once someone asks for a
+// route, so the home page does not pay for 9,000 edges it may never use.
+let adj = null, inBig = null, startNode = -1, roadsReady = false;
 const roadsG = el('g', { class: 'roads' }); $('.labels', svg).before(roadsG);
 const roadD = (major) => G.redges.filter((e) => e[4] === major).map((e) => { const c = e[3]; let d = `M${c[0]} ${c[1]}`; for (let k = 2; k < c.length; k += 2) d += `L${c[k]} ${c[k + 1]}`; return d; }).join('');
-el('path', { d: roadD(0), fill: 'none', stroke: '#243D46', 'stroke-opacity': 0.16, 'stroke-width': 1.1, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, roadsG);
-el('path', { d: roadD(1), fill: 'none', stroke: '#243D46', 'stroke-opacity': 0.34, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, roadsG);
+function prepRoads() {
+  if (roadsReady) return;
+  roadsReady = true;
+  adj = RN.map(() => []);
+  G.redges.forEach((e, i) => { adj[e[0]].push([e[1], e[2], i]); adj[e[1]].push([e[0], e[2], i]); });
+  inBig = new Uint8Array(RN.length); G.big.forEach((n) => (inBig[n] = 1));
+  // the island's real roads, drawn faintly (MassGIS road centrelines)
+  el('path', { d: roadD(0), fill: 'none', stroke: '#243D46', 'stroke-opacity': 0.16, 'stroke-width': 1.1, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, roadsG);
+  el('path', { d: roadD(1), fill: 'none', stroke: '#243D46', 'stroke-opacity': 0.34, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, roadsG);
+  startNode = nearestNode(A.field.x, A.field.y);
+}
 function nearestNode(x, y) { let b = -1, bd = 1e12; for (let i = 0; i < RN.length; i++) { if (!inBig[i]) continue; const d = (RN[i][0] - x) ** 2 + (RN[i][1] - y) ** 2; if (d < bd) { bd = d; b = i; } } return b; }
 function shortest(from, to) {
   const n = RN.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), pe = new Int32Array(n).fill(-1), heap = [[0, from]];
@@ -114,8 +126,8 @@ function shortest(from, to) {
   pts.unshift(RN[from].slice());
   return pts;
 }
-const startNode = nearestNode(A.field.x, A.field.y);
 function roadTo(x, y) {
+  prepRoads();
   const pts = [[A.field.x, A.field.y]].concat(shortest(startNode, nearestNode(x, y)));
   const last = pts[pts.length - 1];
   if (Math.hypot(last[0] - x, last[1] - y) > 1) pts.push([+x.toFixed(1), +y.toFixed(1)]);
@@ -187,11 +199,31 @@ svg.addEventListener('click', (e) => tap(e.clientX, e.clientY));
 const ABBR = { st: 'street', rd: 'road', ave: 'avenue', av: 'avenue', ln: 'lane', dr: 'drive', ct: 'court', cir: 'circle', pl: 'place', ter: 'terrace', hwy: 'highway', wy: 'way', n: 'north', s: 'south', e: 'east', w: 'west', so: 'south', no: 'north', sconset: 'siasconset', mt: 'mount' };
 const DROP = new Set(['nantucket', 'ma', 'mass', 'massachusetts', '02554', '02564', '02584', 'usa', 'us', 'unit', 'apt', 'suite']);
 const norm = (t) => t.toLowerCase().replace(/[’'`.]/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).map((w) => ABBR[w] || w).filter((w) => !DROP.has(w)).join(' ');
-const AD = window.ADDR || { streets: [], a: [] };
-const SN = AD.streets.map((n) => norm(n));
-const byStreet = AD.streets.map(() => []);
-AD.a.forEach((r, i) => byStreet[r[0]].push(i));
-byStreet.forEach((list) => list.sort((i, j) => parseInt(AD.a[i][1]) - parseInt(AD.a[j][1]) || AD.a[i][1].localeCompare(AD.a[j][1])));
+// the island's address list is 250 kB, so it is fetched after the page is idle
+// rather than blocking the first view. Nothing can reach it before step 2.
+let AD = { streets: [], a: [] }, SN = [], byStreet = [], addrReady = false, addrPending = null;
+function indexAddresses() {
+  AD = window.ADDR || { streets: [], a: [] };
+  SN = AD.streets.map((n) => norm(n));
+  byStreet = AD.streets.map(() => []);
+  AD.a.forEach((r, i) => byStreet[r[0]].push(i));
+  byStreet.forEach((list) => list.sort((i, j) => parseInt(AD.a[i][1]) - parseInt(AD.a[j][1]) || AD.a[i][1].localeCompare(AD.a[j][1])));
+  addrReady = true;
+}
+function loadAddresses() {
+  if (addrReady) return Promise.resolve();
+  if (addrPending) return addrPending;
+  addrPending = new Promise((done) => {
+    const tag = document.createElement('script');
+    tag.src = 'js/addresses.js';
+    tag.onload = () => { indexAddresses(); done(); };
+    tag.onerror = () => { addrReady = true; done(); };
+    document.head.appendChild(tag);
+  });
+  return addrPending;
+}
+if (window.ADDR) indexAddresses();
+else addEventListener('load', () => (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(loadAddresses), { once: true });
 const label = (i) => `${AD.a[i][1]} ${AD.streets[AD.a[i][0]]}`;
 function parse(q) { const t = norm(q); const m = t.match(/^(\d+[a-z]?)\b\s*(.*)$/); return m ? { num: m[1], st: m[2] } : { num: '', st: t }; }
 function streetsFor(st) {
@@ -225,8 +257,8 @@ function renderList() {
   box.hidden = !open; inp.setAttribute('aria-expanded', open ? 'true' : 'false');
   inp.setAttribute('aria-activedescendant', active >= 0 ? 'ao-' + active : '');
 }
-inp.addEventListener('input', () => { opts = suggest(inp.value); active = -1; renderList(); });
-inp.addEventListener('focus', () => { if (inp.value) { opts = suggest(inp.value); renderList(); } });
+inp.addEventListener('input', () => loadAddresses().then(() => { opts = suggest(inp.value); active = -1; renderList(); }));
+inp.addEventListener('focus', () => loadAddresses().then(() => { if (inp.value) { opts = suggest(inp.value); renderList(); } }));
 inp.addEventListener('blur', () => setTimeout(() => { box.hidden = true; inp.setAttribute('aria-expanded', 'false'); }, 150));
 inp.addEventListener('keydown', (e) => {
   if (box.hidden || !opts.length) return;
@@ -316,6 +348,7 @@ $('.dl-change').addEventListener('click', resetCard);
 function checkAddr() {
   const q = inp.value.trim();
   if (!q) { inp.focus(); return; }
+  if (!addrReady) { $('.dl-err').textContent = 'Looking up the island address list\u2026'; loadAddresses().then(checkAddr); return; }
   const hit = resolve(q);
   if (!hit) { $('.dl-err').textContent = "We couldn't find that address on Nantucket. Check the street name and number. We deliver on the island only."; if (window.gsap && !reduce) gsap.fromTo('.addr', { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1,0.3)' }); return; }
   go(hit.i, hit.note);
@@ -325,33 +358,71 @@ $('.addr-go').addEventListener('click', checkAddr);
 inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (box.hidden || active < 0)) { e.preventDefault(); checkAddr(); } });
 $('.whole').addEventListener('click', () => camera(viewFor(ISL, 30), 1.2));
 
-// ---------- the flower menu: a grid with season filters ----------
+// ---------- the cut list: what Anita cut, set as a list, one plate at a time ----------
 const grid = $('.mn-grid');
-grid.innerHTML = ITEMS.filter((i) => i.g).map((i) => `<li class="mn-card" data-id="${i.id}" data-g="${i.g}">
-  <div class="mn-pic"><img src="img/${i.img}" alt="${i.name}, a past example" loading="lazy" style="object-position:${i.pos}"></div>
-  <h3>${i.name}</h3><p class="mn-sub">${i.latin}</p>
+const listed = ITEMS.filter((i) => i.g);
+const plate = { img: $('.cut-img'), season: $('.cut-season'), name: $('.cut-name') };
+grid.innerHTML = listed.map((i, k) => `<li class="mn-card" data-id="${i.id}" data-g="${i.g}">
+  <h3 class="mn-h"><button type="button" class="mn-row" data-pick="${i.id}">
+    <span class="mn-idx">${String(k + 1).padStart(2, '0')}</span>
+    <span class="mn-name">${i.name}</span>
+    <span class="mn-latin">${i.latin}</span>
+  </button></h3>
+  <p class="mn-note"><span>${i.note}</span></p>
   <div class="mn-foot">${i.ask ? `<span class="lg-price">Weekly</span><a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}">Add</button>`}</div>
 </li>`).join('');
+
+// one row at a time is "open": its name inks in, its note opens, its photograph
+// takes the plate. Driven by scroll so it works on a phone and with a keyboard.
+let activeId = null;
+function setActive(id) {
+  const it = byId[id];
+  if (!it || !it.img || id === activeId) return;
+  activeId = id;
+  $$('.mn-card').forEach((c) => c.classList.toggle('on', c.dataset.id === id));
+  if (!plate.img) return;
+  plate.img.style.objectPosition = it.pos || '50% 50%';
+  fadeSwap(plate.img, 'img/' + it.img, '');
+  if (plate.season) plate.season.textContent = it.g;
+  if (plate.name) plate.name.textContent = it.name;
+}
+const openFirst = () => { const c = $$('.mn-card').find((x) => !x.hidden); if (c) setActive(c.dataset.id); };
+{
+  const band = new Set();
+  const watch = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? band.add(e.target) : band.delete(e.target)));
+    const row = $$('.mn-card').find((c) => !c.hidden && band.has(c));
+    if (row) setActive(row.dataset.id);
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  $$('.mn-card').forEach((c) => watch.observe(c));
+}
+const pointer = matchMedia('(hover:hover) and (pointer:fine)');
+grid.addEventListener('mouseover', (e) => { const r = e.target.closest('.mn-row'); if (r && pointer.matches) setActive(r.dataset.pick); });
+grid.addEventListener('focusin', (e) => { const r = e.target.closest('.mn-row'); if (r) setActive(r.dataset.pick); });
 grid.addEventListener('click', (e) => {
+  const row = e.target.closest('.mn-row');
+  if (row) { setActive(row.dataset.pick); return; }
   const b = e.target.closest('.lg-add'); if (!b) return;
+  const it = byId[b.dataset.id];
+  setActive(b.dataset.id);
   bag[b.dataset.id] = Math.min(9, (bag[b.dataset.id] || 0) + 1);
-  if (window.gsap && !reduce) {
-    gsap.fromTo(b, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
-    flyToBasket($('.mn-pic img', b.closest('.mn-card')), () => sync(true));
+  if (window.gsap && !reduce && plate.img) {
+    gsap.fromTo(b, { scale: 0.94 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
+    flyToBasket('img/' + it.img.replace('.webp', '-760.webp'), plate.img.getBoundingClientRect(), it.pos, () => sync(true));
   } else sync(true);
 });
+openFirst();
 
 // a copy of the flower's photo arcs up into the basket, then the basket bounces and the count ticks up
-function flyToBasket(img, done) {
+function flyToBasket(src, from, pos, done) {
   const basket = $('.tk-btn');
   const to = basket.getBoundingClientRect();
-  if (!img || !to.width) { done(); return; }
-  const from = img.getBoundingClientRect();
+  if (!from || !from.width || !to.width) { done(); return; }
   const size = Math.min(from.width, from.height, 120);
   const fly = document.createElement('img');
-  fly.src = img.currentSrc || img.src; fly.alt = ''; fly.className = 'fly-flower';
+  fly.src = src; fly.alt = ''; fly.className = 'fly-flower';
   fly.style.width = fly.style.height = size + 'px';
-  fly.style.objectPosition = img.style.objectPosition || '50% 50%';
+  fly.style.objectPosition = pos || '50% 50%';
   document.body.appendChild(fly);
   const x0 = from.left + from.width / 2 - size / 2, y0 = from.top + from.height / 2 - size / 2;
   const x1 = to.left + to.width / 2 - size / 2, y1 = to.top + to.height / 2 - size / 2;
@@ -373,7 +444,7 @@ $('.mn-tabs').addEventListener('click', (e) => {
   $$('.mn-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
   const f = t.dataset.f, cards = $$('.mn-card');
   const show = (c) => f === 'all' || c.dataset.g === f;
-  if (!window.gsap || reduce) { cards.forEach((c) => (c.hidden = !show(c))); return; }
+  if (!window.gsap || reduce) { cards.forEach((c) => (c.hidden = !show(c))); activeId = null; openFirst(); return; }
   if (filterTl) filterTl.progress(1).kill();
   const out = cards.filter((c) => !c.hidden);
   // hold the grid's height while the cards swap, so the page below doesn't jump
@@ -384,7 +455,8 @@ $('.mn-tabs').addEventListener('click', (e) => {
       cards.forEach((c) => (c.hidden = !show(c)));
       grid.style.minHeight = '';
       const inn = cards.filter((c) => !c.hidden);
-      gsap.fromTo(inn, { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'expo.out', stagger: 0.06, overwrite: true, onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh() });
+      activeId = null; openFirst();
+      gsap.fromTo(inn, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'expo.out', stagger: 0.05, overwrite: true, onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh() });
     });
 });
 
@@ -429,7 +501,7 @@ function sync(bump) {
   $('.tk-btn').setAttribute('aria-label', `Your basket, ${n} ${n === 1 ? 'bunch' : 'bunches'}`);
   $$('.lg-add').forEach((b) => { const q = bag[b.dataset.id] || 0; b.classList.toggle('on', q > 0); b.textContent = q ? `× ${q}` : 'Add'; b.setAttribute('aria-label', q ? `Add another ${byId[b.dataset.id].name}, ${q} added` : `Add ${byId[b.dataset.id].name}`); });
   $('.dock-txt').textContent = [dest ? `To ${dest.name}` : 'Your delivery', n ? `${n} ${n === 1 ? 'bunch' : 'bunches'}` : ''].filter(Boolean).join(' · ');
-  $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${i.img ? `<img src="img/${i.img}" alt="" style="object-position:${i.pos || '50% 50%'}">` : glyph(i, 56)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
+  $('.tk-lines').innerHTML = ITEMS.filter((i) => bag[i.id]).map((i) => `<li>${i.img ? `<img src="img/${i.img.replace('.webp', '-380.webp')}" alt="" loading="lazy" style="object-position:${i.pos || '50% 50%'}">` : glyph(i, 56)}<span>${i.name}${i.id === 'own' ? `<small class="tk-own">${ownText}. <a href="build.html">Change stems</a></small>` : ''}</span><span class="step"><button type="button" data-d="-1" data-id="${i.id}" aria-label="One fewer ${i.name}">−</button><span>${bag[i.id]}</span><button type="button" data-d="1" data-id="${i.id}" aria-label="One more ${i.name}">+</button></span></li>`).join('');
   $('.tk-empty').hidden = n > 0;
   if ($('.tk-dest')) $('.tk-dest').textContent = dest ? `To ${dest.name}, about ${dest.miles.toFixed(1)} miles from the field.` : 'No address checked yet. Check one first and the route appears here.';
   if ($('.tk-change')) $('.tk-change').textContent = dest ? 'Change address' : 'Check an address';
@@ -439,6 +511,8 @@ let lastFocus;
 const desk = () => matchMedia('(min-width: 900px)').matches;
 function view(v) { $$('.tk-view').forEach((x) => (x.hidden = x.dataset.v !== v)); }
 function openTk(start = 0) {
+  loadAddresses();
+  (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(prepRoads);
   lastFocus = document.activeElement; view('main'); sync(); setStep(typeof start === 'number' ? start : 0, 0, true); tk.hidden = false; scrim.hidden = false;
   if (window.gsap && !reduce) { gsap.fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }); gsap.fromTo(tk, desk() ? { y: 24, scale: 0.96, opacity: 0 } : { yPercent: 100 }, { y: 0, yPercent: 0, scale: 1, opacity: 1, duration: desk() ? 0.5 : 0.7, ease: 'expo.out', clearProps: 'transform,opacity' }); }
   $('.tk-close').focus();
@@ -497,8 +571,7 @@ tabs.forEach((t, k) => {
       .to(land, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: 0.08 })
       .to(land, { fillOpacity: 1, duration: 0.6 }, '-=0.5')
       .from(dot, { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(3)' }, '-=0.3')
-      .from([t, $('.hm-lead', hm)], { opacity: 0, duration: 0.4 }, '<0.2')
-      .from('.hm-photo', { scale: 0.4, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }, '<');
+      .from([t, $('.hm-lead', hm)], { opacity: 0, duration: 0.4 }, '<0.2');
   }
 }
 
@@ -546,6 +619,16 @@ nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); navBtn.focus(); } });
 $$('.tk-btn, .dock-btn').forEach((b) => b.addEventListener('click', openTk));
 $('.tk-close').addEventListener('click', closeTk);
+// keep Tab inside the basket while it is open
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+tk.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const f = $$(FOCUSABLE, tk).filter((el) => el.offsetWidth || el.offsetHeight || el === document.activeElement);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 scrim.addEventListener('click', closeTk);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tk.hidden) closeTk(); });
 const form = $('.tk-form');
@@ -661,11 +744,21 @@ function reveal(img, delay = 0) {
     (img.decode ? img.decode() : Promise.resolve()).then(go, go);
   } });
 }
+// img/foo.webp -> the crops that exist beside it, so a phone never pulls the full file
+const IMGW = { 'greenhouse-harvest.webp': 1024, 'coneflowers.webp': 1024, 'field-bouquet.webp': 1024 };
+function setFor(src) {
+  const full = IMGW[src.split('/').pop()] || 1440;
+  const base = src.replace(/\.webp$/, '');
+  const out = [380, 760, 1140].filter((w) => w < full * 0.92).map((w) => `${base}-${w}.webp ${w}w`);
+  out.push(`${src} ${full}w`);
+  return out.join(', ');
+}
 function fadeSwap(img, src, alt) {
   if (img.getAttribute('src') === src) return;
-  if (!window.gsap || reduce) { img.src = src; img.alt = alt; return; }
+  const put = () => { img.srcset = setFor(src); img.src = src; img.alt = alt; };
+  if (!window.gsap || reduce) { put(); return; }
   gsap.to(img, { opacity: 0, scale: 0.98, duration: 0.2, ease: 'power2.in', onComplete: () => {
-    img.src = src; img.alt = alt;
+    put();
     const go = () => gsap.fromTo(img, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' });
     (img.decode ? img.decode() : Promise.resolve()).then(go, go);
   } });
@@ -687,25 +780,31 @@ brand.addEventListener('mouseenter', () => { if (window.gsap && !reduce) gsap.fr
 function run() {
   gsap.registerPlugin(MotionPathPlugin, ScrollTrigger, Flip, ...(window.SplitText ? [SplitText] : []));
   sync();
-  if (reduce) { endIntro(); clearTimeout(safety); return; }
+  if (reduce) { endIntro(); clearTimeout(safety); markIntro(); return; }
   $$('.pl img').forEach((img) => { const row = img.closest('.s3');  const i = row ? [...row.querySelectorAll('img')].indexOf(img) : 0; reveal(img, desk() ? i * 0.12 : 0); });
   gsap.set(brandWM, { opacity: 0 });
   const heroSplit = window.SplitText ? SplitText.create('.hero h1', { type: 'lines', mask: 'lines', linesClass: 'split-line' }) : null;
   if (heroSplit) gsap.set(heroSplit.lines, { yPercent: 110 });
-  gsap.set([heroSplit ? null : '.hero h1', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'].filter(Boolean), { opacity: 0, y: 18 });
+  gsap.set([heroSplit ? null : '.hero h1', '.masthead', '.lede', '.hero-ctas', '.nav', '.tk-btn', '.nav-toggle'].filter(Boolean), { opacity: 0, y: 18 });
   gsap.set('.hero-pic img', { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
   const parts = $$('.intro .wl i');
   gsap.set(parts, { yPercent: (k) => (k % 2 ? -104 : 104) });
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { clearTimeout(safety); endIntro(); } });
-  tl.to(parts, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: { each: 0.075, from: 'start' } }, 0.2)
-    .to('.intro-rule', { scaleX: 1, duration: 0.9, ease: 'power3.inOut' }, '-=0.6')
-    .to('.intro-note', { opacity: 1, duration: 0.6 }, '<0.3')
-    .to(['.intro-rule', '.intro-note'], { opacity: 0, duration: 0.35 }, '+=0.55')
-    .add(Flip.fit('.intro .wm', brandWM, { duration: 1, ease: 'power3.inOut' }), '<0.1')
-    .to('.intro', { backgroundColor: 'rgba(253,234,222,0)', duration: 0.7 }, '<0.3')
-    .set(brandWM, { opacity: 1 }).set('.intro .wm', { opacity: 0 })
-    .add(heroSplit ? gsap.to(heroSplit.lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, onComplete: () => heroSplit.revert() }) : gsap.to('.hero h1', { opacity: 1, y: 0, duration: 0.9 }), '-=0.3')
-    .to(['.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, '<0.35')
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { clearTimeout(safety); endIntro(); markIntro(); } });
+  if (seenIntro) {
+    // already seen this visit: straight to the page
+    endIntro(); clearTimeout(safety);
+    gsap.set(brandWM, { opacity: 1 });
+  } else {
+    tl.to(parts, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: { each: 0.075, from: 'start' } }, 0.2)
+      .to('.intro-rule', { scaleX: 1, duration: 0.9, ease: 'power3.inOut' }, '-=0.6')
+      .to('.intro-note', { opacity: 1, duration: 0.6 }, '<0.3')
+      .to(['.intro-rule', '.intro-note'], { opacity: 0, duration: 0.35 }, '+=0.55')
+      .add(Flip.fit('.intro .wm', brandWM, { duration: 1, ease: 'power3.inOut' }), '<0.1')
+      .to('.intro', { backgroundColor: 'rgba(253,234,222,0)', duration: 0.7 }, '<0.3')
+      .set(brandWM, { opacity: 1 }).set('.intro .wm', { opacity: 0 });
+  }
+  tl.add(heroSplit ? gsap.to(heroSplit.lines, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, onComplete: () => heroSplit.revert() }) : gsap.to('.hero h1', { opacity: 1, y: 0, duration: 0.9 }), seenIntro ? 0.1 : '-=0.3')
+    .to(['.masthead', '.lede', '.hero-ctas'], { opacity: 1, y: 0, duration: 0.9, stagger: 0.09 }, '<0.3')
     .to('.hero-pic img', { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.out' }, '<0.1')
     .to(['.nav', '.tk-btn', '.nav-toggle'], { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform' }, '<');
 }

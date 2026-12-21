@@ -7,6 +7,8 @@
 <meta name="claude:search" content="A website concept for a Nantucket flower farm built around a nautical chart of the island. Visitors tap the chart where their flowers should go and a route is drawn from the field, pick stems from a chart-legend style flower menu, and send a delivery request. Chart-blue water, buff land, magenta routes and field photography, like a vintage sea chart turned into a shop.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preload" href="img/fraunces-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -14,6 +16,7 @@
 
 <div class="intro" aria-hidden="true"><div class="intro-in"><div class="wm" data-wm></div><span class="intro-rule"></span><span class="intro-note">Nantucket flowers, since 2006</span></div></div>
 
+<a class="skip" href="#top">Skip to the flowers</a>
 <header class="hd">
   <a class="brand" href="#top" aria-label="Florabundant, home"><img class="brand-word" src="img/wordmark.png" alt=""></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-txt">Menu</span></button>
@@ -21,24 +24,34 @@
   <button class="tk-btn" type="button" aria-controls="ticket" aria-label="Your basket, 0 bunches"><svg class="bk-ico" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M10 13.5 15 5.5M22 13.5 17 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 13.5h24l-2.6 12.2a2.6 2.6 0 0 1-2.5 2.1H9.1a2.6 2.6 0 0 1-2.5-2.1L4 13.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 18v5.5M16 18v5.5M20.5 18v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="tk-count" hidden>0</b></button>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="hero" aria-labelledby="h1">
-  <figure class="hero-pic"><img src="img/field-wide.webp" alt="Anita bent over a row of zinnias and snapdragons in her field, cutting stems" width="1024" height="683"></figure>
-  <div class="hero-text">
-    <h1 id="h1">Grown on this <br class="br-m">island.<br> Delivered anywhere <br class="br-m">on&nbsp;it.</h1>
-    <figure class="hero-map" aria-hidden="true">
-      <div class="hm-in"><svg class="hm-island"></svg>
-      <img class="hm-photo" src="img/field-bouquet.webp" alt="" width="1024" height="1377"></div>
-    </figure>
+  <p class="masthead">
+    <span class="mh-l">Flower farm &amp; garden studio · Since 2006</span>
+    <span class="mh-c">Grown near Cisco</span>
+    <span class="mh-r">41&deg;16&prime;&nbsp;N &middot; 70&deg;06&prime;&nbsp;W</span>
+  </p>
+  <div class="hero-in">
+    <h1 id="h1">Grown on this island.<br class="br-d"> Delivered anywhere on&nbsp;it.</h1>
     <p class="lede">Flowers from Anita Nettles Stefanski's field near Cisco, cut in the morning and brought to homes, businesses and hotels across Nantucket.</p>
     <div class="hero-ctas"><a class="cta" href="#basket" data-open-basket>Check delivery to your address</a><a class="cta-2" href="#flowers">See the flower menu</a></div>
+    <figure class="hero-pic">
+      <div class="pic-frame"><img src="img/field-bouquet.webp" srcset="img/field-bouquet-380.webp 380w, img/field-bouquet-760.webp 760w, img/field-bouquet.webp 1024w" sizes="(min-width:900px) 42vw, 92vw" alt="Anita holding a just-cut bunch of snapdragons in the field" width="1024" height="1377" fetchpriority="high"></div>
+      <figcaption><span>Anita with the morning's snapdragons</span><span>The field</span></figcaption>
+    </figure>
+    <figure class="hero-map">
+      <div class="hm-in">
+        <svg class="hm-island" role="img" aria-label="Outline of Nantucket Island with Anita's field marked near Cisco"></svg>
+        <figcaption class="hm-note"><span>Delivery anywhere on the island</span><span>Coastline from MassGIS</span></figcaption>
+      </div>
+    </figure>
   </div>
 </section>
 
 <section id="flowers" class="shop" aria-labelledby="lg-h">
   <div class="sh-head">
     <h2 id="lg-h">In the field this season</h2>
-    <p>An example menu. Anita posts what she has cut each week, so it changes with the field. Prices show as $&nbsp;— until she sets them.</p>
+    <p class="sh-note">An example menu. Anita posts what she has cut each week, so it changes with the field. Prices show as $&nbsp;&mdash; until she sets them.</p>
   </div>
   <div class="mn-tabs" role="toolbar" aria-label="Filter the menu">
     <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -46,7 +59,15 @@
     <button type="button" data-f="Summer" aria-pressed="false">Summer</button>
     <button type="button" data-f="Ready to send" aria-pressed="false">Ready to send</button>
   </div>
-  <ul class="mn-grid"></ul>
+  <div class="cut">
+    <figure class="cut-plate" aria-hidden="true">
+      <div class="cut-frame"><img class="cut-img" src="img/04-full-arrangement.webp" srcset="img/04-full-arrangement-380.webp 380w, img/04-full-arrangement-760.webp 760w, img/04-full-arrangement-1140.webp 1140w, img/04-full-arrangement.webp 1440w" sizes="(min-width:900px) 44vw, 92vw" alt="" width="1440" height="1800" style="object-position:50% 45%"></div>
+      <figcaption class="cut-cap"><span class="cut-season">Ready to send</span><span class="cut-name">Designer's choice</span></figcaption>
+    </figure>
+    <div class="cut-list-col">
+      <ul class="mn-grid"></ul>
+    </div>
+  </div>
   <a class="own" href="build.html" aria-labelledby="own-h">
     <div class="own-pic"><svg class="own-wrap" role="img" aria-label="A kraft paper wrap filling with stems"></svg></div>
     <div class="own-txt">
@@ -64,33 +85,35 @@
     <h2 id="pl-h">From the field this season</h2>
     <p class="pl-intro">A closer look at what's blooming, being cut, and heading to vases from our Nantucket fields.</p>
   </div>
-  <figure class="pl pl-wide"><div class="pl-frame"><img src="img/field-wide.webp" alt="Anita bent over a row of zinnias and snapdragons, cutting stems" loading="lazy" width="1024" height="683"></div><figcaption>Cutting the morning's stems.</figcaption></figure>
-  <figure class="pl pl-tall"><div class="pl-frame"><img src="img/01-on-blue.webp" alt="Dahlias, cosmos and yarrow against a deep blue background" loading="lazy" width="1440" height="1800"></div><figcaption>Dahlias by late summer.</figcaption></figure>
-  <figure class="pl pl-a"><div class="pl-frame"><img src="img/05-daffodil-bunch.webp" alt="A bunch of daffodils on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 42%"></div><figcaption>Spring opens with daffodils.</figcaption></figure>
-  <figure class="pl pl-b"><div class="pl-frame"><img src="img/06-tulip-detail.webp" alt="Tulips laid on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 55%"></div><figcaption>Then tulips.</figcaption></figure>
-  <figure class="pl pl-c"><div class="pl-frame"><img src="img/field-bouquet.webp" alt="Anita holding a just-cut bunch of snapdragons in the field" loading="lazy" width="1024" height="1377" style="object-position:45% 35%"></div><figcaption>Snapdragons, straight from the row.</figcaption></figure>
+  <figure class="pl pl-wide"><div class="pl-frame"><img src="img/field-wide.webp" srcset="img/field-wide-380.webp 380w, img/field-wide-760.webp 760w, img/field-wide.webp 1024w" sizes="(min-width:900px) 46vw, 92vw" alt="Anita bent over a row of zinnias and snapdragons, cutting stems" loading="lazy" width="1024" height="683"></div><figcaption><span>Cutting the morning's stems</span><span>The field</span></figcaption></figure>
+  <figure class="pl pl-tall"><div class="pl-frame"><img src="img/01-on-blue.webp" srcset="img/01-on-blue-380.webp 380w, img/01-on-blue-760.webp 760w, img/01-on-blue-1140.webp 1140w, img/01-on-blue.webp 1440w" sizes="(min-width:900px) 46vw, 92vw" alt="Dahlias, cosmos and yarrow against a deep blue background" loading="lazy" width="1440" height="1800"></div><figcaption><span>Dahlias by late summer</span><span>Late season</span></figcaption></figure>
+  <figure class="pl pl-a"><div class="pl-frame"><img src="img/05-daffodil-bunch.webp" srcset="img/05-daffodil-bunch-380.webp 380w, img/05-daffodil-bunch-760.webp 760w, img/05-daffodil-bunch-1140.webp 1140w, img/05-daffodil-bunch.webp 1440w" sizes="(min-width:900px) 46vw, 92vw" alt="A bunch of daffodils on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 42%"></div><figcaption><span>Spring opens with daffodils</span><span>March</span></figcaption></figure>
+  <figure class="pl pl-b"><div class="pl-frame"><img src="img/06-tulip-detail.webp" srcset="img/06-tulip-detail-380.webp 380w, img/06-tulip-detail-760.webp 760w, img/06-tulip-detail-1140.webp 1140w, img/06-tulip-detail.webp 1440w" sizes="(min-width:900px) 46vw, 92vw" alt="Tulips laid on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 55%"></div><figcaption><span>Then tulips</span><span>April</span></figcaption></figure>
+  <figure class="pl pl-c"><div class="pl-frame"><img src="img/field-bouquet.webp" srcset="img/field-bouquet-380.webp 380w, img/field-bouquet-760.webp 760w, img/field-bouquet.webp 1024w" sizes="(min-width:900px) 46vw, 92vw" alt="Anita holding a just-cut bunch of snapdragons in the field" loading="lazy" width="1024" height="1377" style="object-position:45% 35%"></div><figcaption><span>Snapdragons, straight from the row</span><span>Summer</span></figcaption></figure>
 </section>
 
 <section id="notes" class="more" aria-labelledby="mo-h">
+  <div class="mo-in">
   <h2 id="mo-h">More than bouquets</h2>
   <div class="mo-tabs" role="tablist" aria-label="Other work">
-    <button type="button" role="tab" id="t-gardens" aria-controls="p-gardens" aria-selected="false" tabindex="-1">Gardens</button>
-    <button type="button" role="tab" id="t-weddings" aria-controls="p-weddings" aria-selected="true">Weddings</button>
-    <button type="button" role="tab" id="t-florists" aria-controls="p-florists" aria-selected="false" tabindex="-1">Florists</button>
+    <button type="button" role="tab" id="t-gardens" aria-controls="p-gardens" aria-selected="false" tabindex="-1"><span class="mo-idx">01</span><span class="mo-t">Gardens and containers</span></button>
+    <button type="button" role="tab" id="t-weddings" aria-controls="p-weddings" aria-selected="true"><span class="mo-idx">02</span><span class="mo-t">Weddings and events</span></button>
+    <button type="button" role="tab" id="t-florists" aria-controls="p-florists" aria-selected="false" tabindex="-1"><span class="mo-idx">03</span><span class="mo-t">Cut flowers for florists</span></button>
   </div>
   <div class="mo-card">
     <div class="mo-panel" role="tabpanel" id="p-gardens" aria-labelledby="t-gardens" hidden>
-      <div class="mo-pic"><img src="img/holiday-urn.webp" alt="A stone urn of cedar, magnolia leaves and winterberry against grey shingles" loading="lazy" width="1632" height="2176" style="object-position:50% 30%"></div>
+      <div class="mo-pic"><img src="img/holiday-urn.webp" srcset="img/holiday-urn-380.webp 380w, img/holiday-urn-760.webp 760w, img/holiday-urn-1140.webp 1140w, img/holiday-urn.webp 1632w" sizes="(min-width:900px) 46vw, 92vw" alt="A stone urn of cedar, magnolia leaves and winterberry against grey shingles" loading="lazy" width="1632" height="2176" style="object-position:50% 30%"></div>
       <div class="mo-txt"><h3>Gardens and containers</h3><p>Garden design and planting, weekly care, spring and fall cleanup, and seasonal containers for island properties.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Garden%20inquiry">Ask about your garden<span aria-hidden="true">→</span></a></div>
     </div>
     <div class="mo-panel" role="tabpanel" id="p-weddings" aria-labelledby="t-weddings">
-      <div class="mo-pic"><img src="img/arrangement-detail.webp" alt="A wedding arrangement of blush garden roses, sea holly and astilbe" loading="lazy" width="683" height="1024" style="object-position:50% 40%"></div>
+      <div class="mo-pic"><img src="img/arrangement-detail.webp" srcset="img/arrangement-detail-380.webp 380w, img/arrangement-detail.webp 683w" sizes="(min-width:900px) 46vw, 92vw" alt="A wedding arrangement of blush garden roses, sea holly and astilbe" loading="lazy" width="683" height="1024" style="object-position:50% 40%"></div>
       <div class="mo-txt"><h3>Weddings and events</h3><p>Bouquets, boutonnieres, ceremony and table flowers, and candles. Each event is quoted on its own.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Wedding%20or%20event%20inquiry">Plan your flowers<span aria-hidden="true">→</span></a></div>
     </div>
     <div class="mo-panel" role="tabpanel" id="p-florists" aria-labelledby="t-florists" hidden>
-      <div class="mo-pic"><img src="img/greenhouse-harvest.webp" alt="Anita carrying armfuls of cut stems past the greenhouses" loading="lazy" width="1024" height="683" style="object-position:60% 50%"></div>
+      <div class="mo-pic"><img src="img/greenhouse-harvest.webp" srcset="img/greenhouse-harvest-380.webp 380w, img/greenhouse-harvest-760.webp 760w, img/greenhouse-harvest.webp 1024w" sizes="(min-width:900px) 46vw, 92vw" alt="Anita carrying armfuls of cut stems past the greenhouses" loading="lazy" width="1024" height="683" style="object-position:60% 50%"></div>
       <div class="mo-txt"><h3>Cut flowers for florists</h3><p>Island-grown stems for florists, plus standing weekly flowers for homes and businesses.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Cut%20flower%20partnership">Become a partner<span aria-hidden="true">→</span></a></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -98,7 +121,7 @@
   <p class="gr-eyebrow">Meet the grower</p>
   <h2 id="gr-h" class="gr-h"><span class="gr-name gr-first"><span>Anita Nettles</span></span> <span class="gr-name gr-last"><svg class="gr-island" aria-hidden="true" focusable="false"></svg><span>Stefanski</span></span></h2>
   <figure class="gr-portrait">
-    <div class="gr-photo"><img src="img/anita-field.webp" alt="Anita in sunglasses holding pruning shears among orange zinnias in her Nantucket field" width="813" height="551" loading="lazy"></div>
+    <div class="gr-photo"><img src="img/anita-field.webp" srcset="img/anita-field-380.webp 380w, img/anita-field.webp 813w" sizes="(min-width:900px) 46vw, 92vw" alt="Anita in sunglasses holding pruning shears among orange zinnias in her Nantucket field" width="813" height="551" loading="lazy"></div>
     <figcaption class="gr-cap"><span>Anita in the field.</span><span>Nantucket, MA</span></figcaption>
   </figure>
   <div class="gr-story">
@@ -157,7 +180,7 @@
     <div class="dl-map" hidden>
       <div class="chart-vp">
         <button class="whole" type="button">Whole island</button>
-    <svg class="chart" viewBox="0 0 1240 800" role="img" aria-label="Chart of Nantucket Island. Tap a spot on land to set where your flowers are going.">
+    <svg class="chart" viewBox="0 0 1240 800" role="img" aria-label="Chart of Nantucket showing the road route from the field to your delivery address. You can also tap a spot on land to move the destination.">
       <defs>
         <mask id="tripMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><path class="trip-mask" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></mask>
         
@@ -212,18 +235,17 @@
   </div>
 </aside>
 
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/MotionPathPlugin.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/Flip.min.js"></script>
-<script src="vendor/SplitText.min.js"></script>
-<script src="vendor/DrawSVGPlugin.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="js/chart-data.js"></script>
-<script src="js/geo-data.js"></script>
-<script src="js/addresses.js"></script>
-<script src="js/bunch.js"></script>
-<script src="js/site.js"></script>
-<script src="js/motion.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/MotionPathPlugin.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/Flip.min.js"></script>
+<script defer src="vendor/SplitText.min.js"></script>
+<script defer src="vendor/DrawSVGPlugin.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="js/chart-data.js"></script>
+<script defer src="js/geo-data.js"></script>
+<script defer src="js/bunch.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/motion.js"></script>
 </body>
 </html>
