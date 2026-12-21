@@ -388,13 +388,36 @@ function setActive(id) {
 }
 const openFirst = () => { const c = $$('.mn-card').find((x) => !x.hidden); if (c) setActive(c.dataset.id); };
 {
-  const band = new Set();
-  const watch = new IntersectionObserver((entries) => {
-    entries.forEach((e) => (e.isIntersecting ? band.add(e.target) : band.delete(e.target)));
-    const row = $$('.mn-card').find((c) => !c.hidden && band.has(c));
-    if (row) setActive(row.dataset.id);
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  $$('.mn-card').forEach((c) => watch.observe(c));
+  // Which row inks in. On a wide screen the photograph sits beside the list, so
+  // the reading band is the middle of the window. On a phone the photograph is
+  // stuck across the top, and a middle band picks rows that are hidden behind
+  // it: there, the band sits just under the photograph and watches the names.
+  const narrow = matchMedia('(max-width: 899px)');
+  let watch = null, built = '';
+  const aim = () => {
+    const fig = $('.cut-plate');
+    const under = !!fig && narrow.matches && getComputedStyle(fig).position === 'sticky';
+    let margin = '-45% 0px -45% 0px';
+    if (under) {
+      const top = Math.round(parseFloat(getComputedStyle(fig).top) + fig.offsetHeight) + 24;
+      const tall = Math.max(120, Math.min(220, innerHeight - top - 64));
+      margin = `${-top}px 0px ${-Math.max(0, innerHeight - top - tall)}px 0px`;
+    }
+    if (margin === built) return;
+    built = margin;
+    if (watch) watch.disconnect();
+    const band = new Set();
+    const targets = $$(under ? '.mn-name' : '.mn-card');
+    watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? band.add(e.target) : band.delete(e.target)));
+      const hit = targets.find((el) => band.has(el) && !el.closest('.mn-card').hidden);
+      if (hit) setActive(hit.closest('.mn-card').dataset.id);
+    }, { rootMargin: margin });
+    targets.forEach((el) => watch.observe(el));
+  };
+  aim();
+  addEventListener('load', aim);
+  addEventListener('resize', aim);
 }
 const pointer = matchMedia('(hover:hover) and (pointer:fine)');
 grid.addEventListener('mouseover', (e) => { const r = e.target.closest('.mn-row'); if (r && pointer.matches) setActive(r.dataset.pick); });

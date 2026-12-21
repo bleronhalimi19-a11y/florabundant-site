@@ -14,6 +14,11 @@ kept for interface text. In the flower section each name is an oversized serif l
 that inks in as it reaches the middle of the screen, while the photograph lands in a
 plate that stays put beside the list.
 
+Under 900px the photograph is stuck across the top of the screen instead, so a
+"middle of the screen" rule picked rows hidden behind it. There the reading band sits
+just under the photograph (measured from its real height in `js/site.js`). On
+sideways phones the photograph is taller than the screen, so it is not stuck at all.
+
 The headline is the positioning line - "Island-grown flowers for weddings, events,
 gardens and everyday life." - set across two lines on a desktop, broken where the
 sentence breaks with a `br.br-d` that only shows from 900px up. The measure and scale

@@ -355,6 +355,12 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .mn-note{padding-left:calc(2ch + 36px)}
 }
 
+/* sideways phones: a stuck photograph would be taller than the screen and hide
+   the whole list, so it scrolls with the page instead */
+@media (max-width:899px) and (max-height:500px){
+  .cut-plate{position:relative;top:auto}
+}
+
 /* --- 8. Build your own --------------------------------------------------- */
 .own{display:grid;width:100%;max-width:var(--max);margin:clamp(44px,5vw,80px) auto 0;
   padding:0 var(--pad);color:var(--g);text-decoration:none;gap:clamp(18px,3vw,var(--gap));align-items:center}
