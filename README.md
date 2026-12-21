@@ -114,12 +114,12 @@ Both new faces are SIL Open Font Licence 1.1 and are preloaded in `index.html` a
 
   | element  |  390 |  768 | 1024 | 1440 | 1920 | needs |
   |----------|-----:|-----:|-----:|-----:|-----:|------:|
-  | masthead | 8.74 | 9.16 | 8.22 | 8.30 | 8.34 |   4.5 |
+  | masthead | 8.98 | 8.88 | 8.22 | 8.30 | 8.34 |   4.5 |
   | nav      |    - |    - | 9.28 | 9.35 | 9.46 |   4.5 |
-  | h1       | 5.53 | 6.20 | 8.05 | 7.94 | 7.41 |   3.0 |
+  | h1       | 6.80 | 6.16 | 8.05 | 7.94 | 7.41 |   3.0 |
 
-  The h1 is held to the large-text threshold of 3.0 (it is 40px and up at every
-  width); everything else is held to 4.5. The nav is hidden behind the menu button
+  The h1 is held to the large-text threshold of 3.0 (it is large text at every
+  width, 29px at the smallest); everything else is held to 4.5. The nav is hidden behind the menu button
   below 900px. The band over the masthead is pinned in pixels, not as a share of the
   hero's height, or the ratios drift with viewport height.
 - The hero photograph carries alt text; the veil and the arcs are `aria-hidden`.
@@ -133,5 +133,13 @@ blurred leaves over it gone, the wire fence in the sky smoothed away. Get Anita'
 on it before publishing; reverting is a one-line change to the `<img class="hero-bg">`
 in `index.html`. The cut list still uses the original photograph.
 
-On phones only a narrow slice of the frame shows, so `.hero-bg` is positioned at 80%
-there to keep her in it.
+Upright phones and tablets (under 900px, portrait) get `img/field-hero-mobile*.webp`
+instead, a tall 941x1672 version also supplied by the client's side. **Much of it is
+not in the original photograph:** the deep sky above and the flower meadow in the
+lower part were evidently generated. It should not be presented as a photograph of
+the farm without Anita's agreement. It arrived with the headline painted into it;
+that lettering was removed and the sky refilled, so the headline on screen is the
+real `<h1>`. To revert, delete the `<source>` in the hero's `<picture>` and the
+`orientation:portrait` block in `css/site.css`.
+
+Landscape phones use the wide image, positioned at 80% to keep her in it.

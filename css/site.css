@@ -221,6 +221,15 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .hero-bg{object-position:80% 46%}
   .cta{width:100%}
 }
+/* upright phones get their own tall frame: sky for the headline, the field
+   and Anita below it */
+@media (max-width:899px) and (orientation:portrait){
+  .hero-bg{top:-2%;height:108%;object-position:70% 50%}
+  .hero-veil{background:linear-gradient(180deg,rgba(18,34,40,.20) 0,rgba(18,34,40,0) 220px,
+    rgba(20,38,44,0) 70%,rgba(20,38,44,.20) 100%)}
+  .hero-in{align-content:start;padding-top:clamp(20px,5.5svh,96px)}
+  .hero h1{max-width:none;font-size:clamp(29px,8.2vw,60px);line-height:1.12}
+}
 @media (min-width:900px){
   .hd{position:fixed;left:0;right:0;height:70px;padding:0 var(--pad);
     background:rgba(255,252,248,0);border-bottom-color:transparent;
