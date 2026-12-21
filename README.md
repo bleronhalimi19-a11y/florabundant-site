@@ -14,13 +14,23 @@ kept for interface text. In the flower section each name is an oversized serif l
 that inks in as it reaches the middle of the screen, while the photograph lands in a
 plate that stays put beside the list.
 
-The page opens on a full-bleed photograph of the field with the type centred on it.
-At the foot of it three flattened half-ellipses form a horizon; as the hero scrolls
-they rise faster than the page and flatten out, so the curve sweeps up and hands the
-reader to the chart band underneath. The front arc is the colour of that band, so the
-hero opens straight into the page rather than ending at an edge. The arcs are wider
-than the screen, which is what keeps the curve shallow, so `.hero` clips sideways
-only (`overflow-x: clip`) and they can still grow upward out of their own box.
+The page opens on a full-bleed photograph of the field with the type centred on it,
+and at rest the photograph has the frame to itself. Three flattened half-ellipses sit
+on top of it rather than in the layout, faded out and pushed below the frame; as the
+hero scrolls they fade in, rise, and flatten out, so a white curve sweeps up over the
+field and hands the reader to the band underneath. The front arc is that band's
+colour, so the hero opens into the page rather than ending at an edge.
+
+Two details that are easy to undo by accident:
+
+- The arcs are wider than the screen, which is what keeps the curve shallow, so
+  `.hero` clips sideways only (`overflow-x: clip`) and they can still grow upward
+  out of their own box.
+- The hero image is `118%` tall at `top: -9%`, because the parallax moves it between
+  `-4%` and `+6%` and a 100%-tall image drags its own edge into view at rest.
+- The faded-out start is set in `js/motion.js`, not in the stylesheet. That file
+  returns early under reduced motion, so the resting styles are a curve that simply
+  sits at the foot of the hero — which is what the reference site does at all times.
 
 ## Type
 

@@ -146,12 +146,15 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 /* A full-bleed photograph of the field, the type centred on it, and a curved
    horizon at its foot that opens upward as the page moves on. */
 .hero{position:relative;isolation:isolate;min-height:100svh;
-  display:grid;grid-template-rows:auto 1fr auto;background:var(--g);
+  display:grid;grid-template-rows:auto 1fr;background:var(--g);
   /* the arcs are wider than the screen on purpose; clip sideways only, so they
      can still grow upward out of their own box when the horizon opens */
   overflow-x:clip}
 .hero-shot{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hero-bg{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+/* taller than the frame, so the parallax (-4% to +6% in motion.js) can never
+   drag an edge into view; .hero-shot clips the surplus */
+.hero-bg{position:absolute;left:0;top:-9%;width:100%;height:118%;
+  object-fit:cover;object-position:50% 46%}
 /* The type sits in the middle of a sunlit field, so it needs its own ground.
    The sky along the top is the brightest part of the frame and the masthead and
    nav ride on it at 11.5px, so that band is carried deeper than the rest:
@@ -194,17 +197,23 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 
 /* the horizon: three flattened half-ellipses, the front one the colour of the
    chart band below, so the hero opens straight into the page */
-.hero-open{position:relative;z-index:3;height:clamp(74px,11vh,132px);pointer-events:none}
+/* The opening sits on top of the photograph rather than in the layout, so at
+   rest the field reaches all four edges. motion.js starts it faded out and
+   below the frame, then brings it up as the hero leaves. With no JS, or under
+   reduced motion, these are the resting styles and the curve simply sits there
+   the way the reference site's does. */
+.hero-open{position:absolute;left:0;right:0;bottom:0;z-index:3;
+  height:clamp(78px,12vh,146px);pointer-events:none}
 .ho-b{position:absolute;left:50%;bottom:-1px;display:block;width:150%;
   transform:translateX(-50%);transform-origin:50% 100%;
   border-radius:50% 50% 0 0 / 100% 100% 0 0}
-.ho-3{height:100%;background:rgba(253,234,222,.45)}
-.ho-2{height:84%;background:var(--blush)}
-.ho-1{height:68%;background:#FBE0D0}
+.ho-3{height:100%;background:rgba(255,252,248,.40)}
+.ho-2{height:84%;background:rgba(247,241,233,.78)}
+.ho-1{height:68%;background:var(--paper-2)}
 
 /* the island, drawn as the chart margin under the opening */
 .hero-map{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:-1px;
-  background:#FBE0D0;padding:clamp(14px,2vw,26px) var(--pad) clamp(14px,2vw,24px)}
+  background:var(--paper-2);padding:clamp(18px,2.4vw,34px) var(--pad) clamp(14px,2vw,24px)}
 .hm-in{position:relative;width:100%;max-width:var(--max);margin:0 auto}
 .hm-note{display:flex;justify-content:space-between;gap:14px;margin-top:6px;
   font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}

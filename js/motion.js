@@ -80,11 +80,16 @@
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
-  // The horizon opens: the three arcs rise faster than the page and flatten out,
-  // so the curve sweeps up and hands the reader to the chart band underneath.
+  // The horizon opens. At rest the photograph has the frame to itself; the arcs
+  // are set below it and transparent here rather than in the stylesheet, so that
+  // with no JS, or under reduced motion (this file returns early), the curve
+  // keeps its resting styles and simply sits at the foot of the hero.
   if ($('.hero-open')) {
-    gsap.to('.ho-b', { scaleY: 2.3, ease: 'none', stagger: 0.06,
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
+    gsap.set('.hero-open', { opacity: 0, yPercent: 62 });
+    gsap.timeline({ defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } })
+      .to('.hero-open', { opacity: 1, yPercent: 0, duration: 0.42 }, 0)
+      .to('.ho-b', { scaleY: 2.3, stagger: 0.06, duration: 0.58 }, 0.26);
   }
 
   // ---------- the build-your-own wrap tilts gently with the scroll ----------
