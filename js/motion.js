@@ -28,8 +28,36 @@
   document.body.appendChild(bar);
   gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
 
+  // ---------- about: the statement inks in as it passes, a highlighter follows over the key words ----------
+  const say = $('.ab-say');
+  const inkIn = () => {
+    if (!say || !window.SplitText) return;
+    // the split text is dozens of spans, so readers get one clean copy instead
+    const plain = document.createElement('p');
+    plain.className = 'vh';
+    plain.textContent = say.textContent.replace(/\s+/g, ' ');
+    say.before(plain);
+    say.setAttribute('aria-hidden', 'true');
+    const split = SplitText.create(say, { type: 'words,chars', charsClass: 'ab-c', ignore: '.ab-pic', aria: 'none' });
+    const run = $$('.ab-c, .ab-pic', say), step = 1 / run.length;
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: say, start: 'top 82%', end: 'bottom 58%', scrub: 0.5 } });
+    run.forEach((n, i) => {
+      if (n.classList.contains('ab-pic')) {
+        tl.fromTo(n.firstElementChild, { clipPath: 'inset(0% 100% 0% 0% round 40px)', scale: 1.5 }, { clipPath: 'inset(0% 0% 0% 0% round 40px)', scale: 1, duration: step * 26 }, i * step);
+      }
+    });
+    // each stroke starts as its last letters ink in, and is drawn at a steady speed
+    $$('.hl', say).forEach((h) => {
+      const cs = $$('.ab-c', h), from = run.indexOf(cs[0]);
+      tl.fromTo(h, { '--m': '0%' }, { '--m': '100%', duration: step * (cs.length + 8) }, (from + 8) * step);
+    });
+    gsap.set(split.chars, { color: 'rgba(36,61,70,.2)' });
+    tl.to(split.chars, { color: '#1B2E35', duration: step * 12, stagger: { amount: 1 } }, 0);
+    gsap.from('.ab-foot > *', { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: '.ab-foot', start: 'top 92%', once: true } });
+  };
+
   // ---------- headings rise line by line from behind a mask ----------
-  const heads = ['.sh-head h2', '.own h3', '.plates h2', '.more h2'];
+  const heads = ['.sh-head h2', '.own h3', '.plates h2'];
   const splitIn = (sel) => {
     const el = $(sel);
     if (!el || !window.SplitText) return;
@@ -41,25 +69,22 @@
     });
   };
   const after = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  after.then(() => heads.forEach(splitIn));
+  after.then(() => { inkIn(); heads.forEach(splitIn); });
 
   // supporting text and eyebrows follow their heading
-  [['.sh-note', '.sh-head'], ['.mn-tabs', '.sh-head'], ['.pl-eyebrow', '.pl-head'], ['.pl-intro', '.pl-head'], ['.mo-tabs', '.more']].forEach(([sel, trig]) => {
+  [['.sh-note', '.sh-head'], ['.mn-tabs', '.sh-head'], ['.pl-eyebrow', '.pl-head'], ['.pl-intro', '.pl-head']].forEach(([sel, trig]) => {
     const el = $(sel); if (!el) return;
     gsap.from(el, { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', delay: 0.25, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
   });
 
   // ---------- cards: rise in small groups as they arrive ----------
-  // list rows arrive in small groups, a short lift only: the ink fill carries the emphasis
-  gsap.set('.mn-card', { opacity: 0, y: 22 });
+  gsap.set('.mn-card', { opacity: 0, y: 40 });
   ScrollTrigger.batch('.mn-card', {
     start: 'top 96%', once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.055, overwrite: true })
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.09, overwrite: true })
   });
-  // the plate arrives with the list
-  if ($('.cut-plate')) gsap.from('.cut-plate', { opacity: 0, y: 34, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.cut', start: 'top 88%', once: true } });
 
-  [['.mo-card', 1], ['.own', 1]].forEach(([sel, sc]) => {
+  [['.own', 1]].forEach(([sel, sc]) => {
     const el = $(sel); if (!el) return;
     gsap.from(el, { opacity: 0, y: 40, scale: sc, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });

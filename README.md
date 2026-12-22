@@ -10,25 +10,22 @@ no payment is taken, and every price on the page is a placeholder (`$ —`).
 
 The site is laid out as Anita's cut list for the week rather than as a shop. A dated
 masthead, a record voice set in IBM Plex Mono, display type in Fraunces, and Poppins
-kept for interface text. In the flower section each name is an oversized serif line
-that inks in as it reaches the middle of the screen, while the photograph lands in a
-plate that stays put beside the list.
+kept for interface text.
 
-Under 900px the photograph is stuck across the top of the screen instead, so a
-"middle of the screen" rule picked rows hidden behind it. There the reading band sits
-just under the photograph (measured from its real height in `js/site.js`). On
-sideways phones the photograph is taller than the screen, so it is not stuck at all.
-
-The headline is the positioning line - "Island-grown flowers for weddings, events,
-gardens and everyday life." - set across two lines on a desktop, broken where the
-sentence breaks with a `br.br-d` that only shows from 900px up. The measure and scale
-are tuned so those two lines span about 63% of the viewport.
+The flower section is a grid of cards, after the product cards on Agrumea Farm
+(landing.love/sites/agrumeafarm). A card at rest is a quiet panel with one cut-out stem.
+Under the pointer or keyboard focus it tilts, takes that flower's colour, and drawn
+flowers open behind the stem. Where nothing hovers, a card opens while it is in the
+middle of the screen. Colours and flowers are in `LOOK` in `js/site.js`; the drawings are
+in `js/flora.js`, shared with the services scenes. The three "Ready to send" pieces have
+no cut-out, so they show their photograph. Under 900px the first card takes a full row,
+because nine cards in twos would leave the last one alone.
 
 The page opens on a full-bleed photograph of the field with the headline centred on
 it, and nothing else: no subline, no buttons. At rest the photograph has the frame to
 itself. A single solid arc sits on top of it rather than in the layout, parked below
 the frame; as the hero scrolls it slides up, so a white curve sweeps over the field
-and hands the reader to the cut list underneath. It is the colour of that section, so
+and hands the reader to the section underneath. It is the colour of that section, so
 the hero opens into the page rather than ending at an edge.
 
 Three details that are easy to undo by accident:
@@ -49,9 +46,9 @@ Three details that are easy to undo by accident:
   sits at the foot of the hero, which is what the reference site does at all times.
 
 The section under the hero carries a much smaller top padding than the rest
-(`.hero + .shop`). The arc already hands over a band of paper, so with both that
+(`.hero + .about`). The arc already hands over a band of paper, so with both that
 band and a full `--section` run-up the curve ended and the page said nothing for
-195-294px, and the hero and the cut list read as two separate blocks instead of one
+195-294px, and the hero and the next section read as two separate blocks instead of one
 opening into the other. It is 143-184px now.
 
 The page hides its scrollbar (`html{scrollbar-width:none}` and the WebKit
@@ -60,8 +57,32 @@ untouched; only the visible bar goes. Checked that the document still scrolls an
 that no layout gutter is reserved.
 
 With no button in the hero, the basket is reached from the header, from the delivery
-dock on a phone, from the Add buttons in the cut list, and from the `#basket` link the
+dock on a phone, from the Add buttons on the flower cards, and from the `#basket` link the
 bunch builder sends people back with. All five were exercised after the change.
+
+## About and services
+
+Straight under the hero. The about statement inks in as it scrolls past (nothing is
+pinned) and a highlighter follows over three key phrases, `<mark class="hl">`. Three
+small photographs open inside the line; their width is reserved, so nothing re-wraps.
+
+Services is a wheel of six names turned by the scroll, after a clip the client's side
+supplied (TTM, "The creative toolkit for"). The name in the middle is inked, the others
+curve away and fade, and the drawing on the right turns over to match. The names move
+straight with the scroll, about one row each, as on ttm.supply: no pauses, snapping or
+added easing, since any of them feels like the page sticking. The length of the hold is
+the `--fs * 9` (phones `* 13`) in `.wheel .sv`.
+
+- `js/services.js` draws the scenes from the flowers in `js/flora.js` (`zinnia`, `cone`,
+  `rose`...) and turns the wheel. Text lives in `index.html`: the n-th name, the n-th
+  article and the n-th entry in `SCENES` go together. It is a plain list: the first
+  name has nothing above it and the last has nothing below.
+- The screen is held only while `.wheel` is on `<html>` (`FB_WHEEL` in the head). Small
+  or sideways phones, short windows and reduced motion get the same section unheld,
+  with the names as buttons.
+- It replaced the "More than bouquets" tabs, which covered the same work.
+- Copy is rewritten from the about and service pages on florabundantnantucket.com and
+  needs Anita's OK.
 
 ## Type
 
@@ -76,7 +97,7 @@ Both new faces are SIL Open Font Licence 1.1 and are preloaded in `index.html` a
 
 ## Structure
 
-- `index.html` — one page: hero, cut list, build-your-own, field story, services,
+- `index.html` — one page: hero, about, services, flower cards, build-your-own, field story,
   the grower, footer, and the four-step basket.
 - `build.html` + `js/bunch.js`, `js/build.js` — the bunch builder; shares `css/site.css`
   and its tokens.
@@ -136,7 +157,7 @@ AI-upscaled version of the field photograph, supplied by the client's side. Comp
 with `img/field-wide.webp`: finer detail in Anita's face than the original holds, the
 blurred leaves over it gone, the wire fence in the sky smoothed away. Get Anita's OK
 on it before publishing; reverting is a one-line change to the `<img class="hero-bg">`
-in `index.html`. The cut list still uses the original photograph.
+in `index.html`.
 
 Upright phones and tablets (under 900px, portrait) get `img/field-hero-mobile*.webp`
 instead, a tall 941x1672 version also supplied by the client's side. **Much of it is

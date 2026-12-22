@@ -85,8 +85,8 @@ h2{font-size:var(--t-h2);letter-spacing:-.024em}
 h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wonk-sub)}
 
 /* the record voice: dates, latin names, coordinates, captions, credits */
-.rec,.masthead,.mn-latin,.mn-idx,.pl figcaption,.gr-cap,.ft-fine,.ft-addr,
-.sh-note,.pl-eyebrow,.gr-eyebrow,.mo-idx,.cut-cap,.tk-kicker{
+.rec,.masthead,.mn-latin,.mn-season,.pl figcaption,.gr-cap,.ft-fine,.ft-addr,
+.sh-note,.pl-eyebrow,.gr-eyebrow,.tk-kicker{
   font-family:var(--mono);font-weight:400;font-size:var(--t-micro);
   letter-spacing:.07em;text-transform:uppercase;line-height:1.5;color:var(--ink3)}
 
@@ -270,7 +270,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
    two read as separate blocks rather than one opening into the other */
 /* the overlap: at 125% or 175% screen scaling the join falls between two device
    pixels and a sliver of the photograph showed through as a line */
-.hero + .shop{position:relative;margin-top:-2px;padding-top:clamp(14px,2vh,30px)}
+.hero + .about{position:relative;margin-top:-2px}
 .sh-head{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);
   display:grid;gap:14px var(--gap);align-items:end}
 .sh-head h2{max-width:11ch}
@@ -286,36 +286,34 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 .mn-tabs button[aria-pressed=true]{color:var(--ink);font-weight:500}
 .mn-tabs button[aria-pressed=true]::after{transform:scaleX(1)}
 
-.cut{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;gap:clamp(20px,3vw,0px)}
-
-/* the plate: one photograph at a time, large */
-.cut-plate{position:relative}
-.cut-frame{position:relative;overflow:hidden;background:var(--paper-2);aspect-ratio:4/5}
-.cut-frame img{width:100%;height:100%;object-fit:cover}
-.cut-plate figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:9px}
-
-/* rows */
-.mn-grid{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.mn-h{margin:0;font:inherit;letter-spacing:0;color:inherit;font-variation-settings:normal}
-.mn-note{margin:0}
-.mn-card{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;column-gap:18px}
+/* the cards: a tall panel per flower, after Agrumea Farm. `.on` is set in js/site.js:
+   the pointer or the keyboard opens a card, or the middle of the screen on a phone */
+.mn-grid{list-style:none;width:100%;max-width:var(--max);margin:clamp(24px,3vw,44px) auto 0;padding:0 var(--pad);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(12px,1.6vw,22px)}
+.mn-card{min-width:0;display:flex;flex-direction:column}
 .mn-card[hidden]{display:none}
-.mn-h{grid-column:1}
-.mn-foot{grid-column:2}
-.mn-note{grid-column:1/-1}
-.mn-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 14px;align-items:baseline;
-  padding:clamp(13px,1.4vw,17px) 0 0;cursor:default}
-@media (hover:hover){.mn-row{cursor:pointer}}
-.mn-idx{grid-row:1/3;align-self:start;padding-top:.6em;font-variant-numeric:tabular-nums;color:var(--ink3)}
-.mn-name{display:block;font-family:var(--display);font-weight:400;font-variation-settings:var(--wonk-head);
-  font-size:clamp(28px,5vw,44px);line-height:1.06;letter-spacing:-.026em;color:var(--ghost);
-  transition:color .5s cubic-bezier(.2,.7,.25,1)}
-.mn-latin{display:block;text-transform:none;letter-spacing:.02em;font-style:normal}
-.mn-note{display:grid;grid-template-rows:0fr;overflow:hidden;
-  transition:grid-template-rows .5s cubic-bezier(.2,.7,.25,1),opacity .4s}
-.mn-note>span{min-height:0;display:block;padding-top:3px;font-size:var(--t-small);line-height:1.6;color:var(--ink2);max-width:44ch}
-.mn-foot{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:10px 0 clamp(13px,1.4vw,17px)}
+.mn-art{position:relative;overflow:hidden;aspect-ratio:10/11;display:grid;grid-template:100%/100%;place-items:center;border-radius:4px;
+  background:var(--blush);transition:transform .6s cubic-bezier(.2,.7,.25,1),background-color .45s}
+.mn-stem{position:relative;width:auto;height:80%;transform-origin:50% 90%;
+  transition:transform .7s cubic-bezier(.34,1.45,.5,1)}
+.mn-photo{position:relative;width:66%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:47% 53% 44% 56%/52% 45% 55% 48%;
+  transition:transform .7s cubic-bezier(.34,1.45,.5,1),border-radius .9s}
+.mn-season{position:absolute;left:12px;top:10px;transition:opacity .25s}
+.mn-blooms{position:absolute;inset:0;width:100%;height:100%}
+/* a group's transform origin is its own 0,0, which is the middle of each drawn flower */
+.bl{transform:scale(0) rotate(-70deg);transform-origin:0 0;transition:transform .32s cubic-bezier(.5,0,.75,.4)}
+.mn-card.on .bl{transform:none;transition:transform .62s cubic-bezier(.3,1.5,.5,1) calc(var(--n) * 32ms)}
+.mn-card.on .mn-art{background-color:var(--t);transform:rotate(-2deg)}
+.mn-card:nth-child(even).on .mn-art{transform:rotate(2deg)}
+.mn-card.on .mn-stem{transform:rotate(7deg) scale(1.05)}
+.mn-card:nth-child(even).on .mn-stem{transform:rotate(-7deg) scale(1.05)}
+.mn-card.on .mn-photo{transform:rotate(3deg) scale(1.05);border-radius:54% 46% 55% 45%/46% 55% 45% 54%}
+.mn-card.on .mn-season{opacity:0}
+.mn-info{flex:1;display:flex;flex-direction:column;padding-top:14px}
+.mn-name{margin:0;font-size:clamp(21px,2.3vw,33px);line-height:1.08;letter-spacing:-.026em;font-variation-settings:var(--wonk-head)}
+.mn-latin{margin:5px 0 0;text-transform:none;letter-spacing:.02em}
+.mn-note{margin:7px 0 0;font-size:var(--t-small);line-height:1.55;color:var(--ink2);max-width:36ch}
+.mn-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px}
 .lg-price{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--ink2)}
 .lg-add,.lg-ask{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:76px;padding:0 16px;
   border:1px solid var(--rule-2);border-radius:2px;background:transparent;color:var(--g);text-decoration:none;cursor:pointer;
@@ -324,44 +322,21 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 @media (hover:hover){.lg-add:hover,.lg-ask:hover{background:var(--g);border-color:var(--g);color:#fff}}
 .lg-add.on{background:var(--coral);border-color:var(--coral);color:var(--ink)}
 
-/* the active row fills with ink and opens its note */
-.mn-card.on .mn-name{color:var(--ink)}
-.mn-card.on .mn-note{grid-template-rows:1fr}
-@supports (-webkit-background-clip:text){
-  .mn-name{--fill:0%;color:transparent;-webkit-text-fill-color:transparent;
-    background:linear-gradient(90deg,var(--ink) 0 var(--fill),var(--ghost) var(--fill) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    transition:--fill .7s cubic-bezier(.2,.7,.25,1)}
-  .mn-card.on .mn-name{--fill:100%}
-}
-@property --fill{syntax:'<percentage>';inherits:false;initial-value:0%}
-@media (prefers-reduced-motion:reduce){.mn-name{transition:none}}
-
 @media (max-width:899px){
-  .cut-plate{position:sticky;top:61px;z-index:5;background:var(--paper);padding-bottom:12px;margin-bottom:2px}
-  .cut-frame{aspect-ratio:16/10}
-  .mn-card{grid-template-columns:minmax(0,1fr) auto}
-  .mn-latin{grid-column:2;justify-self:end;text-align:right}
+  /* nine cards in twos: the first takes a full row, so the last is never alone */
+  .mn-card[data-id=choice]{grid-column:1/-1}
+  .mn-card[data-id=choice] .mn-art{aspect-ratio:16/11}
+  .mn-card[data-id=choice] .mn-photo{width:44%}
 }
 @media (min-width:900px){
   .sh-head{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-  .cut{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);column-gap:var(--gap);align-items:start;
-    margin-top:clamp(26px,3vw,44px)}
-  .cut-plate{position:sticky;top:112px;order:2}
-  .cut-list-col{order:1;min-width:0}
-  .mn-grid{border-top:0}
-  .mn-row{grid-template-columns:auto minmax(0,1fr) max-content;column-gap:24px;align-items:baseline}
-  .mn-name{font-size:clamp(30px,3.1vw,46px)}
-  .mn-latin{justify-self:end;text-align:right;white-space:nowrap}
-  .mn-idx{grid-row:1}
-  .mn-note{padding-left:calc(2ch + 36px)}
+  .mn-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* four in a filter would leave one alone under three */
+  .mn-grid[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mn-grid:not([data-n="4"]) .mn-info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start}
+  .mn-grid:not([data-n="4"]) .mn-foot{grid-area:1/2/4/3;align-self:start;margin:0;padding:0}
 }
-
-/* sideways phones: a stuck photograph would be taller than the screen and hide
-   the whole list, so it scrolls with the page instead */
-@media (max-width:899px) and (max-height:500px){
-  .cut-plate{position:relative;top:auto}
-}
+@media (prefers-reduced-motion:reduce){.mn-art,.mn-stem,.mn-photo,.bl,.mn-card.on .bl{transition:none}}
 
 /* --- 8. Build your own --------------------------------------------------- */
 .own{display:grid;width:100%;max-width:var(--max);margin:clamp(44px,5vw,80px) auto 0;
@@ -410,37 +385,90 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .pl-a .pl-frame,.pl-b .pl-frame,.pl-c .pl-frame{aspect-ratio:auto;height:clamp(320px,38vh,420px)}
 }
 
-/* --- 10. More than bouquets ---------------------------------------------- */
-.more{padding:var(--section) var(--pad);background:var(--paper)}
-.mo-in{width:100%;max-width:var(--max);margin:0 auto}
-.more h2{max-width:10ch}
-.mo-tabs{display:grid;margin:clamp(26px,3vw,44px) 0 0;border-top:1px solid var(--rule)}
-.mo-tabs [role=tab]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:baseline;
-  width:100%;min-height:62px;padding:16px 0;border:0;border-bottom:1px solid var(--rule);background:none;
-  text-align:left;cursor:pointer}
-.mo-idx{font-variant-numeric:tabular-nums;color:var(--ink3)}
-.mo-t{font-family:var(--display);font-weight:400;font-variation-settings:var(--wonk-sub);
-  font-size:clamp(22px,2.4vw,32px);line-height:1.1;letter-spacing:-.018em;color:var(--ghost);transition:color .4s}
-.mo-tabs [role=tab][aria-selected=true] .mo-t{color:var(--ink)}
-.mo-tabs [role=tab][aria-selected=true] .mo-idx{color:var(--coral-ink)}
-@media (hover:hover){.mo-tabs [role=tab]:hover .mo-t{color:var(--ink2)}}
-.mo-card{padding:clamp(24px,3vw,44px) 0 0}
-.mo-panel[hidden]{display:none}
-.mo-pic{overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
-.mo-pic img{width:100%;height:100%;object-fit:cover}
-.mo-txt{padding:20px 0 0}
-.mo-txt h3{margin:0}
-.mo-txt p{margin:10px 0 22px;max-width:44ch;color:var(--ink2);font-weight:300}
+/* --- 10. About and services ---------------------------------------------- */
 .mo-cta{display:inline-flex;align-items:center;gap:12px;min-height:46px;color:var(--g);text-decoration:none;
   border-bottom:1px solid var(--rule-2);padding-bottom:2px;
   font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 .mo-cta span{transition:transform .3s cubic-bezier(.2,.7,.25,1)}
 @media (hover:hover){.mo-cta:hover{border-bottom-color:var(--g)}.mo-cta:hover span{transform:translateX(5px)}}
+
+.about{background:var(--paper)}
+.ab-in{display:grid;align-content:center;gap:clamp(28px,5vh,56px);width:100%;max-width:var(--max);margin:0 auto;
+  padding:clamp(28px,5vh,60px) var(--pad) clamp(64px,8vw,116px)}
+.ab-say{margin:0;font-family:var(--display);font-weight:400;font-variation-settings:var(--wonk-head);
+  font-size:clamp(29px,min(5vw,8.4vh),76px);line-height:1.17;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+/* a highlighter stroke. As an inline background it runs on from one line to the
+   next, the way a pen would; motion.js draws it by moving --m from 0 to 100% */
+.hl{--m:100%;color:inherit;background:linear-gradient(#FBC3A2,#FBC3A2) no-repeat 0 72% / var(--m) .62em;
+  padding:0 .06em;margin:0 -.06em}
+/* the photographs keep their place in the line from the start, so nothing
+   re-wraps when they open */
+.ab-pic{display:inline-block;width:1.7em;height:.8em;margin:0 .06em;vertical-align:-.09em;
+  border-radius:1em;overflow:hidden;background:var(--blush)}
+.ab-pic img{width:100%;height:100%;object-fit:cover}
+.ab-foot{display:grid;gap:18px;justify-items:start}
+.ab-foot p{margin:0;max-width:44ch;color:var(--ink2);font-size:var(--t-lede);font-weight:300;line-height:1.6}
+@media (min-width:900px){.ab-foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+
+/* services: a wheel of names turning past the middle of the screen, the drawing
+   for the one in the middle on the right. js/services.js places the names. */
+.sv{position:relative;isolation:isolate;overflow-x:clip;background:var(--paper);
+  /* carries its own room for the header, so the menu link lands on a full screen */
+  scroll-margin-top:-72px;
+  --fs:clamp(34px,min(4.3vw,8.6vh),70px)}
+/* the hold is only as long as the names need: about one row of scroll for each */
+.wheel .sv{height:calc(100vh + var(--fs) * 9);height:calc(100svh + var(--fs) * 9)}
+/* the hero's curve again, so the tint rises into the page rather than cutting it */
+.sv::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-16%;width:132%;background:#F4F5EC;
+  border-radius:50% 50% 0 0 / clamp(70px,14vh,140px) clamp(70px,14vh,140px) 0 0}
+.sv-stage{display:grid;align-items:center;width:100%;max-width:var(--max);min-height:min(100vh,760px);margin:0 auto;padding:96px var(--pad) 48px}
+.wheel .sv-stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.sv-h{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;line-height:1.4;color:var(--g);white-space:nowrap}
+.sv-h::before{content:"";width:7px;height:7px;border:1.5px solid var(--coral-ink);border-radius:50%}
+.sv-wheel{--row:1.36em;position:relative;height:calc(var(--row) * 6);margin:0;padding:0;list-style:none;
+  font-family:var(--display);font-size:var(--fs);line-height:var(--row);letter-spacing:-.032em;
+  font-variation-settings:var(--wonk-display)}
+.sv-wheel li{height:var(--row)}
+.js .sv-wheel li{position:absolute;left:0;top:calc(50% - var(--row) / 2);will-change:transform,opacity}
+.sv-wheel button{display:block;padding:0;border:0;background:none;cursor:pointer;font:inherit;letter-spacing:inherit;
+  font-variation-settings:inherit;color:var(--ink);white-space:nowrap}
+.sv-side{display:grid;gap:clamp(10px,2vh,22px);justify-items:center;text-align:center}
+.sv-arts{--w:clamp(280px,min(39vw,60vh),600px);position:relative;width:var(--w);height:calc(var(--w) * .9)}
+.sv-art{position:absolute;inset:0 0 auto;will-change:transform,opacity}
+.sv-art svg{display:block;width:100%;height:auto;overflow:visible}
+.sv-txts{display:grid;width:100%}
+.sv-t1{grid-area:1/1;visibility:hidden}
+.sv-t1.on{visibility:visible}
+.sv-copy p{margin:0 auto 8px;max-width:44ch;font-size:clamp(15.5px,1.1vw,17px);font-weight:300;line-height:1.55;color:var(--g);text-wrap:pretty}
 @media (min-width:900px){
-  .mo-panel{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--gap);align-items:center}
-  .mo-pic{aspect-ratio:5/4}
-  .mo-txt{padding:0 clamp(10px,3vw,50px) 0 0}
+  .sv-stage{grid-template-columns:minmax(118px,.2fr) minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(20px,2.4vw,36px)}
 }
+@media (max-width:899px){
+  .sv{--fs:clamp(30px,min(8.6vw,5svh),54px)}
+  /* a thumb throws the page further than a wheel does */
+  .wheel .sv{height:calc(100svh + var(--fs) * 13)}
+  .sv-stage{align-content:center;gap:clamp(6px,1.4vh,16px);padding:78px var(--pad) 72px}
+  .sv-h{justify-self:center}
+  .sv-h::after{content:"";width:7px;height:7px;border:1.5px solid var(--coral-ink);border-radius:50%}
+  .sv-side{display:contents}
+  .sv-arts{--w:min(76vw,37svh,460px);order:1;justify-self:center}
+  .sv-wheel{order:2;height:calc(var(--row) * 3.6);overflow:clip;
+    -webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);
+    margin-inline:calc(var(--pad) * -1)}
+  .sv-wheel li{padding-left:var(--pad)}
+  .sv-txts{order:3;text-align:center}
+}
+/* a phone on its side: names and drawing next to each other, the text under both */
+@media (max-width:899px) and (min-width:560px) and (orientation:landscape){
+  .sv-stage{grid-template-columns:1.15fr 1fr}
+  .sv-h,.sv-txts{grid-column:1/-1}
+  .sv-wheel{order:1}
+  .sv-arts{--w:min(38vw,300px)}
+}
+html:not(.js) .sv-t1{grid-area:auto;visibility:visible;margin-bottom:24px}
+html:not(.js) .sv-wheel,html:not(.js) .sv-arts{display:none}
+html:not(.js) .sv-t1 h3{position:static;width:auto;height:auto;clip-path:none}
 
 /* --- 11. Meet the grower -------------------------------------------------- */
 .grower{background:var(--blush);padding:var(--section) var(--pad);
@@ -700,8 +728,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.25,1)}
 ::view-transition-group(bunch-wrap){animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.7,.25,1)}
 .split-line{padding-bottom:.08em;margin-bottom:-.08em}
-.pl img,.mo-pic img,.cut-frame img{transition:transform 1.2s cubic-bezier(.2,.7,.25,1)}
-@media (hover:hover){.mo-card:hover .mo-pic img{transform:scale(1.03)}}
+.pl img{transition:transform 1.2s cubic-bezier(.2,.7,.25,1)}
 .cta{position:relative;overflow:hidden;isolation:isolate}
 .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--coral);transform:translateY(101%);
   transition:transform .45s cubic-bezier(.2,.7,.25,1)}
@@ -723,12 +750,3 @@ html.lenis.lenis-stopped{overflow:visible}
   border-radius:2px;transform:translateY(-200%)}
 .skip:focus{transform:translateY(0)}
 main:focus{outline:none}
-
-/* a narrow desktop column cannot hold a display name and its latin on one line:
-   the latin drops under the name rather than squeezing the type */
-@media (min-width:900px) and (max-width:1180px){
-  .mn-row{grid-template-columns:auto minmax(0,1fr);row-gap:3px}
-  .mn-name{font-size:clamp(30px,3.6vw,40px)}
-  .mn-latin{grid-column:2;justify-self:start;text-align:left;white-space:normal}
-  .mn-note{padding-left:calc(2ch + 30px)}
-}

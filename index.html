@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Florabundant Nantucket</title>
 <meta name="claude:search" content="A website concept for a Nantucket flower farm built around a nautical chart of the island. Visitors tap the chart where their flowers should go and a route is drawn from the field, pick stems from a chart-legend style flower menu, and send a delivery request. Chart-blue water, buff land, magenta routes and field photography, like a vintage sea chart turned into a shop.">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+// the services wheel holds the screen while it turns, which makes the page taller: decide before first paint, or #links land short.
+// phones are judged by the device, not the window, so a browser bar sliding away cannot switch it mid-scroll
+window.FB_WHEEL = '(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference), (max-width:899px) and (orientation:portrait) and (min-height:500px) and (min-device-height:700px) and (prefers-reduced-motion:no-preference)';
+if (matchMedia(FB_WHEEL).matches) document.documentElement.classList.add('wheel');
+</script>
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preload" href="img/fraunces-300-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +26,7 @@
 <header class="hd">
   <a class="brand" href="#top" aria-label="Florabundant, home"><img class="brand-word" src="img/wordmark.png" alt=""></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-txt">Menu</span></button>
-  <nav class="nav" id="main-nav" aria-label="Main"><a href="#flowers">Flowers</a><a href="#field">The field</a><a href="#notes">Gardens and events</a><a href="#anita">Anita</a></nav>
+  <nav class="nav" id="main-nav" aria-label="Main"><a href="#services">Services</a><a href="#flowers">Flowers</a><a href="#field">The field</a><a href="#anita">Anita</a></nav>
   <button class="tk-btn" type="button" aria-controls="ticket" aria-label="Your basket, 0 bunches"><svg class="bk-ico" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M10 13.5 15 5.5M22 13.5 17 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 13.5h24l-2.6 12.2a2.6 2.6 0 0 1-2.5 2.1H9.1a2.6 2.6 0 0 1-2.5-2.1L4 13.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 18v5.5M16 18v5.5M20.5 18v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="tk-count" hidden>0</b></button>
 </header>
 
@@ -47,6 +53,42 @@
 </section>
 
 
+<section id="about" class="about" aria-labelledby="ab-h">
+  <div class="ab-in">
+    <h2 id="ab-h" class="vh">About Florabundant</h2>
+    <p class="ab-say">Florabundant is a <mark class="hl">flower farm and garden studio</mark> on Nantucket. <span class="ab-pic"><img src="img/field-wide-380.webp" alt="" width="380" height="253" style="object-position:72% 60%"></span> We <mark class="hl">raise each bloom with care</mark> in the island’s own rich soil, <span class="ab-pic"><img src="img/coneflowers-380.webp" alt="" width="380" height="253" style="object-position:60% 50%"></span> with long sun and a sea breeze, then send it out to <mark class="hl">weddings, florists</mark> <span class="ab-pic"><img src="img/arrangement-detail-380.webp" alt="" width="380" height="570" style="object-position:50% 40%"></span> and homes across the island.</p>
+    <div class="ab-foot">
+      <p>When the leaves turn, our containers turn with them, so there is color at the door well past summer.</p>
+      <a class="mo-cta" href="#anita">Meet Anita<span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="sv" aria-labelledby="sv-h">
+  <div class="sv-stage">
+    <h2 id="sv-h" class="sv-h">What we do</h2>
+    <ul class="sv-wheel">
+      <li><button type="button" aria-current="true">Garden design + install</button></li>
+      <li><button type="button">Cut flower service</button></li>
+      <li><button type="button">Weddings + events</button></li>
+      <li><button type="button">Weekly maintenance</button></li>
+      <li><button type="button">Holiday containers</button></li>
+      <li><button type="button">Seasonal cleanup</button></li>
+    </ul>
+    <div class="sv-side">
+      <div class="sv-arts" aria-hidden="true"></div>
+      <div class="sv-txts">
+        <article class="sv-t1 on"><h3 class="vh">Garden design + install</h3><div class="sv-copy"><p>We look at the site, choose the plants, draw the hard landscaping and put it all in. One team, from the first walk around to the last plant in the ground.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Garden%20design%20and%20install">Ask about your garden<span aria-hidden="true">→</span></a></div></article>
+        <article class="sv-t1"><h3 class="vh">Cut flower service</h3><div class="sv-copy"><p>Fresh island stems for florists, and arrangements delivered to homes, businesses and hotels. Once, or every week. Nantucket only.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Cut%20flower%20service">Ask about cut flowers<span aria-hidden="true">→</span></a></div></article>
+        <article class="sv-t1"><h3 class="vh">Weddings + events</h3><div class="sv-copy"><p>Bouquets, boutonnieres, ceremony and table flowers, candles and large installations. Every event gets its own quote.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Wedding%20or%20event%20inquiry">Plan your flowers<span aria-hidden="true">→</span></a></div></article>
+        <article class="sv-t1"><h3 class="vh">Weekly maintenance</h3><div class="sv-copy"><p>Mowing, edging, weeding, pruning and feeding, with an eye on water and pests. The salt air is hard on a garden, so we come back every week.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20maintenance">Set up weekly care<span aria-hidden="true">→</span></a></div></article>
+        <article class="sv-t1"><h3 class="vh">Holiday containers</h3><div class="sv-copy"><p>Evergreens and berries for Christmas and New Year. Bright spring pots for Daffodil Festival, Easter and Mother’s Day.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Holiday%20containers">Order a container<span aria-hidden="true">→</span></a></div></article>
+        <article class="sv-t1"><h3 class="vh">Seasonal cleanup</h3><div class="sv-copy"><p>In fall we clear leaves, prune and put the beds to rest. In spring we clear what winter left, feed the soil and get the beds ready to plant.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Seasonal%20cleanup">Book a cleanup<span aria-hidden="true">→</span></a></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="flowers" class="shop" aria-labelledby="lg-h">
   <div class="sh-head">
     <h2 id="lg-h">In the field this season</h2>
@@ -58,15 +100,7 @@
     <button type="button" data-f="Summer" aria-pressed="false">Summer</button>
     <button type="button" data-f="Ready to send" aria-pressed="false">Ready to send</button>
   </div>
-  <div class="cut">
-    <figure class="cut-plate" aria-hidden="true">
-      <div class="cut-frame"><img class="cut-img" src="img/04-full-arrangement.webp" srcset="img/04-full-arrangement-380.webp 380w, img/04-full-arrangement-760.webp 760w, img/04-full-arrangement-1140.webp 1140w, img/04-full-arrangement.webp 1440w" sizes="(min-width:900px) 44vw, 92vw" alt="" width="1440" height="1800" style="object-position:50% 45%"></div>
-      <figcaption class="cut-cap"><span class="cut-season">Ready to send</span><span class="cut-name">Designer's choice</span></figcaption>
-    </figure>
-    <div class="cut-list-col">
-      <ul class="mn-grid"></ul>
-    </div>
-  </div>
+  <ul class="mn-grid"></ul>
   <a class="own" href="build.html" aria-labelledby="own-h">
     <div class="own-pic"><svg class="own-wrap" role="img" aria-label="A kraft paper wrap filling with stems"></svg></div>
     <div class="own-txt">
@@ -89,31 +123,6 @@
   <figure class="pl pl-a"><div class="pl-frame"><img src="img/05-daffodil-bunch.webp" srcset="img/05-daffodil-bunch-380.webp 380w, img/05-daffodil-bunch-760.webp 760w, img/05-daffodil-bunch-1140.webp 1140w, img/05-daffodil-bunch.webp 1440w" sizes="(min-width:900px) 46vw, 92vw" alt="A bunch of daffodils on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 42%"></div><figcaption><span>Spring opens with daffodils</span><span>March</span></figcaption></figure>
   <figure class="pl pl-b"><div class="pl-frame"><img src="img/06-tulip-detail.webp" srcset="img/06-tulip-detail-380.webp 380w, img/06-tulip-detail-760.webp 760w, img/06-tulip-detail-1140.webp 1140w, img/06-tulip-detail.webp 1440w" sizes="(min-width:900px) 46vw, 92vw" alt="Tulips laid on a wooden table" loading="lazy" width="1440" height="1800" style="object-position:50% 55%"></div><figcaption><span>Then tulips</span><span>April</span></figcaption></figure>
   <figure class="pl pl-c"><div class="pl-frame"><img src="img/field-bouquet.webp" srcset="img/field-bouquet-380.webp 380w, img/field-bouquet-760.webp 760w, img/field-bouquet.webp 1024w" sizes="(min-width:900px) 46vw, 92vw" alt="Anita holding a just-cut bunch of snapdragons in the field" loading="lazy" width="1024" height="1377" style="object-position:45% 35%"></div><figcaption><span>Snapdragons, straight from the row</span><span>Summer</span></figcaption></figure>
-</section>
-
-<section id="notes" class="more" aria-labelledby="mo-h">
-  <div class="mo-in">
-  <h2 id="mo-h">More than bouquets</h2>
-  <div class="mo-tabs" role="tablist" aria-label="Other work">
-    <button type="button" role="tab" id="t-gardens" aria-controls="p-gardens" aria-selected="false" tabindex="-1"><span class="mo-idx">01</span><span class="mo-t">Gardens and containers</span></button>
-    <button type="button" role="tab" id="t-weddings" aria-controls="p-weddings" aria-selected="true"><span class="mo-idx">02</span><span class="mo-t">Weddings and events</span></button>
-    <button type="button" role="tab" id="t-florists" aria-controls="p-florists" aria-selected="false" tabindex="-1"><span class="mo-idx">03</span><span class="mo-t">Cut flowers for florists</span></button>
-  </div>
-  <div class="mo-card">
-    <div class="mo-panel" role="tabpanel" id="p-gardens" aria-labelledby="t-gardens" hidden>
-      <div class="mo-pic"><img src="img/holiday-urn.webp" srcset="img/holiday-urn-380.webp 380w, img/holiday-urn-760.webp 760w, img/holiday-urn-1140.webp 1140w, img/holiday-urn.webp 1632w" sizes="(min-width:900px) 46vw, 92vw" alt="A stone urn of cedar, magnolia leaves and winterberry against grey shingles" loading="lazy" width="1632" height="2176" style="object-position:50% 30%"></div>
-      <div class="mo-txt"><h3>Gardens and containers</h3><p>Garden design and planting, weekly care, spring and fall cleanup, and seasonal containers for island properties.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Garden%20inquiry">Ask about your garden<span aria-hidden="true">→</span></a></div>
-    </div>
-    <div class="mo-panel" role="tabpanel" id="p-weddings" aria-labelledby="t-weddings">
-      <div class="mo-pic"><img src="img/arrangement-detail.webp" srcset="img/arrangement-detail-380.webp 380w, img/arrangement-detail.webp 683w" sizes="(min-width:900px) 46vw, 92vw" alt="A wedding arrangement of blush garden roses, sea holly and astilbe" loading="lazy" width="683" height="1024" style="object-position:50% 40%"></div>
-      <div class="mo-txt"><h3>Weddings and events</h3><p>Bouquets, boutonnieres, ceremony and table flowers, and candles. Each event is quoted on its own.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Wedding%20or%20event%20inquiry">Plan your flowers<span aria-hidden="true">→</span></a></div>
-    </div>
-    <div class="mo-panel" role="tabpanel" id="p-florists" aria-labelledby="t-florists" hidden>
-      <div class="mo-pic"><img src="img/greenhouse-harvest.webp" srcset="img/greenhouse-harvest-380.webp 380w, img/greenhouse-harvest-760.webp 760w, img/greenhouse-harvest.webp 1024w" sizes="(min-width:900px) 46vw, 92vw" alt="Anita carrying armfuls of cut stems past the greenhouses" loading="lazy" width="1024" height="683" style="object-position:60% 50%"></div>
-      <div class="mo-txt"><h3>Cut flowers for florists</h3><p>Island-grown stems for florists, plus standing weekly flowers for homes and businesses.</p><a class="mo-cta" href="mailto:hello@florabundantnantucket.com?subject=Cut%20flower%20partnership">Become a partner<span aria-hidden="true">→</span></a></div>
-    </div>
-  </div>
-  </div>
 </section>
 
 <section id="anita" class="grower" aria-labelledby="gr-h">
@@ -244,6 +253,8 @@
 <script defer src="js/chart-data.js"></script>
 <script defer src="js/geo-data.js"></script>
 <script defer src="js/bunch.js"></script>
+<script defer src="js/flora.js"></script>
+<script defer src="js/services.js"></script>
 <script defer src="js/site.js"></script>
 <script defer src="js/motion.js"></script>
 </body>

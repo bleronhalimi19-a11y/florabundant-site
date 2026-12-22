@@ -358,83 +358,70 @@ $('.addr-go').addEventListener('click', checkAddr);
 inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (box.hidden || active < 0)) { e.preventDefault(); checkAddr(); } });
 $('.whole').addEventListener('click', () => camera(viewFor(ISL, 30), 1.2));
 
-// ---------- the cut list: what Anita cut, set as a list, one plate at a time ----------
+// ---------- the cut list: one card per flower. The card tilts, takes a colour and drawn flowers open behind the stem ----------
 const grid = $('.mn-grid');
 const listed = ITEMS.filter((i) => i.g);
-const plate = { img: $('.cut-img'), season: $('.cut-season'), name: $('.cut-name') };
-grid.innerHTML = listed.map((i, k) => `<li class="mn-card" data-id="${i.id}" data-g="${i.g}">
-  <h3 class="mn-h"><span class="mn-row" data-pick="${i.id}">
-    <span class="mn-idx">${String(k + 1).padStart(2, '0')}</span>
-    <span class="mn-name">${i.name}</span>
-    <span class="mn-latin">${i.latin}</span>
-  </span></h3>
-  <p class="mn-note"><span>${i.note}</span></p>
-  <div class="mn-foot">${i.ask ? `<span class="lg-price">Weekly</span><a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}">Add</button>`}</div>
+// t: the colour a card takes. cut: size of its cut-out in img/bunch, where there is one. b: the flowers that open behind it
+const LOOK = (() => {
+  const { C, zinnia, daisy, daff, rose, thistle, cone, tulip, spire, leaf } = FLORA;
+  const pinkRose = rose(C.pink, '#F3A9B9', C.wine), hot = zinnia(C.coral, C.butter, C.rust), wine = zinnia(C.wine, C.pink, '#6E1A36');
+  const sprig = leaf(58, 18) + `<g transform="rotate(58)">${leaf(46, 15, C.sage)}</g><g transform="rotate(-58)">${leaf(46, 15, C.sage)}</g>`;
+  const spike = (a, b) => `<g transform="translate(0 42) scale(.8)">${spire(a, b)}</g>`;
+  return {
+    choice: { t: '#F8CDB9', b: [pinkRose, hot, thistle(), wine, daisy('#fff')] },
+    market: { t: '#FBE0A4', b: [hot, daisy('#fff'), pinkRose, daff(), sprig] },
+    weekly: { t: '#D5E4C6', b: [sprig, daisy('#fff'), rose('#FFF6E4', '#FBE3D4', C.coral)] },
+    daff: { t: '#FFE595', cut: [149, 448], b: [daff()] },
+    tulip: { t: '#F9CDD3', cut: [106, 360], b: [tulip(C.rust, C.coral), tulip(C.wine, C.pink)] },
+    snap: { t: '#FBD3BC', cut: [117, 438], b: [spike('#F3A9B9', C.pink), spike(C.wine, C.pink), spike(C.butter, C.gold)] },
+    zinnia: { t: '#FFD3A8', cut: [185, 339], b: [hot, zinnia(C.pink, '#F3A9B9', C.wine), zinnia(C.rust, C.coral, C.wine)] },
+    cone: { t: '#E9CFE4', cut: [215, 356], b: [cone()] },
+    dahlia: { t: '#F5BFC8', cut: [183, 342], b: [wine, zinnia(C.rust, C.coral, C.wine)] }
+  };
+})();
+// where the flowers open, in a 300 x 330 frame: round the edge, so the stem keeps the middle
+const SPOTS = [[44, 48, -14, 1.2], [256, 40, 12, 1.1], [276, 158, 20, 1.25], [24, 172, -22, 1.1], [58, 284, -10, 1.3], [246, 282, 14, 1.2], [150, 14, 4, .95], [152, 322, -6, 1]];
+const blooms = (b) => `<svg class="mn-blooms" viewBox="0 0 300 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${SPOTS.map(([x, y, r, k], n) => FLORA.at(x, y, r, k, `<g class="bl" style="--n:${n}">${b[n % b.length]}</g>`)).join('')}</svg>`;
+const picture = (i, L) => {
+  if (L.cut) return `<img class="mn-stem" src="img/bunch/${i.id}.webp" width="${L.cut[0]}" height="${L.cut[1]}" alt="" loading="lazy">`;
+  const f = 'img/' + i.img.replace('.webp', '');
+  return `<img class="mn-photo" src="${f}-760.webp" srcset="${f}-380.webp 380w, ${f}-760.webp 760w" sizes="(min-width:900px) 24vw, 50vw" width="760" height="760" alt="" loading="lazy" style="object-position:${i.pos}">`;
+};
+grid.innerHTML = listed.map((i) => `<li class="mn-card" data-id="${i.id}" data-g="${i.g}" style="--t:${LOOK[i.id].t}">
+  <div class="mn-art">${blooms(LOOK[i.id].b)}${picture(i, LOOK[i.id])}<span class="mn-season">${i.g}</span></div>
+  <div class="mn-info">
+    <h3 class="mn-name">${i.name}</h3>
+    <p class="mn-latin">${i.latin}</p>
+    <p class="mn-note">${i.note}</p>
+    <div class="mn-foot">${i.ask ? `<span class="lg-price">Weekly</span><a class="lg-ask" href="mailto:hello@florabundantnantucket.com?subject=Weekly%20flowers" aria-label="Ask about weekly flowers">Ask</a>` : `<span class="lg-price">$ —</span><button type="button" class="lg-add" data-id="${i.id}">Add</button>`}</div>
+  </div>
 </li>`).join('');
 
-// one row at a time is "open": its name inks in, its note opens, its photograph
-// takes the plate. Driven by scroll so it works on a phone and with a keyboard.
-let activeId = null;
-function setActive(id) {
-  const it = byId[id];
-  if (!it || !it.img || id === activeId) return;
-  activeId = id;
-  $$('.mn-card').forEach((c) => c.classList.toggle('on', c.dataset.id === id));
-  if (!plate.img) return;
-  plate.img.style.objectPosition = it.pos || '50% 50%';
-  fadeSwap(plate.img, 'img/' + it.img, '');
-  if (plate.season) plate.season.textContent = it.g;
-  if (plate.name) plate.name.textContent = it.name;
-}
-const openFirst = () => { const c = $$('.mn-card').find((x) => !x.hidden); if (c) setActive(c.dataset.id); };
+// a card opens under the pointer or the keyboard. Where nothing hovers, it opens while it is in the middle of the screen
 {
-  // Which row inks in. On a wide screen the photograph sits beside the list, so
-  // the reading band is the middle of the window. On a phone the photograph is
-  // stuck across the top, and a middle band picks rows that are hidden behind
-  // it: there, the band sits just under the photograph and watches the names.
-  const narrow = matchMedia('(max-width: 899px)');
-  let watch = null, built = '';
-  const aim = () => {
-    const fig = $('.cut-plate');
-    const under = !!fig && narrow.matches && getComputedStyle(fig).position === 'sticky';
-    let margin = '-45% 0px -45% 0px';
-    if (under) {
-      const top = Math.round(parseFloat(getComputedStyle(fig).top) + fig.offsetHeight) + 24;
-      const tall = Math.max(120, Math.min(220, innerHeight - top - 64));
-      margin = `${-top}px 0px ${-Math.max(0, innerHeight - top - tall)}px 0px`;
-    }
-    if (margin === built) return;
-    built = margin;
-    if (watch) watch.disconnect();
-    const band = new Set();
-    const targets = $$(under ? '.mn-name' : '.mn-card');
-    watch = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? band.add(e.target) : band.delete(e.target)));
-      const hit = targets.find((el) => band.has(el) && !el.closest('.mn-card').hidden);
-      if (hit) setActive(hit.closest('.mn-card').dataset.id);
-    }, { rootMargin: margin });
-    targets.forEach((el) => watch.observe(el));
-  };
-  aim();
-  addEventListener('load', aim);
-  addEventListener('resize', aim);
+  const cards = $$('.mn-card');
+  const only = (card) => cards.forEach((c) => c.classList.toggle('on', c === card));
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    cards.forEach((c) => {
+      c.addEventListener('mouseenter', () => only(c));
+      c.addEventListener('mouseleave', () => c.classList.remove('on'));
+    });
+  } else {
+    const watch = new IntersectionObserver((es) => es.forEach((e) => e.target.parentElement.classList.toggle('on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+    $$('.mn-art').forEach((a) => watch.observe(a));
+  }
+  grid.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) only(e.target.closest('.mn-card')); });
+  grid.addEventListener('focusout', (e) => { const c = e.target.closest('.mn-card'); if (!c.matches(':hover') && !c.contains(e.relatedTarget)) c.classList.remove('on'); });
 }
-const pointer = matchMedia('(hover:hover) and (pointer:fine)');
-grid.addEventListener('mouseover', (e) => { const r = e.target.closest('.mn-row'); if (r && pointer.matches) setActive(r.dataset.pick); });
-grid.addEventListener('focusin', (e) => { const c = e.target.closest('.mn-card'); if (c) setActive(c.dataset.id); });
 grid.addEventListener('click', (e) => {
-  const row = e.target.closest('.mn-row');
-  if (row) { setActive(row.dataset.pick); return; }
   const b = e.target.closest('.lg-add'); if (!b) return;
   const it = byId[b.dataset.id];
-  setActive(b.dataset.id);
-  bag[b.dataset.id] = Math.min(9, (bag[b.dataset.id] || 0) + 1);
-  if (window.gsap && !reduce && plate.img) {
+  bag[it.id] = Math.min(9, (bag[it.id] || 0) + 1);
+  if (window.gsap && !reduce) {
     gsap.fromTo(b, { scale: 0.94 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
-    flyToBasket('img/' + it.img.replace('.webp', '-760.webp'), plate.img.getBoundingClientRect(), it.pos, () => sync(true));
+    flyToBasket('img/' + it.img.replace('.webp', '-380.webp'), $('.mn-art', b.closest('.mn-card')).getBoundingClientRect(), it.pos, () => sync(true));
   } else sync(true);
 });
-openFirst();
 
 // a copy of the flower's photo arcs up into the basket, then the basket bounces and the count ticks up
 function flyToBasket(src, from, pos, done) {
@@ -467,7 +454,7 @@ $('.mn-tabs').addEventListener('click', (e) => {
   $$('.mn-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
   const f = t.dataset.f, cards = $$('.mn-card');
   const show = (c) => f === 'all' || c.dataset.g === f;
-  if (!window.gsap || reduce) { cards.forEach((c) => (c.hidden = !show(c))); activeId = null; openFirst(); return; }
+  if (!window.gsap || reduce) { cards.forEach((c) => (c.hidden = !show(c))); grid.dataset.n = cards.filter(show).length; return; }
   if (filterTl) filterTl.progress(1).kill();
   const out = cards.filter((c) => !c.hidden);
   // hold the grid's height while the cards swap, so the page below doesn't jump
@@ -478,8 +465,8 @@ $('.mn-tabs').addEventListener('click', (e) => {
       cards.forEach((c) => (c.hidden = !show(c)));
       grid.style.minHeight = '';
       const inn = cards.filter((c) => !c.hidden);
-      activeId = null; openFirst();
-      gsap.fromTo(inn, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'expo.out', stagger: 0.05, overwrite: true, onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh() });
+      grid.dataset.n = inn.length;
+      gsap.fromTo(inn, { opacity: 0, y: 18, scale: 1 }, { opacity: 1, y: 0, duration: 0.65, ease: 'expo.out', stagger: 0.05, overwrite: true, onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh() });
     });
 });
 
@@ -558,29 +545,6 @@ const dockCheck = () => {
 };
 const queueDock = () => { if (!dockQueued) { dockQueued = true; requestAnimationFrame(dockCheck); } };
 addEventListener('scroll', queueDock, { passive: true }); addEventListener('resize', queueDock); addEventListener('load', queueDock); dockCheck();
-// ---------- more than bouquets: tabs ----------
-const tabs = $$('.mo-tabs [role=tab]');
-function pickTab(t, focus) {
-  const cur = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
-  if (cur === t) return;
-  tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
-  if (focus) t.focus();
-  const panel = $('#' + t.getAttribute('aria-controls'));
-  if (window.gsap && !reduce) {
-    gsap.fromTo($('.mo-pic img', panel), { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' });
-    gsap.fromTo($$('.mo-txt > *', panel), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' });
-  }
-}
-tabs.forEach((t, k) => {
-  t.addEventListener('click', () => pickTab(t));
-  t.addEventListener('keydown', (e) => {
-    const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (e.key === 'Home') { e.preventDefault(); pickTab(tabs[0], true); }
-    else if (e.key === 'End') { e.preventDefault(); pickTab(tabs[tabs.length - 1], true); }
-    else if (n) { e.preventDefault(); pickTab(tabs[(k + n + tabs.length) % tabs.length], true); }
-  });
-});
-
 // ---------- meet the grower: island mark and the name reveal ----------
 {
   const gi = $('.gr-island');
@@ -749,28 +713,6 @@ function reveal(img, delay = 0) {
   ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true, onEnter: () => {
     const go = () => { gsap.to(img, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: img.closest('.pl-frame') ? 1.12 : 1, duration: 1.4, delay, ease: 'expo.out' }); cap && gsap.to(cap, { opacity: 1, y: 0, duration: 0.8, delay: delay + 0.35, ease: 'power3.out' }); };
     (img.decode ? img.decode() : Promise.resolve()).then(go, go);
-  } });
-}
-// img/foo.webp -> the crops that exist beside it, so a phone never pulls the full file
-const IMGW = { 'greenhouse-harvest.webp': 1024, 'coneflowers.webp': 1024, 'field-bouquet.webp': 1024 };
-function setFor(src) {
-  const full = IMGW[src.split('/').pop()] || 1440;
-  const base = src.replace(/\.webp$/, '');
-  const out = [380, 760, 1140].filter((w) => w < full * 0.92).map((w) => `${base}-${w}.webp ${w}w`);
-  out.push(`${src} ${full}w`);
-  return out.join(', ');
-}
-function fadeSwap(img, src, alt) {
-  // compare with the photo last asked for, not the one on screen: a second change
-  // during the fade-out used to be ignored, leaving the wrong photo under a caption
-  if ((img.dataset.want || img.getAttribute('src')) === src) return;
-  img.dataset.want = src;
-  const put = () => { img.srcset = setFor(src); img.src = src; img.alt = alt; };
-  if (!window.gsap || reduce) { put(); return; }
-  const show = () => { if (img.dataset.want === src) gsap.fromTo(img, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', overwrite: true }); };
-  gsap.to(img, { opacity: 0, scale: 0.98, duration: 0.2, ease: 'power2.in', overwrite: true, onComplete: () => {
-    put();
-    (img.decode ? img.decode() : Promise.resolve()).then(show, show);
   } });
 }
 
