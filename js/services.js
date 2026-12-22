@@ -86,18 +86,29 @@
     return d + 'Z';
   };
 
-  $('.sv-arts').innerHTML = SCENES.map((s, i) => `<div class="sv-art"><svg viewBox="-300 -270 600 540" focusable="false"><path class="blob" d="${blob(i + 1, .055)}" fill="${s.c}"/>${s.art}</svg></div>`).join('');
+  // Upright phones get a list of all six names with the drawing beside the one in play
+  const tall = matchMedia('(max-width:899px) and (orientation:portrait),(max-width:559px)');
+  // On a phone each drawing is handed over as a flat picture: turning a picture is free for the screen,
+  // turning several hundred live shapes means redrawing them every frame
+  const flat = tall.matches;
+  $('.sv-arts').innerHTML = SCENES.map((s, i) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -270 600 540" width="600" height="540"><path class="blob" d="${blob(i + 1, .055)}" fill="${s.c}"/>${s.art}</svg>`;
+    return `<div class="sv-art">${flat ? `<img alt="" width="600" height="540" decoding="async" src="data:image/svg+xml,${encodeURIComponent(svg)}">` : svg}</div>`;
+  }).join('');
 
   // ---------- the wheel ----------
   const wheel = $('.sv-wheel'), rows = $$('li', wheel), names = $$('button', wheel), arts = $$('.sv-art'), slides = $$('.sv-t1'), n = rows.length;
   const st = { p: 0 };
+  // phones: one button for whichever service is in play
+  const book = $('.sv-book');
+  book.href = $('a', slides[0]).href;
   let row = 0;
   // how strongly a name shows at 0, 1, 2, 3 and 4 rows from the middle
   const INK = [1, .3, .17, .08, 0];
   const ink = (d) => { const i = Math.min(3, Math.floor(d)); return d >= 4 ? 0 : INK[i] + (INK[i + 1] - INK[i]) * (d - i); };
-  // Upright phones show all six names at once. The list slides up by less than a row per name (1 - DRIFT),
+  // The list slides up by less than a row per name (1 - DRIFT),
   // so the name in play works its way down the list and there is never half a screen of nothing above the first one
-  const tall = matchMedia('(max-width:899px) and (orientation:portrait),(max-width:559px)'), DRIFT = .55;
+  const DRIFT = .55;
   const INK_TALL = [1, .36, .24, .18, .14, .12, .1];
   const inkTall = (d) => { const i = Math.min(5, Math.floor(d)); return INK_TALL[i] + (INK_TALL[i + 1] - INK_TALL[i]) * Math.min(1, d - i); };
   const artBox = $('.sv-arts');
@@ -123,7 +134,13 @@
         li.style.opacity = inkTall(Math.abs(d)).toFixed(3);
       });
       artBox.style.transform = `translate3d(0,${mid.toFixed(2)}px,0)`;
-      arts.forEach((_, i) => place(i));
+      // the drawings cross over with the names, read from the same position, so the two can never fall out of step
+      const q = Math.min(n - 1, Math.max(0, st.p));
+      arts.forEach((a, i) => {
+        const d = i - q, t = Math.min(1, Math.max(0, 1.2 - Math.abs(d) * 1.9));
+        a.style.opacity = t.toFixed(3);
+        a.style.transform = `translate3d(0,0,0) rotate(${(d * 14).toFixed(2)}deg) scale(${(.8 + .2 * t).toFixed(4)})`;
+      });
       return;
     }
     artBox.style.transform = '';
@@ -138,7 +155,7 @@
   const measure = () => { row = rows[0].offsetHeight; bend = rows[0].offsetLeft - parseFloat(getComputedStyle($('.sv-stage')).paddingLeft); draw(); };
 
   // idle life: only the drawing on show, and only while nothing is scrolling, so the scroll has the frame to itself
-  const idle = G ? arts.map((a, i) => {
+  const idle = G && !flat ? arts.map((a, i) => {
     const tl = G.timeline({ paused: true });
     tl.to($('.blob', a), { attr: { d: blob(i + 4.3, .075) }, duration: 5 + i * .4, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0);
     $$('.bob', a).forEach((b, k) => tl.to(b, { y: k % 2 ? 9 : -9, rotation: k % 2 ? 8 : -8, duration: 2.6 + (k % 4) * .55, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0));
@@ -148,7 +165,7 @@
   function rest() {
     clearTimeout(wait);
     idle.forEach((tl) => tl.pause());
-    if (seen) wait = setTimeout(() => idle[now].play(), 260);
+    if (seen && idle.length) wait = setTimeout(() => idle[now].play(), 260);
   }
 
   function show(i) {
@@ -158,6 +175,8 @@
     names.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     slides.forEach((s, k) => { if (k !== i && k !== old) s.classList.remove('on'); });
     slides[i].classList.add('on');
+    book.href = $('a', slides[i]).href;
+    if (tall.matches) { slides.forEach((s, k) => s.classList.toggle('on', k === i)); pose.forEach((o, k) => { o.t = k === i ? 1 : 0; }); return; }
     if (!G) { slides[old].classList.remove('on'); pose.forEach((o, k) => { o.t = k === i ? 1 : 0; place(k); }); return; }
     pose.forEach((o, k) => {
       if (k === i) return;
@@ -202,9 +221,21 @@
     // one name per step, straight from the scroll position: no resting places, no snapping and no easing of its own.
     // Any of those reads as the page sticking. The page's smooth scroll already does the gliding
     const step = () => (root.offsetHeight - held.offsetHeight) / (n - 1);
+    // A thumb's scroll arrives in uneven bursts, so on phones the names glide to where the scroll says, a little each frame
+    let aim = null;
+    const glide = (_, ms) => {
+      if (aim === null || !tall.matches) return;
+      const gap = aim - st.p;
+      if (Math.abs(gap) < .0008) { if (gap) { st.p = aim; draw(); } aim = null; return; }
+      st.p += gap * (1 - Math.exp(-Math.min(ms, 50) / 85));
+      draw();
+      show(Math.min(n - 1, Math.max(0, Math.round(st.p))));
+    };
+    G.ticker.add(glide);
     const follow = () => {
       // the first name is still rising into place as the screen is held, and the last keeps going as it lets go
       const p = Math.min(n - .55, Math.max(-1, -root.getBoundingClientRect().top / step()));
+      if (tall.matches) { aim = p; return; }
       if (p === st.p) return;
       st.p = p;
       draw();
@@ -216,6 +247,6 @@
       const y = scrollY + root.getBoundingClientRect().top + step() * i;
       if (window.FB_LENIS) window.FB_LENIS.scrollTo(y, { duration: .9 }); else scrollTo({ top: y, behavior: 'smooth' });
     };
-    return () => { toName = turn; html.classList.remove('wheel'); st.p = now; measure(); };
+    return () => { G.ticker.remove(glide); toName = turn; html.classList.remove('wheel'); st.p = now; measure(); };
   });
 })();

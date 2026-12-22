@@ -437,6 +437,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 .sv-arts{--w:clamp(280px,min(39vw,60vh),600px);position:relative;width:var(--w);height:calc(var(--w) * .9)}
 .sv-art{position:absolute;inset:0 0 auto;will-change:transform,opacity}
 .sv-art svg{display:block;width:100%;height:auto;overflow:visible}
+.sv-book{display:none}
 .sv-txts{display:grid;width:100%}
 .sv-t1{grid-area:1/1;visibility:hidden}
 .sv-t1.on{visibility:visible}
@@ -470,15 +471,19 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
    and its drawing beside it on the left. js/services.js bends the curve and moves the drawing down with the name */
 @media (max-width:899px) and (orientation:portrait),(max-width:559px){
   .sv{--fs:min(7.1vw,5svh,54px);--start:39.5vw}
-  .sv-stage{gap:clamp(14px,3svh,30px)}
-  .sv-h{justify-self:start}
-  .sv-h::after{display:none}
-  .sv-wheel,.sv-arts{grid-area:2/1}
-  .sv-wheel{--row:1.5em;order:0;z-index:1;height:calc(var(--row) * 7.6 + clamp(0px,(100svh - 700px) * .3,40px));overflow:visible;-webkit-mask-image:none;mask-image:none}
+  /* long enough that one flick turns a name or two, not all six */
+  .wheel .sv{height:calc(100svh + 640px)}
+  .sv-stage{grid-template-rows:auto 1fr auto;align-content:stretch;min-height:min(100svh,620px);gap:10px;padding:94px var(--pad) calc(56px + 26px + env(safe-area-inset-bottom))}
+  .sv-h{justify-self:center;font-size:13px}
+  .sv-wheel,.sv-arts{grid-area:2/1;align-self:center}
+  .sv-wheel{--row:1.62em;order:0;z-index:1;height:calc(var(--row) * 7.4);overflow:visible;-webkit-mask-image:none;mask-image:none}
   .js .sv-wheel li{left:var(--start);padding-left:0}
   .sv-arts{--w:41vw;order:0;justify-self:start;margin-left:calc(var(--pad) * -1 - 3vw);pointer-events:none;will-change:transform}
-  .sv-txts{grid-area:3/1;order:0;text-align:left}
-  .sv-copy p{margin-left:0}
+  .sv-art img{display:block;width:100%;height:auto}
+  .sv-txts{display:none}
+  .sv-book{grid-area:3/1;justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:54px;max-width:420px;width:100%;margin:0 auto;
+    background:var(--g);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  .sv-book:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 }
 html:not(.js) .sv-t1{grid-area:auto;visibility:visible;margin-bottom:24px}
 html:not(.js) .sv-wheel,html:not(.js) .sv-arts{display:none}
