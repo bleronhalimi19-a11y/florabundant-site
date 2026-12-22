@@ -172,17 +172,15 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 
 .masthead{position:absolute;top:0;left:0;right:0;z-index:2;
   display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;
-  width:100%;max-width:var(--max);margin:0 auto;padding:14px var(--pad);
+  width:100%;max-width:var(--max);margin:0 auto;padding:76px var(--pad) 14px;
   color:rgba(255,255,255,.88);border-bottom:1px solid rgba(255,255,255,.22)}
 .mh-c{display:none}
-.mh-r{text-align:right;font-variant-numeric:tabular-nums}
 
 .hero-in{position:relative;z-index:2;
   width:100%;max-width:var(--max);margin:0 auto;
-  /* dead centre of the screen. The header takes 62px above the hero, so the box
-     stops 62px short of it too; the equal padding only matters on short screens,
-     where it keeps the headline clear of the masthead */
-  align-self:start;min-height:calc(100svh - 124px);padding:132px var(--pad) 84px;
+  /* a little below the middle of the screen: the top padding is the larger by
+     52px, which also keeps the headline clear of the header and masthead */
+  align-self:start;min-height:100svh;padding:136px var(--pad) 84px;
   display:grid;align-content:center;justify-items:center;text-align:center;
   gap:clamp(20px,3vh,34px)}
 .hero h1{max-width:19ch;margin:0 auto;color:#fff;text-wrap:balance;
@@ -209,8 +207,10 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
    that still reads as a curve rather than a line. */
 .hero-open{position:absolute;left:0;right:0;bottom:0;z-index:3;
   height:clamp(104px,15vh,200px);pointer-events:none;overflow:hidden}
-.ho-b{position:absolute;left:50%;bottom:-1px;display:block;width:132%;height:100%;
-  transform:translateX(-50%);transform-origin:50% 100%;
+.ho-b{position:absolute;left:-16%;bottom:-1px;display:block;width:132%;height:100%;
+  /* centred by its own box, never by a transform: GSAP turns translateX(-50%)
+     into pixels at load, and the curve then slid off to one side */
+  transform-origin:50% 100%;
   background:var(--paper);
   border-radius:50% 50% 0 0 / 100% 100% 0 0}
 
@@ -231,10 +231,8 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .hero h1{max-width:none;font-size:clamp(29px,8.2vw,60px);line-height:1.12}
 }
 @media (min-width:900px){
-  .hd{position:fixed;left:0;right:0;height:70px;padding:0 var(--pad);
-    background:rgba(255,252,248,0);border-bottom-color:transparent;
-    transition:background .35s,border-color .35s,height .3s}
-  .hd.stuck{height:60px;background:rgba(255,252,248,.88);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom-color:var(--rule)}
+  .hd{position:fixed;left:0;right:0;height:70px}
+  .hd.stuck{height:60px}
   .nav{display:flex}
   .nav-toggle{display:none}
   .tk-count{box-shadow:0 0 0 2px var(--paper)}
@@ -244,29 +242,31 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .hero h1{max-width:100%;font-size:clamp(44px,5.1vw,90px);
     line-height:1.045;text-wrap:initial}
   .cta{width:auto}
-  /* the header floats on the photograph until it picks up its own background */
-  .home .hd:not(.stuck){color:#fff}
-  .home .hd:not(.stuck) .nav a,
-  .home .hd:not(.stuck) .nav-toggle,
-  .home .hd:not(.stuck) .tk-btn{color:#fff}
-  .home .hd .wm img{transition:filter .35s}
-  .home .hd:not(.stuck) .wm img{filter:brightness(0) invert(1)}
-  .home .hd:not(.stuck) .tk-btn:hover{background:rgba(255,255,255,.16)}
-  .home .hd:not(.stuck) .tk-count{color:var(--ink);box-shadow:0 0 0 2px rgba(20,38,44,.35)}
 }
-/* the header is frosted glass over the photograph until the page moves on,
-   the same dark tint and blur as the hero veil, with white type on it */
-.home .hd:not(.stuck){background:rgba(18,34,40,.5);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:rgba(255,255,255,.18)}
-@media (max-width:899px){
-  .home .hd:not(.stuck),.home .hd:not(.stuck) .nav-toggle,.home .hd:not(.stuck) .tk-btn{color:#fff}
-  .home .hd:not(.stuck) .wm img{filter:brightness(0) invert(1)}
-  .home .hd:not(.stuck) .tk-count{color:var(--ink);box-shadow:0 0 0 2px rgba(20,38,44,.35)}
-}
+
+/* The header, the same on every screen. On the home page it lies over the
+   photograph as clear frosted glass with white type, and turns to frosted
+   paper once the page moves or the phone menu opens. It has to be fixed: a
+   sticky header takes its own strip above the hero, and then there is only
+   blank page behind the glass to blur. */
+.home .hd{position:fixed;left:0;right:0;
+  transition:background-color .35s,border-color .35s,color .35s,height .3s}
+.home .hd:not(.stuck){color:#fff;background:rgba(18,34,40,.2);border-bottom-color:rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.hd.stuck{background:rgba(255,252,248,.88);border-bottom-color:var(--rule);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.home .hd:not(.stuck) .nav a,
+.home .hd:not(.stuck) .nav-toggle,
+.home .hd:not(.stuck) .tk-btn{color:#fff}
+.home .hd .wm img{transition:filter .35s}
+.home .hd:not(.stuck) .wm img{filter:brightness(0) invert(1)}
+.home .hd:not(.stuck) .tk-btn:hover{background:rgba(255,255,255,.16)}
+.home .hd:not(.stuck) .tk-count{color:var(--ink);box-shadow:0 0 0 2px rgba(20,38,44,.35)}
 
 /* sideways phones: smaller type, so it can sit in the middle without running
    into the masthead or off the bottom */
 @media (max-height:500px){
-  .hero-in{padding-block:56px}
+  .hero-in{padding-block:120px 32px}
   .hero h1{max-width:20ch;font-size:clamp(28px,9svh,44px)}
 }
 

@@ -577,13 +577,13 @@ addEventListener('scroll', queueDock, { passive: true }); addEventListener('resi
 // the navbar gains a soft frosted background once the page has moved
 {
   const hd = $('.hd');
-  const stick = () => hd.classList.toggle('stuck', scrollY > 12);
+  const stick = () => hd.classList.toggle('stuck', scrollY > 12 || $('.nav', hd).classList.contains('open'));
   addEventListener('scroll', stick, { passive: true }); stick();
 }
 
 // phone menu
 const navBtn = $('.nav-toggle'), nav = $('.nav');
-const setNav = (open) => { navBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); $('.nt-txt').textContent = open ? 'Close' : 'Menu'; if (open && window.gsap && !reduce) gsap.fromTo('.nav.open a', { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.04 }); };
+const setNav = (open) => { navBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); dispatchEvent(new Event('scroll')); $('.nt-txt').textContent = open ? 'Close' : 'Menu'; if (open && window.gsap && !reduce) gsap.fromTo('.nav.open a', { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.04 }); };
 navBtn.addEventListener('click', () => setNav(navBtn.getAttribute('aria-expanded') !== 'true'));
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); navBtn.focus(); } });
