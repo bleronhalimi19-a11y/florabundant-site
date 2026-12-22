@@ -466,6 +466,20 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .sv-wheel{order:1}
   .sv-arts{--w:min(38vw,300px)}
 }
+/* an upright phone or tablet: all six names on a curve, the one in play furthest right,
+   and its drawing beside it on the left. js/services.js bends the curve and moves the drawing down with the name */
+@media (max-width:899px) and (orientation:portrait),(max-width:559px){
+  .sv{--fs:min(7.1vw,5svh,54px);--start:39.5vw}
+  .sv-stage{gap:clamp(14px,3svh,30px)}
+  .sv-h{justify-self:start}
+  .sv-h::after{display:none}
+  .sv-wheel,.sv-arts{grid-area:2/1}
+  .sv-wheel{--row:1.5em;order:0;z-index:1;height:calc(var(--row) * 7.6 + clamp(0px,(100svh - 700px) * .3,40px));overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .js .sv-wheel li{left:var(--start);padding-left:0}
+  .sv-arts{--w:41vw;order:0;justify-self:start;margin-left:calc(var(--pad) * -1 - 3vw);pointer-events:none;will-change:transform}
+  .sv-txts{grid-area:3/1;order:0;text-align:left}
+  .sv-copy p{margin-left:0}
+}
 html:not(.js) .sv-t1{grid-area:auto;visibility:visible;margin-bottom:24px}
 html:not(.js) .sv-wheel,html:not(.js) .sv-arts{display:none}
 html:not(.js) .sv-t1 h3{position:static;width:auto;height:auto;clip-path:none}

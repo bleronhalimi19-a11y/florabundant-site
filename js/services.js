@@ -95,6 +95,13 @@
   // how strongly a name shows at 0, 1, 2, 3 and 4 rows from the middle
   const INK = [1, .3, .17, .08, 0];
   const ink = (d) => { const i = Math.min(3, Math.floor(d)); return d >= 4 ? 0 : INK[i] + (INK[i + 1] - INK[i]) * (d - i); };
+  // Upright phones show all six names at once. The list slides up by less than a row per name (1 - DRIFT),
+  // so the name in play works its way down the list and there is never half a screen of nothing above the first one
+  const tall = matchMedia('(max-width:899px) and (orientation:portrait),(max-width:559px)'), DRIFT = .55;
+  const INK_TALL = [1, .36, .24, .18, .14, .12, .1];
+  const inkTall = (d) => { const i = Math.min(5, Math.floor(d)); return INK_TALL[i] + (INK_TALL[i + 1] - INK_TALL[i]) * Math.min(1, d - i); };
+  const artBox = $('.sv-arts');
+  let bend = 0;
 
   // t runs from 0 (away) to 1 (here); dir is the way it came or went
   const pose = arts.map((_, i) => ({ t: i ? 0 : 1, dir: 1 }));
@@ -107,6 +114,19 @@
     a.style.transform = `rotate(${((i - st.p) * 26 + (1 - t) * 24 * dir).toFixed(2)}deg) scale(${(.72 + .28 * t).toFixed(4)})`;
   }
   function draw() {
+    if (tall.matches) {
+      const mid = (Math.min(n - 1, Math.max(0, st.p)) - (n - 1) / 2) * DRIFT * row;
+      rows.forEach((li, i) => {
+        // a bell curve: furthest right at the name in play, easing back to the margin either side
+        const d = i - st.p, k = d * d / 6.8;
+        li.style.transform = `translate3d(${(-bend * k / (1 + k)).toFixed(2)}px,${(d * row + mid).toFixed(2)}px,0)`;
+        li.style.opacity = inkTall(Math.abs(d)).toFixed(3);
+      });
+      artBox.style.transform = `translate3d(0,${mid.toFixed(2)}px,0)`;
+      arts.forEach((_, i) => place(i));
+      return;
+    }
+    artBox.style.transform = '';
     rows.forEach((li, i) => {
       // a plain list, not a loop: nothing above the first name, nothing below the last
       const d = i - st.p;
@@ -115,7 +135,7 @@
     });
     arts.forEach((_, i) => place(i));
   }
-  const measure = () => { row = rows[0].offsetHeight; draw(); };
+  const measure = () => { row = rows[0].offsetHeight; bend = rows[0].offsetLeft - parseFloat(getComputedStyle($('.sv-stage')).paddingLeft); draw(); };
 
   // idle life: only the drawing on show, and only while nothing is scrolling, so the scroll has the frame to itself
   const idle = G ? arts.map((a, i) => {
