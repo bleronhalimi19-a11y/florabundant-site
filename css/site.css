@@ -131,7 +131,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 .nav-toggle[aria-expanded="true"] .nt-bars::before{transform:translateY(6px) rotate(45deg)}
 .nav-toggle[aria-expanded="true"] .nt-bars::after{transform:translateY(-6px) rotate(-45deg)}
 .nav.open{display:grid;position:absolute;top:100%;left:0;right:0;gap:0;padding:4px var(--pad) 16px;
-  background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -22px rgba(36,61,70,.4);
+  background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -22px rgba(36,61,70,.4);
   font-family:var(--display);font-size:26px;letter-spacing:-.015em;text-transform:none;font-variation-settings:var(--wonk-sub)}
 .nav.open a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--rule)}
 .nav.open a::after{display:none}
@@ -244,24 +244,10 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .cta{width:auto}
 }
 
-/* The header, the same on every screen. On the home page it lies over the
-   photograph as clear frosted glass with white type, and turns to frosted
-   paper once the page moves or the phone menu opens. It has to be fixed: a
-   sticky header takes its own strip above the hero, and then there is only
-   blank page behind the glass to blur. */
-.home .hd{position:fixed;left:0;right:0;
-  transition:background-color .35s,border-color .35s,color .35s,height .3s}
-.home .hd:not(.stuck){color:#fff;background:rgba(18,34,40,.2);border-bottom-color:rgba(255,255,255,.2);
-  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
-.hd.stuck{background:rgba(255,252,248,.88);border-bottom-color:var(--rule);
-  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
-.home .hd:not(.stuck) .nav a,
-.home .hd:not(.stuck) .nav-toggle,
-.home .hd:not(.stuck) .tk-btn{color:#fff}
-.home .hd .wm img{transition:filter .35s}
-.home .hd:not(.stuck) .wm img{filter:brightness(0) invert(1)}
-.home .hd:not(.stuck) .tk-btn:hover{background:rgba(255,255,255,.16)}
-.home .hd:not(.stuck) .tk-count{color:var(--ink);box-shadow:0 0 0 2px rgba(20,38,44,.35)}
+/* The header, the same on every screen: solid white, over the photograph on
+   the home page and over everything else after it. */
+.hd{background:#fff}
+.home .hd{position:fixed;left:0;right:0;transition:height .3s}
 
 /* sideways phones: smaller type, so it can sit in the middle without running
    into the masthead or off the bottom */
@@ -490,8 +476,9 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .sv-art{inset:auto;left:0;top:calc(var(--row) * (var(--i) + .5) - var(--w) * .45);width:var(--w)}
   .sv-art img,.sv-art canvas{display:block;width:100%;height:auto}
   .sv-txts{display:none}
-  .sv-book{grid-area:3/1;margin-top:46px!important;justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:54px;max-width:420px;width:100%;margin:0 auto;
-    background:var(--g);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  .sv-book{grid-area:3/1;justify-self:center;display:inline-flex;align-items:center;gap:12px;min-height:54px;margin:52px auto 0!important;padding:0 12px;
+    color:var(--ink);font-family:var(--display);font-size:27px;letter-spacing:-.018em;font-variation-settings:var(--wonk-sub);text-decoration:none}
+  .sv-book span{color:var(--coral-ink)}
   .sv-book:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 }
 html:not(.js) .sv-t1{grid-area:auto;visibility:visible;margin-bottom:24px}

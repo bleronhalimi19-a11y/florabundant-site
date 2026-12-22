@@ -110,9 +110,6 @@
   // ---------- the wheel ----------
   const wheel = $('.sv-wheel'), rows = $$('li', wheel), names = $$('button', wheel), arts = $$('.sv-art'), slides = $$('.sv-t1'), n = rows.length;
   const st = { p: 0 };
-  // phones: one button for whichever service is in play
-  const book = $('.sv-book');
-  book.href = $('a', slides[0]).href;
   let row = 0;
   // how strongly a name shows at 0, 1, 2, 3 and 4 rows from the middle
   const INK = [1, .3, .17, .08, 0];
@@ -180,7 +177,6 @@
     names.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     slides.forEach((s, k) => { if (k !== i && k !== old) s.classList.remove('on'); });
     slides[i].classList.add('on');
-    book.href = $('a', slides[i]).href;
     if (tall.matches) { slides.forEach((s, k) => s.classList.toggle('on', k === i)); pose.forEach((o, k) => { o.t = k === i ? 1 : 0; }); return; }
     if (!G) { slides[old].classList.remove('on'); pose.forEach((o, k) => { o.t = k === i ? 1 : 0; place(k); }); return; }
     pose.forEach((o, k) => {
