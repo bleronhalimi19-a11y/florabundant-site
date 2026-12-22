@@ -51,7 +51,7 @@ drawIsland(svg, { shoal: $('.shoal', svg), land: $('.land', svg), coast: $('.coa
 // graticule with real latitude and longitude
 const grat = $('.grat', svg);
 [[41.25, "41°15′ N"], [41 + 20 / 60, "41°20′ N"]].forEach(([lat, t]) => { const y = P(-70, lat)[1]; el('line', { x1: -1400, x2: 2600, y1: y, y2: y }, grat); el('text', { x: 1232, y: y - 8, 'text-anchor': 'end' }, grat).textContent = t; });
-[[-70.25, "70°15′ W"], [-(70 + 10 / 60), "70°10′ W"], [-(70 + 5 / 60), "70°05′ W"], [-70, "70°00′ W"]].forEach(([lon, t]) => { const x = P(lon, 41.3)[0]; el('line', { x1: x, x2: x, y1: -900, y2: 1700 }, grat); el('text', { x: x + 8, y: 74 }, grat).textContent = t; });
+[-70.25, -(70 + 10 / 60), -(70 + 5 / 60), -70].forEach((lon) => { const x = P(lon, 41.3)[0]; el('line', { x1: x, x2: x, y1: -900, y2: 1700 }, grat); });
 
 // labels
 const labels = $('.labels', svg);
