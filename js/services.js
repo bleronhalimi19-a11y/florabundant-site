@@ -96,6 +96,17 @@
     return `<div class="sv-art">${flat ? `<img alt="" width="600" height="540" decoding="async" src="data:image/svg+xml,${encodeURIComponent(svg)}">` : svg}</div>`;
   }).join('');
 
+  // Safari redraws an SVG picture whenever its layer changes, so phones swap each one for a plain bitmap as soon as it is ready
+  if (flat) $$('.sv-art img').forEach((im) => {
+    const paint = () => {
+      const w = Math.round((im.clientWidth || 160) * Math.min(3, devicePixelRatio || 1)), c = document.createElement('canvas');
+      c.width = w; c.height = Math.round(w * .9);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      im.replaceWith(c);
+    };
+    if (im.complete && im.naturalWidth) paint(); else im.addEventListener('load', paint, { once: true });
+  });
+
   // ---------- the wheel ----------
   const wheel = $('.sv-wheel'), rows = $$('li', wheel), names = $$('button', wheel), arts = $$('.sv-art'), slides = $$('.sv-t1'), n = rows.length;
   const st = { p: 0 };
@@ -112,7 +123,7 @@
   const INK_TALL = [1, .36, .24, .18, .14, .12, .1];
   const inkTall = (d) => { const i = Math.min(5, Math.floor(d)); return INK_TALL[i] + (INK_TALL[i + 1] - INK_TALL[i]) * Math.min(1, d - i); };
   const artBox = $('.sv-arts');
-  let bend = 0;
+  let bend = 0, now = 0;
 
   // t runs from 0 (away) to 1 (here); dir is the way it came or went
   const pose = arts.map((_, i) => ({ t: i ? 0 : 1, dir: 1 }));
@@ -126,20 +137,18 @@
   }
   function draw() {
     if (tall.matches) {
-      const mid = (Math.min(n - 1, Math.max(0, st.p)) - (n - 1) / 2) * DRIFT * row;
+      // set once per name, not once per frame: css/site.css carries the change, so the phone animates it by itself
+      const mid = (now - (n - 1) / 2) * DRIFT * row;
       rows.forEach((li, i) => {
         // a bell curve: furthest right at the name in play, easing back to the margin either side
-        const d = i - st.p, k = d * d / 6.8;
-        li.style.transform = `translate3d(${(-bend * k / (1 + k)).toFixed(2)}px,${(d * row + mid).toFixed(2)}px,0)`;
-        li.style.opacity = inkTall(Math.abs(d)).toFixed(3);
+        const d = i - now, k = d * d / 6.8;
+        li.style.transform = `translate3d(${(-bend * k / (1 + k)).toFixed(1)}px,${(d * row + mid).toFixed(1)}px,0)`;
+        li.style.opacity = inkTall(Math.abs(d));
       });
-      artBox.style.transform = `translate3d(0,${mid.toFixed(2)}px,0)`;
-      // the drawings cross over with the names, read from the same position, so the two can never fall out of step
-      const q = Math.min(n - 1, Math.max(0, st.p));
+      artBox.style.transform = `translate3d(0,${mid.toFixed(1)}px,0)`;
       arts.forEach((a, i) => {
-        const d = i - q, t = Math.min(1, Math.max(0, 1.2 - Math.abs(d) * 1.9));
-        a.style.opacity = t.toFixed(3);
-        a.style.transform = `translate3d(0,0,0) rotate(${(d * 14).toFixed(2)}deg) scale(${(.8 + .2 * t).toFixed(4)})`;
+        a.style.opacity = i === now ? 1 : 0;
+        a.style.transform = `translate3d(0,0,0) rotate(${i === now ? 0 : i > now ? 16 : -16}deg)`;
       });
       return;
     }
@@ -161,7 +170,7 @@
     $$('.bob', a).forEach((b, k) => tl.to(b, { y: k % 2 ? 9 : -9, rotation: k % 2 ? 8 : -8, duration: 2.6 + (k % 4) * .55, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0));
     return tl;
   }) : [];
-  let seen = false, wait = 0, now = 0;
+  let seen = false, wait = 0;
   function rest() {
     clearTimeout(wait);
     idle.forEach((tl) => tl.pause());
@@ -192,7 +201,8 @@
   // turn to a name without the scroll
   function turn(i) {
     show(i);
-    if (G) { rest(); G.to(st, { p: i, duration: .8, ease: 'power3.out', overwrite: true, onUpdate: draw }); }
+    if (tall.matches) { st.p = i; draw(); }
+    else if (G) { rest(); G.to(st, { p: i, duration: .8, ease: 'power3.out', overwrite: true, onUpdate: draw }); }
     else { st.p = i; draw(); }
   }
   let toName = turn;
@@ -221,21 +231,16 @@
     // one name per step, straight from the scroll position: no resting places, no snapping and no easing of its own.
     // Any of those reads as the page sticking. The page's smooth scroll already does the gliding
     const step = () => (root.offsetHeight - held.offsetHeight) / (n - 1);
-    // A thumb's scroll arrives in uneven bursts, so on phones the names glide to where the scroll says, a little each frame
-    let aim = null;
-    const glide = (_, ms) => {
-      if (aim === null || !tall.matches) return;
-      const gap = aim - st.p;
-      if (Math.abs(gap) < .0008) { if (gap) { st.p = aim; draw(); } aim = null; return; }
-      st.p += gap * (1 - Math.exp(-Math.min(ms, 50) / 85));
-      draw();
-      show(Math.min(n - 1, Math.max(0, Math.round(st.p))));
-    };
-    G.ticker.add(glide);
     const follow = () => {
       // the first name is still rising into place as the screen is held, and the last keeps going as it lets go
       const p = Math.min(n - .55, Math.max(-1, -root.getBoundingClientRect().top / step()));
-      if (tall.matches) { aim = p; return; }
+      if (tall.matches) {
+        // a little past halfway before it changes, so a thumb resting on the line cannot flick it back and forth
+        if (Math.abs(p - now) < .6) return;
+        const i = Math.min(n - 1, Math.max(0, Math.round(p)));
+        if (i !== now) { show(i); st.p = i; draw(); }
+        return;
+      }
       if (p === st.p) return;
       st.p = p;
       draw();
@@ -247,6 +252,6 @@
       const y = scrollY + root.getBoundingClientRect().top + step() * i;
       if (window.FB_LENIS) window.FB_LENIS.scrollTo(y, { duration: .9 }); else scrollTo({ top: y, behavior: 'smooth' });
     };
-    return () => { G.ticker.remove(glide); toName = turn; html.classList.remove('wheel'); st.p = now; measure(); };
+    return () => { toName = turn; html.classList.remove('wheel'); st.p = now; measure(); };
   });
 })();

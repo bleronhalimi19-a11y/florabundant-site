@@ -10,7 +10,19 @@
 
   // ---------- smooth scroll (wheel and trackpad; touch stays native) ----------
   let lenis = null;
-  if (window.Lenis) {
+  // Not on touch screens: its listeners make Safari wait for this page's code on every finger movement before it scrolls
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (touch) {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2 || e.defaultPrevented) return;
+      const to = document.getElementById(a.getAttribute('href').slice(1));
+      if (!to) return;
+      e.preventDefault();
+      to.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  } else if (window.Lenis) {
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: true, autoRaf: false });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));

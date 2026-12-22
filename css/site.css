@@ -469,6 +469,7 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
 }
 /* an upright phone or tablet: all six names on a curve, the one in play furthest right,
    and its drawing beside it on the left. js/services.js bends the curve and moves the drawing down with the name */
+@media (hover:none) and (pointer:coarse){.scrim,.tk-top,.tk-nav{touch-action:none}}
 @media (max-width:899px) and (orientation:portrait),(max-width:559px){
   .sv{--fs:min(7.1vw,5svh,54px);--start:39.5vw}
   /* long enough that one flick turns a name or two, not all six */
@@ -479,7 +480,10 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .sv-wheel{--row:1.62em;order:0;z-index:1;height:calc(var(--row) * 7.4);overflow:visible;-webkit-mask-image:none;mask-image:none}
   .js .sv-wheel li{left:var(--start);padding-left:0}
   .sv-arts{--w:41vw;order:0;justify-self:start;margin-left:calc(var(--pad) * -1 - 3vw);pointer-events:none;will-change:transform}
-  .sv-art img{display:block;width:100%;height:auto}
+  .sv-art img,.sv-art canvas{display:block;width:100%;height:auto}
+  .sv-wheel li{transition:transform .6s cubic-bezier(.22,.7,.2,1),opacity .45s ease}
+  .sv-arts{transition:transform .6s cubic-bezier(.22,.7,.2,1)}
+  .sv-art{transition:transform .6s cubic-bezier(.22,.7,.2,1),opacity .35s ease}
   .sv-txts{display:none}
   .sv-book{grid-area:3/1;justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:54px;max-width:420px;width:100%;margin:0 auto;
     background:var(--g);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
