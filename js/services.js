@@ -93,7 +93,7 @@
   const flat = tall.matches;
   $('.sv-arts').innerHTML = SCENES.map((s, i) => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -270 600 540" width="600" height="540"><path class="blob" d="${blob(i + 1, .055)}" fill="${s.c}"/>${s.art}</svg>`;
-    return `<div class="sv-art">${flat ? `<img alt="" width="600" height="540" decoding="async" src="data:image/svg+xml,${encodeURIComponent(svg)}">` : svg}</div>`;
+    return `<div class="sv-art" style="--i:${i}">${flat ? `<img alt="" width="600" height="540" decoding="async" src="data:image/svg+xml,${encodeURIComponent(svg)}">` : svg}</div>`;
   }).join('');
 
   // Safari redraws an SVG picture whenever its layer changes, so phones swap each one for a plain bitmap as soon as it is ready
@@ -117,12 +117,8 @@
   // how strongly a name shows at 0, 1, 2, 3 and 4 rows from the middle
   const INK = [1, .3, .17, .08, 0];
   const ink = (d) => { const i = Math.min(3, Math.floor(d)); return d >= 4 ? 0 : INK[i] + (INK[i + 1] - INK[i]) * (d - i); };
-  // The list slides up by less than a row per name (1 - DRIFT),
-  // so the name in play works its way down the list and there is never half a screen of nothing above the first one
-  const DRIFT = .55;
   const INK_TALL = [1, .36, .24, .18, .14, .12, .1];
   const inkTall = (d) => { const i = Math.min(5, Math.floor(d)); return INK_TALL[i] + (INK_TALL[i + 1] - INK_TALL[i]) * Math.min(1, d - i); };
-  const artBox = $('.sv-arts');
   let bend = 0, now = 0;
 
   // t runs from 0 (away) to 1 (here); dir is the way it came or went
@@ -137,22 +133,22 @@
   }
   function draw() {
     if (tall.matches) {
-      // set once per name, not once per frame: css/site.css carries the change, so the phone animates it by itself
-      const mid = (now - (n - 1) / 2) * DRIFT * row;
+      // Names and drawings sit in the page and scroll with it. Only sideways movement and fading happen here:
+      // anything moved up or down by script trails a thumb's scroll and shakes
       rows.forEach((li, i) => {
-        // a bell curve: furthest right at the name in play, easing back to the margin either side
-        const d = i - now, k = d * d / 6.8;
-        li.style.transform = `translate3d(${(-bend * k / (1 + k)).toFixed(1)}px,${(d * row + mid).toFixed(1)}px,0)`;
-        li.style.opacity = inkTall(Math.abs(d));
+        // a bell curve: furthest right at the reading line, easing back to the margin either side
+        const d = i - st.p, k = d * d / 5;
+        li.style.transform = `translate3d(${(-bend * k / (1 + k)).toFixed(2)}px,0,0)`;
+        li.style.opacity = inkTall(Math.abs(d)).toFixed(3);
       });
-      artBox.style.transform = `translate3d(0,${mid.toFixed(1)}px,0)`;
       arts.forEach((a, i) => {
-        a.style.opacity = i === now ? 1 : 0;
-        a.style.transform = `translate3d(0,0,0) rotate(${i === now ? 0 : i > now ? 16 : -16}deg)`;
+        const d = i - st.p, t = Math.min(1, Math.max(0, 1.15 - Math.abs(d) * 1.55));
+        a.style.visibility = '';
+        a.style.opacity = (t * t * (3 - 2 * t)).toFixed(3);
+        a.style.transform = `translate3d(0,0,0) rotate(${(d * 16).toFixed(2)}deg)`;
       });
       return;
     }
-    artBox.style.transform = '';
     rows.forEach((li, i) => {
       // a plain list, not a loop: nothing above the first name, nothing below the last
       const d = i - st.p;
@@ -213,8 +209,34 @@
   });
 
   measure();
-  addEventListener('resize', measure);
+  let mw = innerWidth;
+  addEventListener('resize', () => { if (tall.matches && innerWidth === mw) return; mw = innerWidth; measure(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  // ---------- phones: the list scrolls past, and the name at the reading line steps forward ----------
+  {
+    let aim = 0, raf = 0, last = 0, near = false, H = innerHeight, W = innerWidth;
+    const line = () => H * .48;
+    const first = () => wheel.getBoundingClientRect().top + row / 2;
+    const frame = (t) => {
+      raf = 0;
+      if (!tall.matches) return;
+      if (near) aim = Math.min(n - 1, Math.max(0, (line() - first()) / row));
+      const gap = aim - st.p, dt = Math.min(50, last ? t - last : 16);
+      last = t;
+      // a short glide evens out the bursts a thumb scrolls in
+      st.p = reduce || Math.abs(gap) < .002 ? aim : st.p + gap * (1 - Math.exp(-dt / 70));
+      draw();
+      show(Math.round(st.p));
+      if (st.p !== aim) raf = requestAnimationFrame(frame); else last = 0;
+    };
+    const wake = () => { if (near && !raf && tall.matches) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', wake, { passive: true });
+    // the browser's bar sliding away also counts as a resize, so only a change of width moves the reading line
+    addEventListener('resize', () => { if (innerWidth !== W) { W = innerWidth; H = innerHeight; wake(); } });
+    new IntersectionObserver(([en]) => { near = en.isIntersecting; wake(); }, { rootMargin: '20% 0px' }).observe(root);
+    if (tall.matches) toName = (i) => scrollTo({ top: scrollY + first() + i * row - line(), behavior: reduce ? 'auto' : 'smooth' });
+  }
 
   if (!G) { document.documentElement.classList.remove('wheel'); return; }
   new IntersectionObserver(([en]) => { seen = en.isIntersecting; rest(); }).observe(root);
@@ -234,13 +256,6 @@
     const follow = () => {
       // the first name is still rising into place as the screen is held, and the last keeps going as it lets go
       const p = Math.min(n - .55, Math.max(-1, -root.getBoundingClientRect().top / step()));
-      if (tall.matches) {
-        // a little past halfway before it changes, so a thumb resting on the line cannot flick it back and forth
-        if (Math.abs(p - now) < .6) return;
-        const i = Math.min(n - 1, Math.max(0, Math.round(p)));
-        if (i !== now) { show(i); st.p = i; draw(); }
-        return;
-      }
       if (p === st.p) return;
       st.p = p;
       draw();

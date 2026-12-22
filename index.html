@@ -8,8 +8,8 @@
 <script>
 document.documentElement.classList.add('js');
 // the services wheel holds the screen while it turns, which makes the page taller: decide before first paint, or #links land short.
-// phones are judged by the device, not the window, so a browser bar sliding away cannot switch it mid-scroll
-window.FB_WHEEL = '(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference), (max-width:899px) and (orientation:portrait) and (min-height:500px) and (min-device-height:700px) and (prefers-reduced-motion:no-preference)';
+// phones never hold it: Safari cannot keep a held screen still under a thumb, and it shakes
+window.FB_WHEEL = '(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference)';
 if (matchMedia(FB_WHEEL).matches) document.documentElement.classList.add('wheel');
 </script>
 <link rel="icon" href="img/favicon.png" type="image/png">

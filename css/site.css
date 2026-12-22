@@ -468,24 +468,21 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   .sv-arts{--w:min(38vw,300px)}
 }
 /* an upright phone or tablet: all six names on a curve, the one in play furthest right,
-   and its drawing beside it on the left. js/services.js bends the curve and moves the drawing down with the name */
+   and its drawing beside it on the left. the whole list scrolls
+   past like any other part of the page. js/services.js only bends the curve and fades the drawings */
 @media (hover:none) and (pointer:coarse){.scrim,.tk-top,.tk-nav{touch-action:none}}
 @media (max-width:899px) and (orientation:portrait),(max-width:559px){
-  .sv{--fs:min(7.1vw,5svh,54px);--start:39.5vw}
-  /* long enough that one flick turns a name or two, not all six */
-  .wheel .sv{height:calc(100svh + 640px)}
-  .sv-stage{grid-template-rows:auto 1fr auto;align-content:stretch;min-height:min(100svh,620px);gap:10px;padding:94px var(--pad) calc(56px + 26px + env(safe-area-inset-bottom))}
+  .sv{--fs:min(7.1vw,54px);--row:calc(var(--fs) * 1.95);--start:39.5vw}
+  .sv-stage{min-height:0;gap:0;padding:112px var(--pad) 84px}
   .sv-h{justify-self:center;font-size:13px}
-  .sv-wheel,.sv-arts{grid-area:2/1;align-self:center}
-  .sv-wheel{--row:1.62em;order:0;z-index:1;height:calc(var(--row) * 7.4);overflow:visible;-webkit-mask-image:none;mask-image:none}
-  .js .sv-wheel li{left:var(--start);padding-left:0}
-  .sv-arts{--w:41vw;order:0;justify-self:start;margin-left:calc(var(--pad) * -1 - 3vw);pointer-events:none;will-change:transform}
+  .sv-wheel,.sv-arts{grid-area:2/1;align-self:start;order:0;margin-top:52px}
+  .sv-wheel{--row:inherit;z-index:1;height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .js .sv-wheel li{position:static;height:var(--row);margin-left:var(--start);padding-left:0}
+  .sv-arts{--w:41vw;justify-self:start;height:0;margin-left:calc(var(--pad) * -1 - 3vw);pointer-events:none}
+  .sv-art{inset:auto;left:0;top:calc(var(--row) * (var(--i) + .5) - var(--w) * .45);width:var(--w)}
   .sv-art img,.sv-art canvas{display:block;width:100%;height:auto}
-  .sv-wheel li{transition:transform .6s cubic-bezier(.22,.7,.2,1),opacity .45s ease}
-  .sv-arts{transition:transform .6s cubic-bezier(.22,.7,.2,1)}
-  .sv-art{transition:transform .6s cubic-bezier(.22,.7,.2,1),opacity .35s ease}
   .sv-txts{display:none}
-  .sv-book{grid-area:3/1;justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:54px;max-width:420px;width:100%;margin:0 auto;
+  .sv-book{grid-area:3/1;margin-top:46px!important;justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:54px;max-width:420px;width:100%;margin:0 auto;
     background:var(--g);color:#fff;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
   .sv-book:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 }
