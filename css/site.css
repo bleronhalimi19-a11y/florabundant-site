@@ -215,13 +215,9 @@ h3{font-size:var(--t-h3);letter-spacing:-.012em;font-variation-settings:var(--wo
   border-radius:50% 50% 0 0 / 100% 100% 0 0}
 
 @media (max-width:899px){
-  .nav-toggle{display:none}
+  .nav-toggle{order:2;margin-left:auto}
   .tk-btn{order:3;margin-right:-8px}
-  /* the links sit on their own row under the logo, as on desktop, instead of
-     behind the Menu button */
-  .hd{height:auto;flex-wrap:wrap;row-gap:12px;padding-top:12px;padding-bottom:12px}
-  .hd .nav{display:flex;order:4;flex:0 0 100%;justify-content:space-between;gap:0;
-    font-size:11px;letter-spacing:.06em;padding-top:2px}
+  .hd .nav{order:4}
   .hero h1{max-width:15ch}
   .hero-bg{object-position:80% 46%}
   .cta{width:100%}
