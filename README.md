@@ -152,8 +152,10 @@ Both new faces are SIL Open Font Licence 1.1 and are preloaded in `index.html` a
 
 ## Known limitation
 
-The hero uses `img/field-hero*.webp` (1702x924), a darker, retouched and apparently
-AI-upscaled version of the field photograph, supplied by the client's side. Compared
+The hero uses `img/field-hero-wide*.webp` (1774x887), a wider and darker version of
+the field photograph, positioned at 83% so Anita stays in the frame. It replaces
+`img/field-hero*.webp` (1702x924, kept in the folder), itself a retouched and
+apparently AI-upscaled version. Both were supplied by the client's side. Compared
 with `img/field-wide.webp`: finer detail in Anita's face than the original holds, the
 blurred leaves over it gone, the wire fence in the sky smoothed away. Get Anita's OK
 on it before publishing; reverting is a one-line change to the `<img class="hero-bg">`
@@ -168,4 +170,4 @@ that lettering was removed and the sky refilled, so the headline on screen is th
 real `<h1>`. To revert, delete the `<source>` in the hero's `<picture>` and the
 `orientation:portrait` block in `css/site.css`.
 
-Landscape phones use the wide image, positioned at 80% to keep her in it.
+Landscape phones use the wide image, positioned at 90% to keep her in it.
